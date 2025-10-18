@@ -1,15 +1,12 @@
-import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
 import './App.css'
 
 function App() {
-  const x = 10;
-  return ({x});
+  return (
+    <div className='VecDiv'>
+      <h1>Vectech Company</h1>
+      <h2>Welcome</h2>
+    </div>
+  );
 }
 
-export default AppcreateRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>
-)
-
+export default App;
