@@ -4,10 +4,6 @@ import './Splash.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBellConcierge } from '@fortawesome/free-solid-svg-icons'; 
 
-/**
- * Loading Component - صفحة التحميل
- * يتم عرضها عند فتح التطبيق وتوجه تلقائياً لصفحة اختيار اللغة
- */
 const Loading = () => {
   const navigate = useNavigate();
 
@@ -15,7 +11,7 @@ const Loading = () => {
     // Redirect to language selection page after 2 seconds
     const timer = setTimeout(() => {
       navigate('/language');
-    }, 100000000000000000);
+    }, 1000);
 
     return () => clearTimeout(timer);
   }, [navigate]);
