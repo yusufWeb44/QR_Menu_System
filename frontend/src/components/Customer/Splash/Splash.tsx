@@ -1,30 +1,29 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import './Splash.css';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faBellConcierge } from '@fortawesome/free-solid-svg-icons'; 
+import { faBellConcierge } from '@fortawesome/free-solid-svg-icons';
 
-/**
- * Loading Component - صفحة التحميل
- * يتم عرضها عند فتح التطبيق وتوجه تلقائياً لصفحة اختيار اللغة
- */
 const Loading = () => {
   const navigate = useNavigate();
+  const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
-    // Redirect to language selection page after 2 seconds
     const timer = setTimeout(() => {
-      navigate('/language');
-    }, 100000000000000000);
+      setFadeOut(true); // 🔹 
+      setTimeout(() => {
+        navigate('/language'); 
+      }, 700);
+    }, 1500); 
 
     return () => clearTimeout(timer);
   }, [navigate]);
 
   return (
-    <main className="loading-screen">
+    <main className={`loading-screen ${fadeOut ? 'fade-out' : ''}`}>
       <div className="loading-container">
-        <div className="loading-icon">
-            <FontAwesomeIcon className='loading-ring' icon={faBellConcierge} /> {/* استخدام الأيقونة هنا */}
+        <div className="loading-bar">
+          <FontAwesomeIcon className="loading-ring" icon={faBellConcierge} />
         </div>
       </div>
     </main>
