@@ -7,8 +7,11 @@ import Splash from './components/Customer/Splash/Splash';
 
 function App() {
   return (
+    <div className='container'>
+      
     <BrowserRouter>
       <Routes>
+
         {/* أول صفحة تظهر */}
         <Route path="/" element={<Splash />} />
 
@@ -22,6 +25,7 @@ function App() {
         <Route path="/category/:categoryId" element={<Category />} />
       </Routes>
     </BrowserRouter>
+    </div>
   );
 }
 
