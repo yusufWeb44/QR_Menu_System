@@ -1,4 +1,8 @@
 import { useNavigate } from 'react-router-dom';
+import './LanguageSelector.css'
+import CIcon from "@coreui/icons-react";
+import { cifUs, cifSa , cifTr} from "@coreui/icons";
+
 
 export default function LanguageSelector() {
   const navigate = useNavigate();
@@ -6,11 +10,10 @@ export default function LanguageSelector() {
   const handleLanguageSelect = (language: string) => {
     console.log(`Selected language: ${language}`);
     localStorage.setItem('selectedLanguage', language);
-    navigate('/home'); // بعد اختيار اللغة انتقل للهوم
+    navigate('/homeMenu');
   };
 
   return (
-    <main className="language-selector-screen">
       <div className="language-container">
         <div className="language-title">
           <h1>اختر اللغة</h1>
@@ -21,24 +24,21 @@ export default function LanguageSelector() {
             className="language-button"
             onClick={() => handleLanguageSelect('ar')}
           >
-            العربية
+           <CIcon icon={cifSa} className='button-emoji-Ae'/> العربية
           </button>
 
           <button 
             className="language-button"
-            onClick={() => handleLanguageSelect('en')}
           >
-            English
+          <CIcon icon={cifUs} className='button-emoji-Us'/>  English
           </button>
 
           <button 
             className="language-button"
-            onClick={() => handleLanguageSelect('tr')}
           >
-            Türkçe
+          <CIcon icon={cifTr} className='button-emoji-Tr'/>  Türkçe
           </button>
         </div>
       </div>
-    </main>
   );
 }

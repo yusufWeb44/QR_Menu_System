@@ -2,16 +2,10 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import './Category.css';
 
-/**
- * Category Component - صفحة التصنيف
- * تعرض قائمة الوجبات حسب التصنيف المختار
- */
 const Category = () => {
   const { categoryId } = useParams<{ categoryId: string }>();
   const [cartCount, setCartCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState('');
-
-  // Categories tabs data
   const categoryTabs = [
     { id: 'pizza', name: 'بيتزا', icon: '/assets/icons/icon-pizza.svg' },
     { id: 'drinks', name: 'مشروبات', icon: '/assets/icons/icon-drinks.svg' },
@@ -21,7 +15,6 @@ const Category = () => {
     { id: 'shawarma-2', name: 'شاورما', icon: '/assets/icons/icon-shawarma.svg' },
   ];
 
-  // Meals data (يمكن جلبها من API)
   const meals = [
     {
       id: 1,
@@ -43,19 +36,16 @@ const Category = () => {
     },
   ];
 
-  // Handle add to cart
   const handleAddToCart = (mealId: number) => {
     setCartCount(prev => prev + 1);
     console.log(`Added meal ${mealId} to cart`);
   };
 
-  // Handle search
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     console.log('Search query:', searchQuery);
   };
 
-  // Get category name
   const getCategoryName = () => {
     const category = categoryTabs.find(cat => cat.id === categoryId);
     return category ? category.name : 'البرغر';
@@ -63,16 +53,13 @@ const Category = () => {
 
   return (
     <>
-      {/* Header with Action Icons */}
       <header className="main-header">
-        {/* Back Button */}
         <div className="header-back">
           <Link to="/home" className="back-button" aria-label="العودة للقائمة">
             <img src="/assets/icons/back-arrow.svg" alt="رجوع" />
           </Link>
         </div>
 
-        {/* Action Icons */}
         <nav className="header-nav">
           <ul className="nav-icons">
             <li className="nav-item">
@@ -100,9 +87,7 @@ const Category = () => {
         </nav>
       </header>
 
-      {/* Main Content */}
       <main className="main-content">
-        {/* Restaurant Logo */}
         <section className="logo-section">
           <div className="logo-container">
             <img 
@@ -112,13 +97,10 @@ const Category = () => {
             />
           </div>
         </section>
-
-        {/* Category Title */}
         <section className="category-title-section">
           <h1 className="category-title">{getCategoryName()}</h1>
         </section>
 
-        {/* Categories Horizontal Scroll */}
         <section className="categories-scroll-section">
           <h2 className="visually-hidden">تصفح التصنيفات</h2>
           <div className="categories-scroll">
@@ -137,7 +119,6 @@ const Category = () => {
           </div>
         </section>
 
-        {/* Search Section */}
         <section className="search-section">
           <div className="search-container">
             <form className="search-form" role="search" onSubmit={handleSearch}>
@@ -160,7 +141,6 @@ const Category = () => {
           </div>
         </section>
 
-        {/* Meals List Section */}
         <section className="meals-section">
           <h2 className="visually-hidden">قائمة الوجبات</h2>
           <div className="meals-list">

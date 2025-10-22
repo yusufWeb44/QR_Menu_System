@@ -10,11 +10,16 @@ const Loading = () => {
 
   useEffect(() => {
     const timer = setTimeout(() => {
+<<<<<<< HEAD
+      navigate('/language');
+    }, 1000);
+=======
       setFadeOut(true); // 🔹 
       setTimeout(() => {
         navigate('/language'); 
       }, 700);
     }, 1500); 
+>>>>>>> fd51527384bac8f10bb70b5fee5abed81d028d31
 
     return () => clearTimeout(timer);
   }, [navigate]);

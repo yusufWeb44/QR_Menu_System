@@ -1,0 +1,56 @@
+.language-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.language-container h1{
+    color: white;
+    font-weight: bold;
+}
+
+.language-options{
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.language-button{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 250px;
+    height: 50px;
+    color: darkgray;
+    background-color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 18px;
+    font-weight: bold;
+    padding: 10px;
+    cursor: pointer;
+    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.445);
+    transition-duration: 0.2s;
+    transition-timing-function: ease;
+}
+
+.language-button:hover{
+    scale: 1.014;
+}
+
+.button-emoji-Ae{
+    scale: 0.6;
+    margin-right: 145px;
+}
+
+.button-emoji-Us{
+    scale: 0.6;
+    margin-right: 120px;
+}
+
+.button-emoji-Tr{
+    scale: 0.6;
+    margin-right: 125px;
+}
