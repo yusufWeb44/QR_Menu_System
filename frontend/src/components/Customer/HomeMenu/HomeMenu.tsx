@@ -1,87 +1,29 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import burgerImage from '../../../assets/images/burger.jpeg';
 
-/**
- * Home Component - الصفحة الرئيسية
- * تحتوي على: الهيدر، اللوغو، السلايدر، والتصنيفات
- */
 const Home = () => {
   const [cartCount, setCartCount] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
 
-  // Categories data
   const categories = [
-    { id: 'shawarma', name: 'شاورما', icon: '/assets/icons/icon-shawarma.svg' },
-    { id: 'burger', name: 'برغر', icon: '/assets/icons/icon-burger.svg' },
-    { id: 'pizza', name: 'بيتزا', icon: '/assets/icons/icon-pizza.svg' },
-    { id: 'main-dishes', name: 'أطباق رئيسية', icon: '/assets/icons/icon-main-dish.svg' },
+    { id: 'shawarma', name: 'شاورما', icon: burgerImage },
+    { id: 'burger', name: 'برغر', icon:  burgerImage},
+    { id: 'pizza', name: 'بيتزا', icon: burgerImage },
+    { id: 'main-dishes', name: 'أطباق رئيسية', icon: burgerImage },
   ];
 
-  // Slider images
   const sliderImages = [
-    '/assets/images/slider-1.jpg',
-    '/assets/images/slider-2.jpg',
-    '/assets/images/slider-3.jpg',
+    burgerImage,burgerImage,burgerImage
   ];
 
   return (
     <>
-      {/* Header with Action Icons */}
-      <header className="main-header">
-        <nav className="header-nav">
-          <ul className="nav-icons">
-            <li className="nav-item">
-              <Link to="/info" className="nav-link" aria-label="معلومات المطعم">
-                <img src="/assets/icons/info.svg" alt="معلومات" />
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/location" className="nav-link" aria-label="موقع المطعم">
-                <img src="/assets/icons/location.svg" alt="موقع" />
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/language" className="nav-link" aria-label="اختيار اللغة">
-                <img src="/assets/icons/language.svg" alt="اللغة" />
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/cart" className="nav-link cart-link" aria-label="السلة">
-                <img src="/assets/icons/cart.svg" alt="السلة" />
-                {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </header>
-
-      {/* Main Content */}
-      <main className="main-content">
-        {/* Restaurant Logo Section */}
-        <section className="logo-section">
-          <div className="logo-background">
-            <img 
-              src="/assets/images/banner-food.jpg" 
-              alt="" 
-              className="background-image" 
-            />
-          </div>
-          <div className="logo-container">
-            <img 
-              src="/assets/images/logo.png" 
-              alt="chHiki Crunch" 
-              className="restaurant-logo" 
-            />
-          </div>
-        </section>
-
-        {/* Menu Title */}
-        <section className="menu-title-section">
+        <div className="menu-title-section">
           <h1 className="menu-title">القائمة</h1>
-        </section>
+        </div>
 
-        {/* Featured Slider */}
-        <section className="featured-slider-section">
+        <div className="featured-slider-section">
           <h2 className="section-title visually-hidden">العروض المميزة</h2>
           <div className="slider-container">
             <div className="slider-wrapper">
@@ -109,10 +51,9 @@ const Home = () => {
               ))}
             </div>
           </div>
-        </section>
+        </div>
 
-        {/* Categories Section */}
-        <section className="categories-section">
+        <div className="categories-section">
           <h2 className="section-title">التصنيفات</h2>
           <div className="categories-grid">
             {categories.map((category) => (
@@ -129,10 +70,8 @@ const Home = () => {
               </article>
             ))}
           </div>
-        </section>
-      </main>
+        </div>
 
-      {/* Footer */}
       <footer className="main-footer">
         <p className="footer-text">أهلاً وسهلاً</p>
       </footer>
