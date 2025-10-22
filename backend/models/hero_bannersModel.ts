@@ -52,10 +52,18 @@ async function updateHeroBannerById(
     return { success: result.affectedRows > 0 };
 }
 
+// Function to delete a Hero Banner by ID
+
+async function deleteHeroBannerById(banner_id: number, restaurant_id: number) {
+    const [result] = await pool.query('DELETE FROM Hero_Banners WHERE banner_id = ? AND restaurant_id = ?', [banner_id, restaurant_id]);
+    return { success: result.affectedRows > 0 };
+}
+
 // exporting all functions
 export {
     getAllRestaurantHeroBanners,
     getHeroBannerById,
     createHeroBanner,
-    updateHeroBannerById
+    updateHeroBannerById,
+    deleteHeroBannerById
 };
