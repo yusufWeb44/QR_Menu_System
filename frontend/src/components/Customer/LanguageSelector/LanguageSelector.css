@@ -79,7 +79,6 @@
     }
 }
 
-/* للأجهزة الصغيرة مثل الجوال */
 @media (max-width: 480px) {
     .language-container h1 {
         font-size: 20px;
