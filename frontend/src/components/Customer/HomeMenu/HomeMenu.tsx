@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import burgerImage from '../../../assets/images/burger.jpeg';
 
 const Home = () => {
-  const [cartCount, setCartCount] = useState(0);
   const [activeSlide, setActiveSlide] = useState(0);
 
   const categories = [
