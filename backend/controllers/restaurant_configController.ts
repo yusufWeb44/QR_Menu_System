@@ -9,7 +9,8 @@ import {
 
 async function getRestaurantConfigContById(req: Request, res: Response) {
         try {
-        const restaurant_id = Number(req.params.restaurant_id); // router.get('/:restaurant_id', getRestaurantConfigContById);
+        // router.get('/restaurants/:restaurant_id/config', getRestaurantConfigContById);
+        const restaurant_id = Number(req.params.restaurant_id);
         const config = await getAllConfigsByRestaurantId(restaurant_id);
         if (config) {
                 res.status(200).json(config);
@@ -27,14 +28,14 @@ async function getRestaurantConfigContById(req: Request, res: Response) {
 
 async function updateRestaurantConfigContById(req: Request, res: Response) {
         try {
-                const restaurant_id = Number(req.params.restaurant_id);
-                const updatedData = req.body;
-                const result = await updateConfigById(restaurant_id, updatedData);
-                if (result) {
-                        res.status(200).json({ message: 'Restaurant Configuration updated successfully' });
-                }
-                else {
-                        res.status(404).json({ message: 'Restaurant Configuration not found' });
+        // router.put('/restaurants/:restaurant_id/config', updateRestaurantConfigContById);
+        const restaurant_id = Number(req.params.restaurant_id);
+        const updatedData = req.body;
+        const result = await updateConfigById(restaurant_id, updatedData);
+        if (result) {
+            res.status(200).json({ message: 'Restaurant Configuration updated successfully' });
+        } else {
+            res.status(404).json({ message: 'Restaurant Configuration not found' });
                 }
         } catch (error) {
                 console.log(error);
