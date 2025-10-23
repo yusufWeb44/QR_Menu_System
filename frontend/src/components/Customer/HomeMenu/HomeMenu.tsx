@@ -20,11 +20,10 @@ const Home = () => {
   return (
     <>
         <div className="menu-title-section">
-          <h1 className="menu-title">القائمة</h1>
+          <h1 className="menu-title">: القائمة</h1>
         </div>
 
         <div className="featured-slider-section">
-          <h2 className="section-title visually-hidden">العروض المميزة</h2>
           <div className="slider-container">
             <div className="slider-wrapper">
               <div className="slider-track">
