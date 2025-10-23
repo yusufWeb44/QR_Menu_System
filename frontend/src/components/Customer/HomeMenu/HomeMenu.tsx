@@ -9,9 +9,9 @@ const Home = () => {
   const [activeSlide] = useState(0);
 
   const categories = [
-    { id: 'shawarma', name: 'شاورما', icon: pizzaImg },
+    { id: 'shawarma', name: 'شاورما', icon: burgerImg },
     { id: 'burger', name: 'برغر', icon: burgerImg },
-    { id: 'pizza', name: 'بيتزا', icon: pizzaImg },
+    { id: 'pizza', name: 'بيتزا', icon: burgerImg },
     { id: 'drinks', name: 'المشروبات', icon: burgerImg }
   ];
 
