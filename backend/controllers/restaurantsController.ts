@@ -14,6 +14,7 @@ import {
 
 async function getAllRestaurantsCont(req: Request, res: Response) {
     try {
+        // router.get('/restaurants', getAllRestaurantsCont);
         const restaurants = await getAllRestaurants();
         res.status(200).json(restaurants);// 200 = OK
     } catch (error) {
@@ -26,7 +27,8 @@ async function getAllRestaurantsCont(req: Request, res: Response) {
 
 async function getRestaurantContById(req: Request, res: Response) {
         try {
-        const restaurant_id = Number(req.params.restaurant_id); // router.get('/:restaurant_id', getRestaurantContById);
+        // router.get('/restaurants/:restaurant_id', getRestaurantContById);
+        const restaurant_id = Number(req.params.restaurant_id);
         const restaurant = await getRestaurantById(restaurant_id);
         if (restaurant) {
             res.status(200).json(restaurant);
@@ -43,7 +45,8 @@ async function getRestaurantContById(req: Request, res: Response) {
 
 async function getRestaurantContByName(req: Request, res: Response) {
     try {
-        const restaurant_name = req.params.restaurant_name; // router.get('/name/:restaurant_name', getRestaurantContByName);
+        // router.get('/restaurants/name/:restaurant_name', getRestaurantContByName);
+        const restaurant_name = req.params.restaurant_name;
         const restaurant = await getRestaurantByName(restaurant_name);
         if (restaurant) {
             res.status(200).json(restaurant);
@@ -60,6 +63,7 @@ async function getRestaurantContByName(req: Request, res: Response) {
 
 async function createRestaurantCont(req: Request, res: Response) {
         try {
+        // router.post('/restaurants', createRestaurantCont);
         const { restaurant_name, restaurant_phone, restaurant_email, restaurant_description } = req.body;
         const result = await createRestaurant({ restaurant_name, restaurant_phone, restaurant_email, restaurant_description });
         res.status(201).json(result); // 201 = Created
@@ -73,7 +77,8 @@ async function createRestaurantCont(req: Request, res: Response) {
 
 async function deleteRestaurantContById(req: Request, res: Response) {
         try {
-        const restaurant_id = Number(req.params.restaurant_id); // router.delete('/:restaurant_id', deleteRestaurantContById);
+        // router.delete('/restaurants/:restaurant_id', deleteRestaurantContById);
+        const restaurant_id = Number(req.params.restaurant_id);
         const result  = await deleteRestaurantById(restaurant_id);
         res.status(200).json(result);
         } catch (error) {
@@ -85,7 +90,8 @@ async function deleteRestaurantContById(req: Request, res: Response) {
 // Function to update a restaurant by ID
 async function updateRestaurantContById(req: Request, res: Response) {
         try {
-        const restaurant_id = Number(req.params.restaurant_id); // router.put('/:restaurant_id', updateRestaurantContById);
+        // router.put('/restaurants/:restaurant_id', updateRestaurantContById);
+        const restaurant_id = Number(req.params.restaurant_id);
         const { restaurant_name, restaurant_phone, restaurant_email, restaurant_description } = req.body;
         const result = await updateRestaurantById(restaurant_id, { restaurant_name, restaurant_phone, restaurant_email, restaurant_description });
         res.status(200).json(result);
@@ -99,7 +105,8 @@ async function updateRestaurantContById(req: Request, res: Response) {
 
 async function getRestaurantBasicInfoCont(req: Request, res: Response) {                                                                                    
     try {
-        const restaurant_id = Number(req.params.restaurant_id) // router.get('/:restaurant_id/basic-info', getRestaurantBasicInfoCont);
+        // router.get('/restaurants/:restaurant_id/basic-info', getRestaurantBasicInfoCont);
+        const restaurant_id = Number(req.params.restaurant_id);
         const restaurant = await getRestaurantBasicInfo(restaurant_id);
         if (restaurant) {
             res.status(200).json(restaurant);

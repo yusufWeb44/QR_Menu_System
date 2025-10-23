@@ -9,6 +9,9 @@ import menuCategoryRoutes from './routers/menuCategoriesRoutes';
 import menuItemRoutes from './routers/menuItemsRoutes';
 import menuImageRoutes from './routers/menuImagesRoutes';
 
+// import routes from './routers/';
+// hero_bannersRoutes, branchesRoutes, restaurant_configRoutes, restauarantsRoutes
+
 
 dotenv.config();
 

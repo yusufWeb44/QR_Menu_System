@@ -16,7 +16,8 @@ updateBranchAddressById
 
 async function getAllBranchesByRestaurantIdCount(req: Request, res: Response) {
         try {
-        const restaurant_id = parseInt(req.params.restaurant_id, 10); // router.get('/restaurant/:restaurant_id', getAllBranchesContByRestaurantId);
+        // router.get('/restaurants/:restaurant_id/branches', getAllBranchesByRestaurantIdCount);
+        const restaurant_id = parseInt(req.params.restaurant_id, 10);
         const branches = await getAllBranchesByRestaurantId(restaurant_id);
         res.status(200).json(branches); // 200 = OK
         } catch (error) {
@@ -29,7 +30,8 @@ async function getAllBranchesByRestaurantIdCount(req: Request, res: Response) {
 
 async function getBranchContById(req: Request, res: Response) {
         try {
-        const branch_id = Number(req.params.branch_id); // router.get('/:branch_id', getBranchContById);
+        // router.get('/branches/:branch_id', getBranchContById);
+        const branch_id = Number(req.params.branch_id);
         const branch = await getBranchById(branch_id);
         res.status(200).json(branch); // 200 = OK
         } catch (error) {
@@ -42,7 +44,8 @@ async function getBranchContById(req: Request, res: Response) {
 
 async function getBranchContByName(req: Request, res: Response) {
         try {
-        const branch_name = req.params.branch_name; // router.get('/name/:branch_name', getBranchContByName);
+        // router.get('/branches/name/:branch_name', getBranchContByName);
+        const branch_name = req.params.branch_name;
         const branch = await getBranchByName(branch_name);
         res.status(200).json(branch); // 200 = OK
         } catch (error) {
@@ -55,7 +58,8 @@ async function getBranchContByName(req: Request, res: Response) {
 
 async function createBranchCont(req: Request, res: Response) {
         try {
-        const { restaurant_id, branch_name, branch_address, branch_phone, password } = req.body; // router.post('/', createBranchCont);
+        // router.post('/branches', createBranchCont);
+        const { restaurant_id, branch_name, branch_address, branch_phone, password } = req.body;
         const result = await createBranch({ restaurant_id, branch_name, branch_address, branch_phone, password });
         if (result) {
             res.status(201).json({ message: 'Branch created successfully' }); // 201 = Created
@@ -72,7 +76,8 @@ async function createBranchCont(req: Request, res: Response) {
 
 async function deleteBranchContById(req: Request, res: Response) {
         try {
-        const branch_id = Number(req.params.branch_id); // router.delete('/:branch_id', deleteBranchContById);
+        // router.delete('/branches/:branch_id', deleteBranchContById);
+        const branch_id = Number(req.params.branch_id);
         const result = await deleteBranchById(branch_id);
         if (result) {
             res.status(200).json({ message: 'Branch deleted successfully' }); // 200 = OK
@@ -89,7 +94,8 @@ async function deleteBranchContById(req: Request, res: Response) {
 
 async function updateBranchPasswordContById(req: Request, res: Response) {
         try {
-        const branch_id = Number(req.params.branch_id); // router.put('/:branch_id/password', updateBranchPasswordContById);
+        // router.put('/branches/:branch_id/password', updateBranchPasswordContById);
+        const branch_id = Number(req.params.branch_id);
         const { newPassword } = req.body;
         const result = await updateBranchPasswordById(branch_id, newPassword);
         if (result) {
@@ -107,7 +113,8 @@ async function updateBranchPasswordContById(req: Request, res: Response) {
 
 async function updateBranchPhoneContById(req: Request, res: Response) {
         try {
-        const branch_id = Number(req.params.branch_id); // router.put('/:branch_id/phone', updateBranchPhoneContById);
+        // router.put('/branches/:branch_id/phone', updateBranchPhoneContById);
+        const branch_id = Number(req.params.branch_id);
         const { newPhone } = req.body;
         const result = await updateBranchPhoneById(branch_id, newPhone);
         if (result) {
@@ -125,7 +132,8 @@ async function updateBranchPhoneContById(req: Request, res: Response) {
 
 async function updateBranchNameContById(req: Request, res: Response) {
         try {
-        const branch_id = Number(req.params.branch_id); // router.put('/:branch_id/name', updateBranchNameContById);
+        // router.put('/branches/:branch_id/name', updateBranchNameContById);
+        const branch_id = Number(req.params.branch_id);
         const { newName } = req.body;
         const result = await updateBranchNameById(branch_id, newName);
         if (result) {
@@ -143,7 +151,8 @@ async function updateBranchNameContById(req: Request, res: Response) {
 
 async function updateBranchAddressContById(req: Request, res: Response) {
         try {
-        const branch_id = Number(req.params.branch_id); // router.put('/:branch_id/address', updateBranchAddressContById);
+        // router.put('/branches/:branch_id/address', updateBranchAddressContById);
+        const branch_id = Number(req.params.branch_id);
         const { newAddress } = req.body;
         const result = await updateBranchAddressById(branch_id, newAddress);
         if (result) {
