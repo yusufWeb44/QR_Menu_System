@@ -18,7 +18,7 @@ async function getBranchByName(branch_name: string) {
 // Function to get a Branch by ID
 
 async function getBranchById(branch_id: number) {
-        const [rows] = await pool.query('SELECT * FROM Branches WHERE branch_id = ?', [branch_id]);
+        const  [rows] = await pool.query('SELECT * FROM Branches WHERE branch_id = ?', [branch_id]);
     return rows[0];
 }
 
@@ -41,8 +41,8 @@ async function createBranch(branchData:
 
 // Function to Delete a Branch by ID
 
-async function deleteBranchById(id: number) {
-    const [result] = await pool.query('DELETE FROM Branches WHERE branch_id = ?', [id]);
+async function deleteBranchById(branch_id: number) {
+    const [result] = await pool.query('DELETE FROM Branches WHERE branch_id = ?', [branch_id]);
     return { success: result.affectedRows > 0 };
 }
 

@@ -1,9 +1,13 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import HomeMenu from './components/Customer/HomeMenu/HomeMenu';
-import Category from './Category';
+import Category from './components/Customer/Categories/Category';
 import LanguageSelector from './components/Customer/LanguageSelector/LanguageSelector';
 import './App.css';
 import Splash from './components/Customer/Splash/Splash';
+
+
+
+
 
 function App() {
   return (
