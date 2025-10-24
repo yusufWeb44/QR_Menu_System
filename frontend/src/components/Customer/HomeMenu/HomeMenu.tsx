@@ -5,6 +5,7 @@ import CategoryItem from '../categoriesİtems/categoryItem';
 import SpecialMeals from '../SpecialMeals/SpecialMeals';
 import { Link } from 'react-router-dom';
 
+
 const Home = () => {
   const [activeSlide] = useState(0);
 
@@ -26,7 +27,7 @@ const Home = () => {
       cnt: 1,
       price: 250 ,
       categoryId: 'pizza',
-      discount:0
+      discount:10
     },
     {
       id: 2,
@@ -36,7 +37,7 @@ const Home = () => {
       cnt: 1,
       price: 300,
       categoryId: 'burger',
-      discount:0
+      discount:5
     },
   ];
 

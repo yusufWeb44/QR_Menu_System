@@ -15,13 +15,14 @@ interface SpecialMealsProps {
 
 export default function SpecialMeals({discount, name, pic, about, cnt, price }: SpecialMealsProps) {
   const [count, setCount] = useState(cnt);
+  const discountedPrice = price * count * (1 - discount / 100);
 
   const Increase = () => {
     setCount(count + 1);
   };
 
   const Decrease = () => {
-    if (count > 0) {
+    if (count > 1) {
       setCount(count - 1);
     }
   };
@@ -48,7 +49,7 @@ export default function SpecialMeals({discount, name, pic, about, cnt, price }: 
           <span>{count}</span>
           <FontAwesomeIcon icon={faPlus} onClick={Increase}/>
         </div>
-        <p className="price">{price*count} TL</p>
+        <p className="price">{discountedPrice} TL</p>
       </div>
       <button onClick={AddToCart}>إضافة الى السلة</button>
     </article>

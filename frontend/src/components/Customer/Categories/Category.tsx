@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import './Category.css';
-import SpecialMeals from '../SpecialMeals/SpecialMeals';
 import CategoryItem from '../categoriesİtems/categoryItem';
 import burgerImg from '../../../assets/images/burger.png';
+import ItemCard from '../ItemCard/ItemCard';
+import MealModal from '../MealModal/MealModal';
 
 /**
  * Category Component - صفحة التصنيف
@@ -12,6 +13,8 @@ import burgerImg from '../../../assets/images/burger.png';
 const Category = () => {
   const { categoryId } = useParams();
   const [searchQuery, setSearchQuery] = useState('');
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedMeal, setSelectedMeal] = useState(null);
 
   // Categories tabs data
   const categoryTabs = [
@@ -194,9 +197,19 @@ const Category = () => {
     return category ? category.name : 'القائمة';
   };
 
+  const handleOpenMeal = (meal: Meal) => {
+    setSelectedMeal(meal);
+    setIsModalOpen(true);
+  };
+
+  // إغلاق المودال
+  const handleCloseMeal = () => {
+    setIsModalOpen(false);
+    setSelectedMeal(null);
+  };
+
   return (
     <>
-      {/* Main Content */}
       <section className="category-title-section">
         <h1 className="category-title">{getCategoryName()}</h1>
       </section>
@@ -213,7 +226,9 @@ const Category = () => {
               >
                 <CategoryItem 
                   name={category.name}
-                  icon={category.icon} id={''}                />
+                  icon={category.icon} 
+                  id={''}                
+                />
               </Link>
             ))}
           </div>
@@ -245,18 +260,17 @@ const Category = () => {
         <div className="meals-list">
           {filteredMeals.length > 0 ? (
             filteredMeals.map((meal) => (
-              <div 
-                key={meal.id} 
-                className="meal-card-wrapper"
-              >
-                <SpecialMeals 
+              <div key={meal.id} className="meal-card-wrapper">
+                <ItemCard 
                   id={meal.id}
-                  pic={meal.image}
-                  about={meal.description}
                   name={meal.name}
-                  cnt={1}
+                  pic={meal.image}
+                  discreption={meal.description}
                   price={meal.price}
+                  categoryId={categoryId || ''}
+                  cnt={1}
                   discount={meal.discount}
+                  onCartClick={() => handleOpenMeal(meal)}
                 />
               </div>
             ))
@@ -268,7 +282,11 @@ const Category = () => {
         </div>
       </section>
 
-      
+      <MealModal 
+        isOpen={isModalOpen}
+        onClose={handleCloseMeal}
+        meal={selectedMeal}
+      />
     </>
   );
 };

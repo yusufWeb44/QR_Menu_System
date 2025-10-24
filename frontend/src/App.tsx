@@ -5,10 +5,6 @@ import LanguageSelector from './components/Customer/LanguageSelector/LanguageSel
 import './App.css';
 import Splash from './components/Customer/Splash/Splash';
 
-
-
-
-
 function App() {
   return (
     <div className='container'>
