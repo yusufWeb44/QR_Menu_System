@@ -1,74 +1,41 @@
-//      src/server.ts
-import express, { Express, Request, Response, NextFunction } from 'express';
+import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
-
-// تصدير الرواتر
-
-import menuCategoryRoutes from './routers/menuCategoriesRoutes';
-import menuItemRoutes from './routers/menuItemsRoutes';
-import menuImageRoutes from './routers/menuImagesRoutes';
-
-// import routes from './routers/';
-// hero_bannersRoutes, branchesRoutes, restaurant_configRoutes, restauarantsRoutes
+import bodyParser from 'body-parser';
+import restaurantsRoutes from './routers/restaurantsRoutes';
+import restautant_config from './routers/restaurant_configRoutes';
+import menuItemsRoutes from './routers/menuItemsRoutes';
+import menuImagesRoutes from './routers/menuImagesRoutes';
+import menuCategoriesRoutes from './routers/menuCategoriesRoutes';
+import hero_bannersRoutes from './routers/hero_BannersRoutes';
+import branchesRoutes from './routers/branchesRoutes';
 
 
-dotenv.config();
+const app: Application = express();
 
-const app: Express = express();
+// Middleware setup
+app.use(cors()); // السماح بطلبات من مصادر مختلفة (frontend مثلاً)
+app.use(bodyParser.json()); // لتحليل بيانات JSON القادمة من الطلبات
+app.use(bodyParser.urlencoded({ extended: true }));
+
+// Routes
+//  الآن جميع المسارات تبدأ بـ /api
+// مثال: GET /api/restaurants  أو  GET /api/restaurants/3
+app.use('/api', restaurantsRoutes); 
+app.use('/api', restautant_config);
+app.use('/api', menuItemsRoutes);
+app.use('/api', menuImagesRoutes);
+app.use('/api', menuCategoriesRoutes);
+app.use('/api', hero_bannersRoutes);
+app.use('/api', branchesRoutes);
+
+// اختبار نقطة البداية
+app.get('/', (req: Request, res: Response) => {
+  res.send('🍽️ Restaurant API is running...');
+});
+
+// Server setup
 const PORT = process.env.PORT || 5000;
 
-
-// CORS
-app.use(cors());
-
-// Body Parser
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-
-
-//  Health Check 
-app.get('/api/health', (req: Request, res: Response) => {
-  res.json({
-    success: true,
-    message: 'Server is running',
-    timestamp: new Date().toISOString()
-  });
-});
-
-//  Routes 
-
-// Menu Routes
-app.use('/api/menu', menuCategoryRoutes);
-app.use('/api/menu', menuItemRoutes);
-app.use('/api/menu', menuImageRoutes);
-
-//  Global Error Handling Middleware 
-
-// 404 Not Found
-app.use((req: Request, res: Response) => {
-  res.status(404).json({
-    success: false,
-    message: 'Route not found',
-    path: req.path
-  });
-});
-
-// Error Handler
-app.use((error: any, req: Request, res: Response, next: NextFunction) => {
-  console.error('Error:', error);
-
-  res.status(error.status || 500).json({
-    success: false,
-    message: error.message || 'Internal Server Error',
-    error: process.env.NODE_ENV === 'development' ? error : {}
-  });
-});
-
-//  Start Server 
 app.listen(PORT, () => {
-  console.log(`🚀 Server is running on port ${PORT}`);
-  console.log(`📝 Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`🏥 Health check: http://localhost:${PORT}/api/health`);
+  console.log(`✅ Server is running on http://localhost:${PORT}`);
 });
