@@ -3,14 +3,16 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faMinus } from '@fortawesome/free-solid-svg-icons'; 
 
 interface SpecialMealsProps {
+  id:number
   name: string;
   pic: string;
   about: string;
   cnt: number;
-  price: string;
+  price: number;
+  discount:number
 }
 
-export default function SpecialMeals({ name, pic, about, cnt, price }: SpecialMealsProps) {
+export default function SpecialMeals({discount, name, pic, about, cnt, price }: SpecialMealsProps) {
   const [count, setCount] = useState(cnt);
 
   const Increase = () => {
@@ -31,6 +33,9 @@ export default function SpecialMeals({ name, pic, about, cnt, price }: SpecialMe
 
   return (
     <article className="SpecialMeals-card">
+      <div className='discount-value'>
+        {discount}
+      </div>
       <div className="SpecialMeals-icon">
         <img src={pic} alt={name} />
       </div>
@@ -42,7 +47,7 @@ export default function SpecialMeals({ name, pic, about, cnt, price }: SpecialMe
           <span>{count}</span>
           <FontAwesomeIcon icon={faPlus} onClick={Increase}/>
         </div>
-        <p className="price">{price}</p>
+        <p className="price">{price*count} TL</p>
       </div>
       <button onClick={AddToCart}>اضافة الى السلة</button>
     </article>

@@ -3,11 +3,15 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
+    
+    padding: 20px;
 }
 
 .language-container h1{
     color: #1A8A8A;
     font-weight: bold;
+    margin-bottom: 30px;
+    font-size: 28px;
 }
 
 .language-options{
@@ -19,87 +23,82 @@
 
 .language-button{
     display: flex;
-    justify-content: space-between;
+    justify-content: space-between; 
     align-items: center;
-    width: 250px;
-    height: 50px;
+    width: 280px;
+    height: 55px;
     color: white;
     background-color: #1A8A8A;
     border: none;
-    border-radius: 25px;
-    font-size: 18px;
+    border-radius: 27px;
+    font-size: 19px;
     font-weight: bold;
-    padding: 10px;
+    padding: 10px 20px; 
     cursor: pointer;
-    box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.226);
-    transition-duration: 0.2s;
-    transition-timing-function: ease;
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.2s ease;
+    overflow: hidden;
+    position: relative;
 }
 
 .language-button:hover{
-    scale: 1.014;
+    transform: scale(1.05);
 }
 
-.button-emoji-Ae{
-    scale: 0.6;
-    margin-right: 145px;
+.language-button span:first-child{
+    z-index: 2;
+    position: relative;
 }
 
-.button-emoji-Us{
-    scale: 0.6;
-    margin-right: 120px;
-}
-
+.button-emoji-Ae,
+.button-emoji-Us,
 .button-emoji-Tr{
-    scale: 0.6;
-    margin-right: 125px;
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
+    .language-container h1 {
+        font-size: 24px;
+        margin-bottom: 25px;
+    }
+
+    .language-options {
+        gap: 18px;
+    }
+
+    .language-button {
+        width: 240px;
+        height: 50px;
+        font-size: 17px;
+        padding: 10px 18px;
+    }
+
+    .button-emoji-Ae,
+    .button-emoji-Us,
+    .button-emoji-Tr{
+        width: 35px;
+        height: 35px;
+    }
+}
+
+@media (max-width: 360px) {
     .language-container h1 {
         font-size: 22px;
     }
 
     .language-button {
-        width: 200px;
-        height: 45px;
+        width: 220px;
+        height: 48px;
         font-size: 16px;
-    }
-
-    .button-emoji-Ae {
-        margin-right: 100px;
-    }
-
-    .button-emoji-Us {
-        margin-right: 80px;
-    }
-
-    .button-emoji-Tr {
-        margin-right: 85px;
-    }
-}
-
-@media (max-width: 480px) {
-    .language-container h1 {
-        font-size: 20px;
-        text-align: center;
-    }
-
-    .language-options {
-        gap: 15px;
-    }
-
-    .language-button {
-        width: 170px;
-        height: 42px;
-        font-size: 15px;
-        border-radius: 20px;
+        padding: 8px 16px;
     }
 
     .button-emoji-Ae,
     .button-emoji-Us,
-    .button-emoji-Tr {
-        scale: 0.55;
-        margin-right: 60px;
+    .button-emoji-Tr{
+        width: 32px;
+        height: 32px;
     }
 }
