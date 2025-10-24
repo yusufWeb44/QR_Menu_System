@@ -1,24 +1,24 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import ItemCard from '../ItemCard/ItemCard';
 import './Category.css';
+import SpecialMeals from '../SpecialMeals/SpecialMeals';
+import CategoryItem from '../categoriesİtems/categoryItem';
+import burgerImg from '../../../assets/images/burger.png';
 
 /**
  * Category Component - صفحة التصنيف
- * تعرض قائمة الوجبات ويستخدم ItemCard لعرض التفاصيل
+ * تعرض قائمة الوجبات حسب الفئة المختارة
  */
 const Category = () => {
-  const { categoryId } = useParams<{ categoryId: string }>();
-  const [cartCount, setCartCount] = useState(0);
+  const { categoryId } = useParams();
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedMealId, setSelectedMealId] = useState<number | null>(null);
 
   // Categories tabs data
   const categoryTabs = [
-    { id: 'shawarma', name: 'شاورما', icon: '/assets/icons/icon-shawarma.svg' },
-    { id: 'pizza', name: 'بيتزا', icon: '/assets/icons/icon-pizza.svg' },
-    { id: 'burger', name: 'برغر', icon: '/assets/icons/icon-burger.svg' },
-    { id: 'drinks', name: 'مشروبات', icon: '/assets/icons/icon-drinks.svg' },
+    { id: 'shawarma', name: 'شاورما', icon: burgerImg },
+    { id: 'pizza', name: 'بيتزا', icon: burgerImg },
+    { id: 'burger', name: 'برغر', icon: burgerImg },
+    { id: 'drinks', name: 'مشروبات', icon: burgerImg },
   ];
 
   // Meals data - 16 وجبة كاملة
@@ -27,8 +27,8 @@ const Category = () => {
     {
       id: 1,
       name: 'شاورما دجاج',
-      price: 70,
-      image: '/assets/images/meals/shawarma-1.jpg',
+      price: 125 ,
+      image: burgerImg,
       category: 'shawarma',
       description: 'ساندويتش شاورما دجاج طازجة مع الخضار والصوص الخاص، يقدم في خبز طازج مع مخلل وثوم',
       discount: 0
@@ -36,8 +36,8 @@ const Category = () => {
     {
       id: 2,
       name: 'شاورما أكسترا',
-      price: 120,
-      image: '/assets/images/meals/shawarma-2.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'shawarma',
       description: 'شاورما دجاج حجم كبير مع كمية إضافية من الدجاج والخضار الطازجة مع البطاطس',
       discount: 10
@@ -45,8 +45,8 @@ const Category = () => {
     {
       id: 3,
       name: 'وجبة شاورما عربي',
-      price: 200,
-      image: '/assets/images/meals/shawarma-3.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'shawarma',
       description: 'وجبة شاورما كاملة مع أرز بسمتي، سلطة طازجة، مخلل، وصلصات متنوعة',
       discount: 15
@@ -54,8 +54,8 @@ const Category = () => {
     {
       id: 4,
       name: 'شاورما لحم',
-      price: 90,
-      image: '/assets/images/meals/shawarma-4.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'shawarma',
       description: 'شاورما لحم بقري طازجة مع البهارات الخاصة والخضار والصوص اللذيذ',
       discount: 0
@@ -65,8 +65,8 @@ const Category = () => {
     {
       id: 5,
       name: 'بيتزا مارغريتا',
-      price: 150,
-      image: '/assets/images/meals/pizza-1.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'pizza',
       description: 'بيتزا إيطالية كلاسيكية مع صلصة الطماطم وجبن موزاريلا طازجة والريحان',
       discount: 10
@@ -74,8 +74,8 @@ const Category = () => {
     {
       id: 6,
       name: 'بيتزا بيبروني',
-      price: 170,
-      image: '/assets/images/meals/pizza-2.jpg',
+      price: 175,
+      image: burgerImg,
       category: 'pizza',
       description: 'بيتزا بيبروني الإيطالية الحارة مع جبن موزاريلا وصلصة طماطم غنية',
       discount: 0
@@ -83,8 +83,8 @@ const Category = () => {
     {
       id: 7,
       name: 'بيتزا خضار',
-      price: 140,
-      image: '/assets/images/meals/pizza-3.jpg',
+      price: 14,
+      image: burgerImg,
       category: 'pizza',
       description: 'بيتزا صحية بالفلفل الملون والزيتون والفطر والبصل مع جبن خفيف',
       discount: 0
@@ -93,18 +93,18 @@ const Category = () => {
       id: 8,
       name: 'بيتزا مشكلة',
       price: 190,
-      image: '/assets/images/meals/pizza-4.jpg',
+      image: burgerImg,
       category: 'pizza',
       description: 'بيتزا شاملة باللحم والدجاج والخضار المتنوعة مع جبن ثلاثي',
-      discount: 5
+      discount: 0
     },
 
     // برغر
     {
       id: 9,
       name: 'هامبرغر كلاسيك',
-      price: 90,
-      image: '/assets/images/meals/burger-1.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'burger',
       description: 'برغر لحم بقري طازج 150 جرام مع الخس والطماطم والبصل وصوص خاص',
       discount: 0
@@ -112,8 +112,8 @@ const Category = () => {
     {
       id: 10,
       name: 'تشيز برغر',
-      price: 110,
-      image: '/assets/images/meals/burger-2.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'burger',
       description: 'برغر لحم مع شريحة جبن شيدر ذائبة، خس، طماطم، ومخلل',
       discount: 0
@@ -121,8 +121,8 @@ const Category = () => {
     {
       id: 11,
       name: 'باربيكيو برغر',
-      price: 130,
-      image: '/assets/images/meals/burger-3.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'burger',
       description: 'برغر لحم مشوي مع صوص الباربيكيو الخاص، بصل مقرمش، وجبن',
       discount: 10
@@ -130,8 +130,8 @@ const Category = () => {
     {
       id: 12,
       name: 'دبل برغر',
-      price: 160,
-      image: '/assets/images/meals/burger-4.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'burger',
       description: 'برغر مزدوج بقطعتين لحم 150 جرام لكل قطعة مع جبن مزدوج وخضار',
       discount: 15
@@ -141,8 +141,8 @@ const Category = () => {
     {
       id: 13,
       name: 'عصير برتقال طازج',
-      price: 30,
-      image: '/assets/images/meals/drink-1.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'drinks',
       description: 'عصير برتقال طبيعي 100% معصور طازج بدون سكر أو مواد حافظة',
       discount: 0
@@ -151,7 +151,7 @@ const Category = () => {
       id: 14,
       name: 'كوكاكولا',
       price: 15,
-      image: '/assets/images/meals/drink-2.jpg',
+      image: burgerImg,
       category: 'drinks',
       description: 'مشروب غازي كوكاكولا بارد 330 مل',
       discount: 0
@@ -159,8 +159,8 @@ const Category = () => {
     {
       id: 15,
       name: 'عصير موز بالحليب',
-      price: 35,
-      image: '/assets/images/meals/drink-3.jpg',
+      price: 125,
+      image: burgerImg,
       category: 'drinks',
       description: 'ميلك شيك موز طازج مع الحليب الطبيعي والعسل',
       discount: 0
@@ -168,52 +168,19 @@ const Category = () => {
     {
       id: 16,
       name: 'ماء معدني',
-      price: 10,
-      image: '/assets/images/meals/drink-4.jpg',
+      price: 125 ,
+      image: burgerImg,
       category: 'drinks',
       description: 'ماء معدني طبيعي بارد 500 مل',
       discount: 0
     },
   ];
 
-  // Filter meals by category
+  // Filter meals by category and search query
   const filteredMeals = meals.filter(meal => 
     meal.category === categoryId && 
-    meal.name.includes(searchQuery)
+    meal.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
-
-  // Get selected meal
-  const selectedMeal = meals.find(m => m.id === selectedMealId);
-
-  // Handle meal click - open ItemCard
-  const handleMealClick = (mealId: number) => {
-    setSelectedMealId(mealId);
-  };
-
-  // Handle close ItemCard
-  const handleCloseItemCard = () => {
-    setSelectedMealId(null);
-  };
-
-  // Handle add to cart from ItemCard
-  const handleAddToCartFromCard = (quantity: number, addons: number[]) => {
-    setCartCount(prev => prev + quantity);
-    const mealName = selectedMeal?.name || '';
-    console.log(`Added ${quantity} of ${mealName} with addons:`, addons);
-    alert(`تمت إضافة ${quantity} × ${mealName} إلى السلة`);
-    handleCloseItemCard();
-  };
-
-  // Handle quick add to cart from list
-  const handleQuickAddToCart = (mealId: number, e: React.MouseEvent) => {
-    e.stopPropagation();
-    setCartCount(prev => prev + 1);
-    const meal = meals.find(m => m.id === mealId);
-    console.log(`Quick added meal ${mealId} to cart`);
-    if (meal) {
-      alert(`تمت إضافة ${meal.name} إلى السلة`);
-    }
-  };
 
   // Handle search
   const handleSearch = (e: React.FormEvent) => {
@@ -229,140 +196,79 @@ const Category = () => {
 
   return (
     <>
-      {/* Header */}
-      <header className="main-header">
-        <div className="header-back">
-          <Link to="/homeMenu" className="back-button" aria-label="العودة للقائمة">
-            <img src="/assets/icons/back-arrow.svg" alt="رجوع" />
-          </Link>
-        </div>
-
-        <nav className="header-nav">
-          <ul className="nav-icons">
-            <li className="nav-item">
-              <Link to="/info" className="nav-link" aria-label="معلومات المطعم">
-                <img src="/assets/icons/info.svg" alt="معلومات" />
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/location" className="nav-link" aria-label="موقع المطعم">
-                <img src="/assets/icons/location.svg" alt="موقع" />
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/language" className="nav-link" aria-label="اختيار اللغة">
-                <img src="/assets/icons/language.svg" alt="اللغة" />
-              </Link>
-            </li>
-            <li className="nav-item">
-              <Link to="/cart" className="nav-link cart-link" aria-label="السلة">
-                <img src="/assets/icons/cart.svg" alt="السلة" />
-                {cartCount > 0 && <span className="cart-badge">{cartCount}</span>}
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </header>
-
       {/* Main Content */}
-      <main className="main-content">
-        <section className="logo-section">
-          <div className="logo-container">
-            <img src="/assets/images/logo.png" alt="Hiki Crunch" className="restaurant-logo" />
+      <section className="category-title-section">
+        <h1 className="category-title">{getCategoryName()}</h1>
+      </section>
+
+      <section className="categories-scroll-section">
+        <h2 className="visually-hidden">تصفح التصنيفات</h2>
+        <div className="categories-scroll">
+          <div className="scroll-wrapper">
+            {categoryTabs.map((category) => (
+              <Link
+                key={category.id}
+                to={`/category/${category.id}`}
+                className={`category-tab ${categoryId === category.id ? 'active' : ''}`}
+              >
+                <CategoryItem 
+                  name={category.name}
+                  icon={category.icon} id={''}                />
+              </Link>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="category-title-section">
-          <h1 className="category-title">{getCategoryName()}</h1>
-        </section>
+      <section className="search-section">
+        <div className="search-container">
+          <form className="search-form" role="search" onSubmit={handleSearch}>
+            <label htmlFor="meal-search" className="visually-hidden">ابحث عن الوجبة</label>
+            <input
+              type="search"
+              id="meal-search"
+              className="search-input"
+              placeholder="ابحث عن وجبتك المفضلة"
+              name="search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+            <button type="submit" className="search-button" aria-label="بحث">
+              <img src="/assets/icons/search.svg" alt="" />
+            </button>
+          </form>
+        </div>
+      </section>
 
-        <section className="categories-scroll-section">
-          <h2 className="visually-hidden">تصفح التصنيفات</h2>
-          <div className="categories-scroll">
-            <div className="scroll-wrapper">
-              {categoryTabs.map((category) => (
-                <Link
-                  key={category.id}
-                  to={`/category/${category.id}`}
-                  className={`category-tab ${categoryId === category.id ? 'active' : ''}`}
-                >
-                  <img src={category.icon} alt="" className="tab-icon" />
-                  <span className="tab-name">{category.name}</span>
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="search-section">
-          <div className="search-container">
-            <form className="search-form" role="search" onSubmit={handleSearch}>
-              <label htmlFor="meal-search" className="visually-hidden">ابحث عن الوجبة</label>
-              <input
-                type="search"
-                id="meal-search"
-                className="search-input"
-                placeholder="ابحث عن وجبتك المفضلة"
-                name="search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-              />
-              <button type="submit" className="search-button" aria-label="بحث">
-                <img src="/assets/icons/search.svg" alt="" />
-              </button>
-            </form>
-          </div>
-        </section>
-
-        <section className="meals-section">
-          <h2 className="visually-hidden">قائمة الوجبات</h2>
-          <div className="meals-list">
-            {filteredMeals.length > 0 ? (
-              filteredMeals.map((meal) => (
-                <div 
-                  key={meal.id} 
-                  onClick={() => handleMealClick(meal.id)}
-                  className="meal-card-wrapper"
-                >
-                  <article className="meal-card">
-                    <div className="meal-info">
-                      <h3 className="meal-name">{meal.name}</h3>
-                      <p className="meal-price">
-                        {meal.price}
-                        <span className="currency">₺</span>
-                      </p>
-                    </div>
-                    <div className="meal-image-wrapper">
-                      <img src={meal.image} alt={meal.name} className="meal-image" />
-                    </div>
-                    <button
-                      className="add-to-cart-btn"
-                      onClick={(e) => handleQuickAddToCart(meal.id, e)}
-                      aria-label={`أضف ${meal.name} إلى السلة`}
-                    >
-                      <img src="/assets/icons/cart.svg" alt="" />
-                    </button>
-                  </article>
-                </div>
-              ))
-            ) : (
-              <div className="no-results">
-                <p>لا توجد وجبات في هذا التصنيف</p>
+      <section className="meals-section">
+        <h2 className="visually-hidden">قائمة الوجبات</h2>
+        <div className="meals-list">
+          {filteredMeals.length > 0 ? (
+            filteredMeals.map((meal) => (
+              <div 
+                key={meal.id} 
+                className="meal-card-wrapper"
+              >
+                <SpecialMeals 
+                  id={meal.id}
+                  pic={meal.image}
+                  about={meal.description}
+                  name={meal.name}
+                  cnt={1}
+                  price={meal.price}
+                  discount={meal.discount}
+                />
               </div>
-            )}
-          </div>
-        </section>
-      </main>
+            ))
+          ) : (
+            <div className="no-results">
+              <p>لا توجد وجبات في هذا التصنيف</p>
+            </div>
+          )}
+        </div>
+      </section>
 
-      {/* ItemCard Component */}
-      {selectedMeal && (
-        <ItemCard
-          meal={selectedMeal}
-          isOpen={!!selectedMealId}
-          onClose={handleCloseItemCard}
-          onAddToCart={handleAddToCartFromCard}
-        />
-      )}
+      
     </>
   );
 };

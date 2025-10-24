@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import pizzaImg from '../../../assets/images/pizza.png';
 import burgerImg from '../../../assets/images/burger.png';
 import sliderImg from '../../../assets/images/slider.png';
 import CategoryItem from '../categoriesİtems/categoryItem';
 import SpecialMeals from '../SpecialMeals/SpecialMeals';
+import { Link } from 'react-router-dom';
 
 const Home = () => {
   const [activeSlide] = useState(0);
@@ -17,13 +17,16 @@ const Home = () => {
 
   const sliderImages = [sliderImg, sliderImg, sliderImg];
 
-  const specialMeals = [{
+  const specialMeals = [
+    {
       id: 1,
       name: 'بيتزا مارغريتا',
-      pic: pizzaImg,
+      pic: burgerImg,
       about: 'بيتزا إيطالية أصلية مع جبنة موزاريلا طازجة',
       cnt: 1,
-      price: '250 TL'
+      price: 250 ,
+      categoryId: 'pizza',
+      discount:0
     },
     {
       id: 2,
@@ -31,7 +34,9 @@ const Home = () => {
       pic: burgerImg,
       about: 'برغر لحم بقري مع خضار طازجة وصوص خاص',
       cnt: 1,
-      price: '300 TL'
+      price: 300,
+      categoryId: 'burger',
+      discount:0
     },
   ];
 
@@ -71,12 +76,17 @@ const Home = () => {
         <h2 className="section-title">: التصنيفات</h2>
         <div className="categories-grid">
           {categories.map((category) => (
-            <CategoryItem
+            <Link 
+              to={`/category/${category.id}`}
               key={category.id}
-              id={category.id}
-              name={category.name}
-              icon={category.icon}
-            />
+              className="category-link"
+            >
+              <CategoryItem
+                id=''
+                name={category.name}
+                icon={category.icon}
+              />
+            </Link>
           ))}
         </div>
       </div>
@@ -85,14 +95,16 @@ const Home = () => {
         <h2 className="section-title">: الوجبات المميزة</h2>
         <div className='SpecialMeals-container'>
           {specialMeals.map((meal) => (
-            <SpecialMeals
-              key={meal.id}
-              name={meal.name}
-              pic={meal.pic}
-              about={meal.about}
-              cnt={meal.cnt}
-              price={meal.price}
-            />
+
+              <SpecialMeals
+                id={meal.id}
+                name={meal.name}
+                pic={meal.pic}
+                about={meal.about}
+                cnt={meal.cnt}
+                price={meal.price}
+                discount={meal.discount}
+              />
           ))}
         </div>
       </div>
