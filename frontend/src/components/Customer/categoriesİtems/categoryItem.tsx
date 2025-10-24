@@ -12,9 +12,9 @@ export default function CategoryItem({ id, name, icon }: CategoryItemProps) {
     <article className="category-card">
       <Link to={`/category/${id}`} className="category-link">
         <div className="bc-icon">
-          <div className="category-icon">
+          <span className="category-icon">
           <img src={icon} alt={name} />
-        </div>
+        </span>
         </div>
         <h3 className="category-name">{name}</h3>
       </Link>
