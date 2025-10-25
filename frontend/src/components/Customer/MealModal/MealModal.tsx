@@ -1,6 +1,5 @@
 import { X } from 'lucide-react';
 import SpecialMeals from '../SpecialMeals/SpecialMeals';
-import './MealModal.css';
 
 interface MealModalProps {
   isOpen: boolean;

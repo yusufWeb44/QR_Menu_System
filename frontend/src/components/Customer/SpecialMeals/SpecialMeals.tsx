@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faMinus } from '@fortawesome/free-solid-svg-icons'; 
+import './SpecialMeals.css'
 
 interface SpecialMealsProps {
   id:number
@@ -35,7 +36,7 @@ export default function SpecialMeals({discount, name, pic, about, cnt, price }: 
   return (
     <article className="SpecialMeals-card">
       <div className='discount-value'>
-        {discount}
+        <p>{discount}%</p>
       </div>
       <div className="SpecialMeals-icon">
         <img src={pic} alt={name} />
