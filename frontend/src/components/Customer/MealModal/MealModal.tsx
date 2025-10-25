@@ -72,7 +72,7 @@ export default function MealModal({ isOpen, onClose, meal }: MealModalProps) {
               zIndex: 1000
             }}
           >
-            <X/>
+            <X size={24} color="#333" />
           </button>
 
           <SpecialMeals
