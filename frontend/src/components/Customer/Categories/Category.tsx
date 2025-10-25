@@ -5,6 +5,8 @@ import CategoryItem from '../categoriesİtems/categoryItem';
 import burgerImg from '../../../assets/images/burger.png';
 import ItemCard from '../ItemCard/ItemCard';
 import MealModal from '../MealModal/MealModal';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons'; 
 
 /**
  * Category Component - صفحة التصنيف
@@ -210,12 +212,7 @@ const Category = () => {
 
   return (
     <>
-      <section className="category-title-section">
-        <h1 className="category-title">{getCategoryName()}</h1>
-      </section>
-
       <section className="categories-scroll-section">
-        <h2 className="visually-hidden">تصفح التصنيفات</h2>
         <div className="categories-scroll">
           <div className="scroll-wrapper">
             {categoryTabs.map((category) => (
@@ -235,11 +232,15 @@ const Category = () => {
         </div>
       </section>
 
+      <section className="category-title-section">
+        <h1 className="category-title">{getCategoryName()}</h1>
+      </section>
+
       <section className="search-section">
         <div className="search-container">
           <form className="search-form" role="search" onSubmit={handleSearch}>
-            <label htmlFor="meal-search" className="visually-hidden">ابحث عن الوجبة</label>
-            <input
+            <FontAwesomeIcon icon={faMagnifyingGlass} className='search-icon'/>
+            <input 
               type="search"
               id="meal-search"
               className="search-input"
@@ -248,15 +249,11 @@ const Category = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
             />
-            <button type="submit" className="search-button" aria-label="بحث">
-              <img src="/assets/icons/search.svg" alt="" />
-            </button>
           </form>
         </div>
       </section>
 
       <section className="meals-section">
-        <h2 className="visually-hidden">قائمة الوجبات</h2>
         <div className="meals-list">
           {filteredMeals.length > 0 ? (
             filteredMeals.map((meal) => (

@@ -50,6 +50,27 @@
     background-color: #1A8A8A;
     border-radius: 10px;
     cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.itemCard-container.selected {
+    background: linear-gradient(135deg, #5DBBBD 0%, #4CA9AB 100%);
+    box-shadow: 0 8px 25px rgba(93, 187, 189, 0.4);
+    transform: scale(1.02);
+}
+
+.itemCard-container.selected .discreption-text {
+    color: white;
+    font-weight: 600;
+}
+
+.itemCard-container.selected .price-text {
+    color: white;
+    font-weight: 700;
+}
+
+.itemCard-container.selected .cart-icon {
+    color: white;
 }
 
 .cart-icon{

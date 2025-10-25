@@ -11,9 +11,11 @@ interface SpecialMealsProps {
   cnt: number;
   price: number;
   discount:number
+  isSelected?: boolean;
+  onSelect?: () => void; 
 }
 
-export default function SpecialMeals({discount, name, pic, about, cnt, price }: SpecialMealsProps) {
+export default function SpecialMeals({discount, name, pic, about, cnt, price , isSelected, onSelect}: SpecialMealsProps) {
   const [count, setCount] = useState(cnt);
   const discountedPrice = price * count * (1 - discount / 100);
 
@@ -34,7 +36,8 @@ export default function SpecialMeals({discount, name, pic, about, cnt, price }: 
   };
 
   return (
-    <article className="SpecialMeals-card">
+    <article className={`SpecialMeals-card ${isSelected ? 'selected' : ''}`}
+      onClick={onSelect}>
       <div className='discount-value'>
         <p>{discount}%</p>
       </div>
