@@ -1,0 +1,58 @@
+.itemCard-container{
+    width: 100%;
+    height: 150px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 20px;
+    box-shadow: 0px 8px 15px rgba(0, 0, 0, 0.3);
+    margin-top: 20px;
+}
+
+.pic-discreption-price{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+}
+
+.pic-discreption-price img{
+    width: 120px;
+    height: 120px;
+}
+
+.disreption-price{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; 
+    gap: 5px;
+}
+
+.discreption-text{
+    color: rgb(172, 4, 4);
+    font-size: 20px;
+}
+
+.price-text{
+    font-size: 25px;
+}
+
+.cartIcon-container{
+    width: 50px;
+    height: 50px;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #1A8A8A;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.cart-icon{
+    width: 30px;
+    height: 30px;
+}

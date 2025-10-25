@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCartShopping } from '@fortawesome/free-solid-svg-icons'; 
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './ItemCard.css';
 
 interface ItemCardProps{
   id: number
@@ -39,18 +40,20 @@ export default function ItemCard({id, pic, name, discreption, price, categoryId,
   };
 
   return(
-    <div className='ItemCard-container'>
-      <img src={pic} alt={name}/>
-      <div className='disreption-price'>
-        <p className='discreption-text'>{discreption}</p>
-        <p className='price-text'>{price * count} TL</p>
-        <FontAwesomeIcon 
+    <div className='itemCard-container'>
+       <div className='pic-discreption-price'>
+         <img src={pic} alt={name}/>
+           <div className='disreption-price'>
+             <p className='discreption-text'>{name}</p>
+             <p className='price-text'>{price * count} TL</p>
+           </div>
+       </div>
+        <div className='cartIcon-container' onClick={handleNavigateToMeal}>
+          <FontAwesomeIcon 
           className='cart-icon' 
           icon={faCartShopping} 
-          onClick={handleNavigateToMeal}
-          style={{ cursor: 'pointer' }}
         />
-      </div>
+        </div>
     </div>
   );
 }
