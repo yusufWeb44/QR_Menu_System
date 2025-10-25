@@ -10,6 +10,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
+  transition: all 0.3s ease;
+  cursor: pointer;
 }
 
 .discount-value {
@@ -206,6 +208,7 @@
     font-size: 15px;
   }
 }
+
 
 /* Mobile - Large phones */
 @media (max-width: 767px) {
