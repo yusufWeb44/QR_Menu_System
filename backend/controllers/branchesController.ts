@@ -1,4 +1,4 @@
-// branchesController.ts
+// backend/controllers/branchesController.ts
 import { Request, Response } from 'express';
 import {
 getAllBranchesByRestaurantId,

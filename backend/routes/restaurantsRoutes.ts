@@ -1,3 +1,4 @@
+// backend/routes/restaurantsRoutes.ts
 import express from 'express';
 import {
   getAllRestaurantsCont,

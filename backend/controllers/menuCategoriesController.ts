@@ -1,4 +1,4 @@
-//                      menuCategoriesController.ts 
+// backend/controllers/menuCategoriesController.ts
 
 import { Request, Response } from 'express';
 import * as menuCategoryModel from '../models/menu_categoriesModel';

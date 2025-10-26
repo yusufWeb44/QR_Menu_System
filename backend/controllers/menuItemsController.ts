@@ -1,4 +1,4 @@
-//                        menuItemsController.ts
+// backend/controllers/menuItemsController.ts
 import { Request, Response } from 'express';
 import * as menuItemModel from '../models/menu_itemsModel';
 

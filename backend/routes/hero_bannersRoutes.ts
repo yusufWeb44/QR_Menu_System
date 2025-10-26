@@ -1,3 +1,4 @@
+// backend/routes/hero_BannersRoutes.ts
 import express from 'express';
 import {
  getAllRestaurantHeroBannersCont,
@@ -17,15 +18,15 @@ router.get('/restaurants/:restaurant_id/hero-banners', getAllRestaurantHeroBanne
 // Example: GET /restaurants/:restaurant_id/hero-banners/:banner_id
 router.get('/restaurants/:restaurant_id/hero-banners/:banner_id', getHeroBannerByIdCont);
 
-// 🟩 Create a new hero banner
+// 🟧 Create a new hero banner
 // Example: POST /restaurants/:restaurant_id/hero-banners
 router.post('/restaurants/:restaurant_id/hero-banners', createHeroBannerCont);
 
-// 🟩 Update a hero banner by ID
+// 🟦 Update a hero banner by ID
 // Example: PUT /restaurants/:restaurant_id/hero-banners/:banner_id
 router.put('/restaurants/:restaurant_id/hero-banners/:banner_id', updateHeroBannerByIdCont);
 
-// 🟩 Delete a hero banner by ID
+// 🟥 Delete a hero banner by ID
 // Example: DELETE /restaurants/:restaurant_id/hero-banners/:banner_id
 router.delete('/restaurants/:restaurant_id/hero-banners/:banner_id', deleteHeroBannerByIdCont);
 

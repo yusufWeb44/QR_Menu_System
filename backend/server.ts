@@ -1,13 +1,14 @@
+// backend/server.ts
 import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
-import restaurantsRoutes from './routers/restaurantsRoutes';
-import restautant_config from './routers/restaurant_configRoutes';
-import menuItemsRoutes from './routers/menuItemsRoutes';
-import menuImagesRoutes from './routers/menuImagesRoutes';
-import menuCategoriesRoutes from './routers/menuCategoriesRoutes';
-import hero_bannersRoutes from './routers/hero_BannersRoutes';
-import branchesRoutes from './routers/branchesRoutes';
+import restaurantsRoutes from './routes/restaurantsRoutes';
+import restautant_config from './routes/restaurant_configRoutes';
+import menuItemsRoutes from './routes/menuItemsRoutes';
+import menuImagesRoutes from './routes/menuImagesRoutes';
+import menuCategoriesRoutes from './routes/menuCategoriesRoutes';
+import hero_bannersRoutes from './routes/hero_BannersRoutes';
+import branchesRoutes from './routes/branchesRoutes';
 
 
 const app: Application = express();
