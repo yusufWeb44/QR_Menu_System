@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ShoppingCart, Info, Map, Globe } from 'lucide-react';
+import './cartPage.css'
 
 interface CartItem {
   id: number;
