@@ -18,7 +18,7 @@ async function getBranchByName(branch_name: string) {
 // Function to get a Branch by ID
 
 async function getBranchById(branch_id: number) {
-        const [rows] = await pool.query('SELECT * FROM Branches WHERE branch_id = ?', [branch_id]);
+        const  [rows] = await pool.query('SELECT * FROM Branches WHERE branch_id = ?', [branch_id]);
     return rows[0];
 }
 

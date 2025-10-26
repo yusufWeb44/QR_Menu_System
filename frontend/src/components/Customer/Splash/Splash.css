@@ -4,7 +4,6 @@
   align-items: center;
   height: 100vh;
   width: 100%;
-  background-color: #17AF77; 
   background-size: cover;
   background-position: center;
 }
@@ -31,7 +30,7 @@
 }
 
 .loading-ring {
-  color: white;
+  color: #1A8A8A;
   font-size: 6vw;
   max-font-size: 90px;
 }

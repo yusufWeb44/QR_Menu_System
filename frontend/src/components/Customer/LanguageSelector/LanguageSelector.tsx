@@ -24,19 +24,19 @@ export default function LanguageSelector() {
             className="language-button"
             onClick={() => handleLanguageSelect('ar')}
           >
-           <CIcon icon={cifSa} className='button-emoji-Ae'/> العربية
+           العربية <CIcon icon={cifSa} className='button-emoji-Ae'/> 
           </button>
 
           <button 
             className="language-button"
           >
-          <CIcon icon={cifUs} className='button-emoji-Us'/>  English
+          English <CIcon icon={cifUs} className='button-emoji-Us'/> 
           </button>
 
           <button 
             className="language-button"
           >
-          <CIcon icon={cifTr} className='button-emoji-Tr'/>  Türkçe
+          Türkçe <CIcon icon={cifTr} className='button-emoji-Tr'/>
           </button>
         </div>
       </div>
