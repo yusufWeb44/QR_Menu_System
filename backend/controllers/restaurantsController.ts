@@ -1,4 +1,4 @@
-// restaurantsController.ts
+// backend/controllers/restaurantsController.ts
 import { Request, Response } from 'express';
 import {
     getAllRestaurants,

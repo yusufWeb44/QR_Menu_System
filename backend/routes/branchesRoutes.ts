@@ -1,3 +1,4 @@
+// backend/routes/branchesRoutes.ts
 import express from 'express';
 import {
   getAllBranchesByRestaurantIdCount,

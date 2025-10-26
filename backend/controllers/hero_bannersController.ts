@@ -1,4 +1,4 @@
-// hero_bannersController.ts
+// backend/controllers/hero_bannersController.ts
 import { Request, Response } from 'express';
 import {
         getAllRestaurantHeroBanners,

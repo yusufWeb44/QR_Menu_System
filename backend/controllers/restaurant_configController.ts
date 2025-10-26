@@ -1,4 +1,4 @@
-// restaurant_configController.ts
+// backend/controllers/restaurant_configController.ts
 import { Request, Response } from 'express';
 import {
     getAllConfigsByRestaurantId,

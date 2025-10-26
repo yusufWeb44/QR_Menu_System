@@ -1,3 +1,4 @@
+// backend/models/menu_categoriesModel.ts
 import pool from '../config/database';
 
 // هاد بجيب كل التصنيفات للمطعم

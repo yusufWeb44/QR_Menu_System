@@ -1,3 +1,4 @@
+// backend/routes/menuCategoriesRoutes.ts
 import { Router } from 'express';
 import * as menuCategoryController from '../controllers/menuCategoriesController';
 

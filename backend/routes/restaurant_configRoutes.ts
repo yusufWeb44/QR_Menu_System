@@ -1,3 +1,4 @@
+// backend/routes/restaurant_configRoutes.ts
 import express from 'express';
 import {
   getRestaurantConfigContById,
