@@ -6,7 +6,7 @@ import burgerImg from '../../../assets/images/burger.png';
 import ItemCard from '../ItemCard/ItemCard';
 import MealModal from '../MealModal/MealModal';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons'; 
+import { faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons';
 
 /**
  * Category Component - صفحة التصنيف
@@ -212,6 +212,10 @@ const Category = () => {
 
   return (
     <>
+      <section className='header-section'>
+        <div className='header-container'>
+        </div>
+      </section>
       <section className="categories-scroll-section">
         <div className="categories-scroll">
           <div className="scroll-wrapper">

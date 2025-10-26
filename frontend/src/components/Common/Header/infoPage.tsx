@@ -1,5 +1,6 @@
 import React from 'react';
 import { X, MapPin, Phone, Mail, Clock } from 'lucide-react';
+import './infoPage.css'
 
 interface WorkingHour {
   day: string;

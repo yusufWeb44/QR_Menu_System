@@ -10,8 +10,6 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: all 0.3s ease;
-  cursor: pointer;
 }
 
 .discount-value {
@@ -146,7 +144,7 @@
   transform: translateY(0);
 }
 
-/* Desktop - Large screens */
+/* Desktop - Large screens (1200px+) */
 @media (min-width: 1200px) {
   .SpecialMeals-card {
     max-width: 400px;
@@ -170,7 +168,7 @@
   }
 }
 
-/* iPad / Tablet - Portrait */
+/* iPad / Tablet - Portrait (768px - 1024px) */
 @media (min-width: 768px) and (max-width: 1024px) {
   .SpecialMeals-card {
     max-width: 340px;
@@ -209,8 +207,7 @@
   }
 }
 
-
-/* Mobile - Large phones */
+/* Mobile - Large phones (481px - 767px) */
 @media (max-width: 767px) {
   .SpecialMeals-card {
     max-width: 100%;
@@ -244,7 +241,7 @@
   }
 }
 
-/* Mobile - Small phones */
+/* Mobile - Small phones (360px - 480px) */
 @media (max-width: 480px) {
   .SpecialMeals-card {
     padding: 16px;
@@ -293,7 +290,7 @@
   }
 }
 
-/* Mobile - Extra small phones */
+/* Mobile - Extra small phones (< 360px) */
 @media (max-width: 360px) {
   .SpecialMeals-card {
     padding: 14px;
