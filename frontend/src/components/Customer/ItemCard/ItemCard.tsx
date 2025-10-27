@@ -7,7 +7,7 @@ import './ItemCard.css';
 interface ItemCardProps{
   id: number
   name: string
-  pic: string
+  icon: string
   discreption: string
   price: number
   categoryId: string
@@ -16,7 +16,7 @@ interface ItemCardProps{
   onCartClick?: () => void
 }
 
-export default function ItemCard({id, pic, name, discreption, price, categoryId, cnt,discount, onCartClick}: ItemCardProps){
+export default function ItemCard({id, icon, name, discreption, price, categoryId, cnt,discount, onCartClick}: ItemCardProps){
   const navigate = useNavigate();
   const [count] = useState(cnt);
   const discountedPrice = price * count * (1 - discount / 100);
@@ -31,7 +31,7 @@ export default function ItemCard({id, pic, name, discreption, price, categoryId,
         state: {
           mealId: id,
           mealName: name,
-          mealPic: pic,
+          mealPic: icon,
           mealDescription: discreption,
           mealPrice: discountedPrice
         }
