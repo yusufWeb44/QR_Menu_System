@@ -1,6 +1,12 @@
 import { useState } from 'react';
 import burgerImg from '../../../assets/images/burger.png';
-import sliderImg from '../../../assets/images/slider.png';
+import pizzaImg from '../../../assets/images/pizza.png';
+import sliderImg1 from '../../../assets/images/slider1.jpg';
+import sliderImg2 from '../../../assets/images/slider2.jpg';
+import sliderImg3 from '../../../assets/images/slider3.jpg';
+import falafelImg from '../../../assets/images/falafel.png';
+import farrugImg from '../../../assets/images/farrug.png';
+import lahmacunImg from '../../../assets/images/lahmacun.png';
 import CategoryItem from '../categoriesİtems/categoryItem';
 import SpecialMeals from '../SpecialMeals/SpecialMeals';
 import { Link } from 'react-router-dom';
@@ -10,19 +16,19 @@ const Home = () => {
   const [activeSlide] = useState(0);
 
   const categories = [
-    { id: 'shawarma', name: 'شاورما', icon: burgerImg },
-    { id: 'burger', name: 'برغر', icon: burgerImg },
-    { id: 'pizza', name: 'بيتزا', icon: burgerImg },
+    { id: 'shawarma', name: 'شاورما', icon:  falafelImg},
+    { id: 'burger', name: 'برغر', icon: farrugImg},
+    { id: 'pizza', name: 'بيتزا', icon: lahmacunImg },
     { id: 'drinks', name: 'المشروبات', icon: burgerImg }
   ];
 
-  const sliderImages = [sliderImg, sliderImg, sliderImg];
+  const sliderImages = [sliderImg1, sliderImg2, sliderImg3];
 
   const specialMeals = [
     {
       id: 1,
       name: 'بيتزا مارغريتا',
-      pic: burgerImg,
+      pic: pizzaImg,
       about: 'بيتزا إيطالية أصلية مع جبنة موزاريلا طازجة',
       cnt: 1,
       price: 250 ,
