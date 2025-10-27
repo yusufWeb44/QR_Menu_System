@@ -2,17 +2,17 @@
 import express from 'express';
 import {
   getRestaurantConfigContById,
-  updateRestaurantConfigContById
+  updateRestaurantConfigContById,
 } from '../controllers/restaurant_configController';
 
 const router = express.Router();
 
-// 🟩 Get all restaurant configurations by Restaurant ID
-// Example: GET /restaurants/:restaurant_id/config
-router.get('/restaurants/:restaurant_id/config', getRestaurantConfigContById);
-
-// 🟩 Update restaurant configuration by Restaurant ID
-// Example: PUT /restaurants/:restaurant_id/config
-router.put('/restaurants/:restaurant_id/config', updateRestaurantConfigContById);
-
+// 🟩🟦🟨 Get, update, or create restaurant configuration
+// Example: GET    /restaurants/3/config
+// Example: PUT    /restaurants/3/config (full update)
+// Example: PATCH  /restaurants/3/config (partial update)
+router.route('/restaurants/:restaurant_id/config')
+  .get(getRestaurantConfigContById)
+  .put(updateRestaurantConfigContById)
+  .patch(updateRestaurantConfigContById);
 export default router;
