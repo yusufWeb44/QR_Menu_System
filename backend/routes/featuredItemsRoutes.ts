@@ -7,7 +7,7 @@ import {
     createFeaturedItemCont,
     deleteFeaturedItemByIdCont,
     deleteFeaturedItemsByBranchIdCont
-} from '../controllers/Featured_ItemsController';
+} from '../controllers/featured_ItemsController';
 
 const router = express.Router();
 

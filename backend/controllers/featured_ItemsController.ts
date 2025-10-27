@@ -7,7 +7,7 @@ import {
     createFeaturedItem,
     deleteFeaturedItemById,
     deleteFeaturedItemsByBranchId
-} from '../models/Featured_ItemsModel';
+} from '../models/featured_ItemsModel';
 
 // Get all Featured Items
 // GET /featured-items
