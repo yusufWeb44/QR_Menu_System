@@ -7,37 +7,31 @@ import {
   createRestaurantCont,
   deleteRestaurantContById,
   updateRestaurantContById,
-  getRestaurantBasicInfoCont
+  getRestaurantBasicInfoCont,
 } from '../controllers/restaurantsController';
 
 const router = express.Router();
 
-// 🟩 Get all restaurants
-// Example: GET /restaurants
-router.get('/restaurants', getAllRestaurantsCont);
+// 🟩🟨 Get all restaurants or create new one
+// Example: GET /restaurants?name=Albaik (search by name)
+// Example: POST /restaurants
+router.route('/restaurants')
+  .get(getAllRestaurantsCont)
+  .post(createRestaurantCont);
 
-// 🟩 Get a restaurant by ID
-// Example: GET /restaurants/3
-router.get('/restaurants/:restaurant_id', getRestaurantContById);
-
-// 🟩 Get basic info for a restaurant by ID
-// Example: GET /restaurants/3/basic-info
-router.get('/restaurants/:restaurant_id/basic-info', getRestaurantBasicInfoCont);
-
-// 🟩 Get a restaurant by Name
+// 🟩 Get restaurant by name (MUST come before :restaurant_id)
 // Example: GET /restaurants/name/Albaik
 router.get('/restaurants/name/:restaurant_name', getRestaurantContByName);
 
-// 🟨 Create a new restaurant
-// Example: POST /restaurants
-router.post('/restaurants', createRestaurantCont);
+// 🟩 Get basic info (MUST come before :restaurant_id)
+// Example: GET /restaurants/3/basic-info
+router.get('/restaurants/:restaurant_id/basic-info', getRestaurantBasicInfoCont);
 
-// 🟦 Update a restaurant by ID
-// Example: PUT /restaurants/3
-router.put('/restaurants/:restaurant_id', updateRestaurantContById);
-
-// 🟥 Delete a restaurant by ID
-// Example: DELETE /restaurants/3
-router.delete('/restaurants/:restaurant_id', deleteRestaurantContById);
+// 🟩🟦🟥 Get, update, or delete restaurant by ID
+// Example: GET /restaurants/3
+router.route('/restaurants/:restaurant_id')
+  .get(getRestaurantContById)
+  .put(updateRestaurantContById)
+  .delete(deleteRestaurantContById);
 
 export default router;
