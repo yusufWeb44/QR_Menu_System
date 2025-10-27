@@ -250,8 +250,8 @@ const Category = () => {
 
       <section className="search-section">
         <div className="search-container">
-          <form className="search-form" role="search" onSubmit={handleSearch}>
-            <FontAwesomeIcon icon={faMagnifyingGlass} className='search-icon'/>
+          <FontAwesomeIcon icon={faMagnifyingGlass} className='search-icon'/>
+          <form className="search-form" role="search" onSubmit={handleSearch} >
             <input 
               type="search"
               id="meal-search"

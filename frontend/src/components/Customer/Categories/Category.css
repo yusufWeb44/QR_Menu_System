@@ -1,15 +1,17 @@
-.categories-scroll{
+/* ==================== Categories Scroll Section ==================== */
+.categories-scroll {
     display: flex;
     margin: 50px 0;
 }
 
-.scroll-wrapper{
+.scroll-wrapper {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 30px;
 }
 
+/* ==================== Category Tab ==================== */
 .category-tab {
     text-decoration: none;
     transition: all 0.3s ease;
@@ -23,150 +25,223 @@
 }
 
 .category-tab:active {
-    transform: scale(1) !important;
+    transform: scale(1);
 }
 
 .category-tab.active:active {
-    transform: scale(1.05) !important;
+    transform: scale(1.05);
 }
 
 .categories-scroll .category-tab.active .category-card {
-  border: 2px solid #1A8A8A;
-  box-shadow: 0 4px 15px rgba(26, 138, 138, 0.3);
+    border: 2px solid #1A8A8A;
+    box-shadow: 0 4px 15px rgba(26, 138, 138, 0.3);
 }
 
-.category-title{
+/* ==================== Category Title ==================== */
+.category-title {
     color: #1A8A8A;
+    font-size: 2rem;
+    font-weight: 700;
     margin-bottom: 20px;
+    text-align: center;
 }
 
-.search-container{
+/* ==================== Search Section ==================== */
+.search-container {
     margin-bottom: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-.search-form{
+.search-form {
+    width: 100%;
     position: relative;
 }
 
-.search-form input{
-    width: 400px;
-    height: 45px;
+.search-form input {
+    width: 100%;
+    height: 50px;
     background-color: #1A8A8A;
-    border-radius: 30px;
+    border-radius: 25px;
     border: none;
-    padding: 20px;
-    padding-right: 45px;
+    padding: 0 40px 0 55px;
+    right: 14px;
     color: white;
-    font-size: 19px;
+    font-size: 18px;
+    transition: all 0.3s ease;
 }
 
-.search-form input:focus{
+.search-form input:focus {
     border: none;
     outline: none;
+    box-shadow: 0 0 0 3px rgba(26, 138, 138, 0.3);
 }
 
-.search-form input::placeholder{
-    color: rgba(255, 255, 255, 0.623);
+.search-form input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 20px;
+    padding-right: 35px;
 }
 
 .search-icon {
     position: absolute;
-    right: 425px;
+    right: 20px;
     top: 50%;
-    transform: translateY(-50%); 
-    color: rgba(255, 255, 255, 0.623);
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 20px;
     pointer-events: none;
+    z-index: 1;
 }
 
-.category-tab:active {
-    transform: scale(1.95);
-    transition: transform 0.1s ease;
-}
-
-.no-results{
-    color: white;
-}
-
-/* Desktop & Tablet (768px+) */
-@media (min-width: 768px) {
-  .categories-scroll {
-    margin: 50px 0;
-  }
-
-  .scroll-wrapper {
-    gap: 30px;
-  }
-
-  .category-title {
-    font-size: 2rem;
-    margin-bottom: 20px;
-  }
-
-  .search-container {
-    margin-bottom: 50px;
-  }
-
-  .search-form input {
-    width: 400px;
-    height: 45px;
-    font-size: 19px;
-    padding-right: 45px;
-  }
-
-  .search-icon {
-    right: 425px;
-  }
-}
-
-/* Mobile (< 768px) */
-@media (max-width: 767px) {
-  .categories-scroll {
-    margin: 30px 0;
-    overflow-x: auto;
-  }
-
-  .scroll-wrapper {
-    gap: 20px;
-    justify-content: flex-start;
-  }
-
-  .category-title {
+/* ==================== No Results ==================== */
+.no-results {
+    color: #1A8A8A;
+    text-align: center;
     font-size: 1.5rem;
-    margin-bottom: 15px;
-  }
-
-  .search-container {
-    margin-bottom: 30px;
-  }
-
-  .search-form input {
-    width: 100%;
-    height: 40px;
-    font-size: 16px;
-    padding-right: 40px;
-  }
-
-  .search-icon {
-    right: 15px;
-  }
+    padding: 40px;
 }
 
-/* Mobile Small (< 480px) */
-@media (max-width: 480px) {
-  .categories-scroll {
-    margin: 20px 0;
-  }
+/* ==================== Media Queries ==================== */
 
-  .scroll-wrapper {
-    gap: 15px;
-  }
+/* Desktop & Large Tablet (768px+) */
+@media (min-width: 768px) {
+    .categories-scroll {
+        margin: 50px 0;
+    }
 
-  .category-title {
-    font-size: 1.25rem;
-  }
+    .scroll-wrapper {
+        gap: 30px;
+    }
 
-  .search-form input {
-    height: 38px;
-    font-size: 14px;
-  }
+    .category-title {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+
+    .search-container {
+        margin-bottom: 50px;
+        max-width: 500px;
+    }
+
+    .search-form input {
+        height: 50px;
+        font-size: 18px;
+        padding: 0 20px 0 55px;
+    }
+
+    .search-icon {
+        left: 20px;
+        font-size: 20px;
+    }
+}
+
+/* Tablet (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+    .categories-scroll {
+        margin: 40px 0;
+        overflow-x: auto;
+    }
+
+    .scroll-wrapper {
+        gap: 25px;
+        justify-content: flex-start;
+    }
+
+    .category-title {
+        font-size: 1.75rem;
+        margin-bottom: 18px;
+    }
+
+    .search-container {
+        margin-bottom: 40px;
+        max-width: 450px;
+        padding: 0 20px;
+    }
+
+    .search-form input {
+        height: 48px;
+        font-size: 17px;
+        padding: 0 18px 0 50px;
+    }
+
+    .search-icon {
+        left: 18px;
+        font-size: 18px;
+    }
+}
+
+/* Mobile (375px - 575px) */
+@media (min-width: 375px) and (max-width: 575px) {
+    .categories-scroll {
+        margin: 30px 0;
+        overflow-x: auto;
+    }
+
+    .scroll-wrapper {
+        gap: 20px;
+        justify-content: flex-start;
+    }
+
+    .category-title {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+    }
+
+    .search-container {
+        margin-bottom: 30px;
+        padding: 0 15px;
+    }
+
+    .search-form input {
+        height: 45px;
+        font-size: 16px;
+        padding: 0 15px 0 48px;
+        border-radius: 22px;
+    }
+
+    .search-icon {
+        left: 15px;
+        font-size: 17px;
+    }
+}
+
+/* Mobile Small (< 375px) */
+@media (max-width: 374px) {
+    .categories-scroll {
+        margin: 25px 0;
+        overflow-x: auto;
+    }
+
+    .scroll-wrapper {
+        gap: 15px;
+        justify-content: flex-start;
+    }
+
+    .category-title {
+        font-size: 1.3rem;
+        margin-bottom: 12px;
+    }
+
+    .search-container {
+        margin-bottom: 25px;
+        padding: 0 12px;
+    }
+
+    .search-form input {
+        height: 42px;
+        font-size: 14px;
+        padding: 0 12px 0 45px;
+        border-radius: 20px;
+    }
+
+    .search-icon {
+        left: 12px;
+        font-size: 16px;
+    }
 }

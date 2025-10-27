@@ -1,3 +1,4 @@
+/* ==================== Base Item Card Styles ==================== */
 .itemCard-container {
     width: 100%;
     height: auto;
@@ -30,7 +31,7 @@
 .pic-discreption-price img {
     width: 70px;
     height: 70px;
-    object-fit: cover;
+    object-fit: contain;
     border-radius: 10px;
     flex-shrink: 0;
 }
@@ -89,8 +90,52 @@
     height: 22px;
 }
 
-/* Mobile Small (< 480px) */
-@media (max-width: 480px) {
+/* ==================== Media Queries ==================== */
+
+/* Extra Small Mobile (< 360px) */
+@media (max-width: 359px) {
+    .itemCard-container {
+        padding: 8px 10px;
+        min-height: 80px;
+        border-radius: 16px;
+        margin-top: 12px;
+    }
+
+    .pic-discreption-price {
+        gap: 8px;
+    }
+
+    .pic-discreption-price img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .disreption-price {
+        gap: 3px;
+    }
+
+    .discreption-text {
+        font-size: 12px;
+    }
+
+    .price-text {
+        font-size: 14px;
+    }
+
+    .cartIcon-container {
+        width: 35px;
+        height: 35px;
+        border-radius: 7px;
+    }
+
+    .cart-icon {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+/* Small Mobile (360px - 479px) */
+@media (min-width: 360px) and (max-width: 479px) {
     .itemCard-container {
         border-radius: 18px;
         padding: 10px 12px;
@@ -106,6 +151,10 @@
         width: 60px;
         height: 60px;
         border-radius: 8px;
+    }
+
+    .disreption-price {
+        gap: 3px;
     }
 
     .discreption-text {
@@ -128,8 +177,94 @@
     }
 }
 
+/* Mobile (480px - 575px) */
+@media (min-width: 480px) and (max-width: 575px) {
+    .itemCard-container {
+        border-radius: 19px;
+        padding: 11px 13px;
+        margin-top: 13px;
+        min-height: 95px;
+    }
+
+    .pic-discreption-price {
+        gap: 11px;
+    }
+
+    .pic-discreption-price img {
+        width: 65px;
+        height: 65px;
+        border-radius: 9px;
+    }
+
+    .disreption-price {
+        gap: 3px;
+    }
+
+    .discreption-text {
+        font-size: 13px;
+    }
+
+    .price-text {
+        font-size: 15px;
+    }
+
+    .cartIcon-container {
+        width: 39px;
+        height: 39px;
+        border-radius: 7px;
+    }
+
+    .cart-icon {
+        width: 21px;
+        height: 21px;
+    }
+}
+
+/* Mobile Large (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+    .itemCard-container {
+        border-radius: 20px;
+        padding: 12px 15px;
+        margin-top: 15px;
+        min-height: 100px;
+    }
+
+    .pic-discreption-price {
+        gap: 12px;
+    }
+
+    .pic-discreption-price img {
+        width: 70px;
+        height: 70px;
+        border-radius: 10px;
+    }
+
+    .disreption-price {
+        gap: 3px;
+    }
+
+    .discreption-text {
+        font-size: 14px;
+    }
+
+    .price-text {
+        font-size: 16px;
+    }
+
+    .cartIcon-container {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+    }
+
+    .cart-icon {
+        width: 22px;
+        height: 22px;
+    }
+}
+
 /* Tablet (768px - 991px) */
-@media (min-width: 768px) {
+@media (min-width: 768px) and (max-width: 991px) {
     .itemCard-container {
         height: auto;
         min-height: 120px;
@@ -174,7 +309,7 @@
 }
 
 /* Desktop (992px - 1199px) */
-@media (min-width: 992px) {
+@media (min-width: 992px) and (max-width: 1199px) {
     .itemCard-container {
         height: auto;
         min-height: 140px;
@@ -221,7 +356,8 @@
 /* Large Desktop (1200px+) */
 @media (min-width: 1200px) {
     .itemCard-container {
-        height: 150px;
+        height: auto;
+        min-height: 150px;
         border-radius: 30px;
         padding: 20px;
         margin-top: 20px;
@@ -259,40 +395,5 @@
     .cart-icon {
         width: 30px;
         height: 30px;
-    }
-}
-
-/* Extra adjustments for very small screens */
-@media (max-width: 360px) {
-    .itemCard-container {
-        padding: 8px 10px;
-        min-height: 80px;
-    }
-
-    .pic-discreption-price {
-        gap: 8px;
-    }
-
-    .pic-discreption-price img {
-        width: 55px;
-        height: 55px;
-    }
-
-    .discreption-text {
-        font-size: 12px;
-    }
-
-    .price-text {
-        font-size: 14px;
-    }
-
-    .cartIcon-container {
-        width: 35px;
-        height: 35px;
-    }
-
-    .cart-icon {
-        width: 18px;
-        height: 18px;
     }
 }

@@ -1,3 +1,4 @@
+/* ==================== Base Styles ==================== */
 * {
   margin: 0;
   padding: 0;
@@ -8,22 +9,31 @@ body {
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
   min-height: 100vh;
+  max-width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
   direction: rtl;
 }
 
+/* ==================== Category Card ==================== */
 .category-card {
   background: white;
   border-radius: 24px;
   padding: 0;
   text-align: center;
   transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 15px rgba(78, 71, 71, 0.08);
   cursor: pointer;
   position: relative;
   overflow: hidden;
-  height: 75%;
   display: flex;
   flex-direction: column;
+  width: 220px;
+  height: 240px;
+  min-width: 200px;
+  max-width: 100%;
 }
 
 .category-card::before {
@@ -39,15 +49,28 @@ body {
   z-index: 0;
 }
 
+/* ==================== Category Card Hover ==================== */
+.category-card:hover {
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+  background-color: #1A8A8A;
+  transform: translateY(-5px);
+}
+
 .category-card:hover::before {
   opacity: 0.04;
 }
 
-.category-card:hover {
-  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
-  background-color: #1A8A8A;
+.category-card:hover .category-icon {
+  background: #29B1B5;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
 }
 
+.category-card:hover .category-name {
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ==================== Category Link ==================== */
 .category-link {
   text-decoration: none;
   color: inherit;
@@ -60,6 +83,7 @@ body {
   width: 100%;
 }
 
+/* ==================== Category Icon Container ==================== */
 .bc-icon {
   width: 100%;
   display: flex;
@@ -67,6 +91,7 @@ body {
   align-items: center;
   flex: 1;
   background: white;
+  min-height: 160px;
 }
 
 .category-icon {
@@ -77,39 +102,33 @@ body {
   align-items: center;
   overflow: hidden;
   background: #f2f2f2;
-  padding: 11px;
+  padding: 15px;
   transition: all 0.4s ease;
-}
-
-.category-card:hover .category-icon {
-  background: #29B1B5;
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-  width: 100%;
-  height: 100%;
 }
 
 .category-icon img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 15px;
+  border-radius: 5px;
 }
 
+/* ==================== Category Name ==================== */
 .category-name {
-  font-size: 40px;
+  font-size: 22px;
   color: #2c3e50;
   font-weight: 650;
-  padding: 25px 20px;
+  padding: 20px 15px;
   transition: all 0.3s ease;
   letter-spacing: 0.3px;
   background: transparent;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.category-card:hover .category-name {
-  color: #ffffff;
-  transform: translateY(-2px);
-}
-
+/* ==================== Featured Category ==================== */
 .category-card.featured {
   background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
   box-shadow: 0 8px 25px rgba(22, 160, 133, 0.3);
@@ -122,26 +141,22 @@ body {
 
 .category-card.featured .category-name {
   color: white;
-  font-weight: 90px;
+  font-weight: 700;
 }
 
 .category-card.featured:hover .category-name {
   color: #ecf0f1;
 }
 
-.categories-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 25px;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 30px 20px;
-}
-
+/* ==================== Active State ==================== */
 .category-tab.active .category-card {
   background-color: #1A8A8A;
-  transform: translateY(12px);
+  transform: translateY(-12px);
   box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+}
+
+.category-tab.active .category-card::before {
+  opacity: 0.04;
 }
 
 .category-tab.active .category-icon {
@@ -156,67 +171,86 @@ body {
 
 .category-tab.active .category-card:hover {
   background-color: #1A8A8A;
+  transform: translateY(-12px);
 }
 
-.category-tab.active .category-card::before {
-  opacity: 0.04;
+/* ==================== Categories Scroll ==================== */
+.categories-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 30px 0;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(26, 138, 138, 0.3) transparent;
 }
 
-@media (max-width: 992px) {
-  .categories-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-    padding: 25px 15px;
-  }
-
-  .category-card {
-    border-radius: 20px;
-  }
-
-  .category-icon {
-    padding: 15px;
-  }
-
-  .category-name {
-    font-size: 17px;
-    padding: 20px 15px;
-  }
+.categories-scroll::-webkit-scrollbar {
+  height: 8px;
 }
 
-@media (max-width: 768px) {
-  .categories-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    padding: 20px 15px;
-  }
-
-  .category-card {
-    border-radius: 18px;
-  }
-
-  .category-icon {
-    padding: 12px;
-  }
-
-  .category-name {
-    font-size: 16px;
-    padding: 18px 12px;
-  }
+.categories-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 0 20px;
 }
+
+.categories-scroll::-webkit-scrollbar-thumb {
+  background: rgba(26, 138, 138, 0.3);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.categories-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 138, 138, 0.5);
+}
+
+.scroll-wrapper {
+  display: flex;
+  gap: 25px;
+  padding: 0 20px;
+  width: max-content;
+}
+
+/* ==================== Categories Grid ==================== */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 30px 20px;
+}
+
+/* ==================== Media Queries ==================== */
 
 /* Large Desktop (1200px+) */
 @media (min-width: 1200px) {
+  body {
+    padding: 40px 20px;
+  }
+
   .category-card {
     border-radius: 24px;
+    width: 220px;
+    height: 240px;
   }
   
   .category-icon {
-    padding: 11px;
+    padding: 15px;
   }
   
   .category-name {
-    font-size: 40px;
-    padding: 25px 20px;
+    font-size: 22px;
+    padding: 20px 15px;
+  }
+
+  .scroll-wrapper {
+    gap: 25px;
+    padding: 0 20px;
+  }
+
+  .categories-scroll {
+    padding: 30px 0;
   }
   
   .categories-grid {
@@ -227,37 +261,60 @@ body {
 }
 
 /* Desktop (992px - 1199px) */
-@media (max-width: 992px) {
+@media (min-width: 992px) and (max-width: 1199px) {
+  body {
+    padding: 35px 18px;
+  }
+
+  .category-card {
+    border-radius: 22px;
+    width: 200px;
+    height: 220px;
+  }
+
+  .category-icon {
+    padding: 13px;
+  }
+
+  .category-name {
+    font-size: 20px;
+    padding: 18px 12px;
+  }
+
+  .scroll-wrapper {
+    gap: 22px;
+    padding: 0 18px;
+  }
+
+  .categories-scroll {
+    padding: 28px 0;
+  }
+
   .categories-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 20px;
     padding: 25px 15px;
   }
 
-  .category-card {
-    border-radius: 20px;
-  }
-
-  .category-icon {
-    padding: 15px;
-  }
-
-  .category-name {
-    font-size: 17px;
-    padding: 20px 15px;
+  .category-tab.active .category-card {
+    transform: translateY(-10px);
   }
 }
 
 /* Tablet (768px - 991px) */
-@media (max-width: 768px) {
-  .categories-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-    padding: 20px 15px;
+@media (min-width: 768px) and (max-width: 991px) {
+  body {
+    padding: 30px 15px;
   }
 
   .category-card {
-    border-radius: 18px;
+    border-radius: 20px;
+    width: 180px;
+    height: 200px;
+  }
+
+  .bc-icon {
+    min-height: 140px;
   }
 
   .category-icon {
@@ -265,49 +322,188 @@ body {
   }
 
   .category-name {
-    font-size: 16px;
-    padding: 18px 12px;
+    font-size: 18px;
+    padding: 16px 10px;
+    min-height: 60px;
+  }
+
+  .scroll-wrapper {
+    gap: 20px;
+    padding: 0 15px;
+  }
+
+  .categories-scroll {
+    padding: 25px 0;
+  }
+
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    padding: 20px 15px;
+  }
+
+  .category-tab.active .category-card {
+    transform: translateY(-10px);
   }
 }
 
+/* Mobile (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  body {
+    padding: 25px 12px;
+  }
 
-/* Mobile (< 768px) */
-@media (max-width: 767px) {
+  .category-card {
+    border-radius: 18px;
+    width: 160px;
+    min-width: 160px;
+    height: 180px;
+  }
+
+  .bc-icon {
+    min-height: 125px;
+  }
+
+  .category-icon {
+    padding: 10px;
+  }
+
+  .category-icon img {
+    border-radius: 5px;
+  }
+
+  .category-name {
+    font-size: 16px;
+    padding: 14px 8px;
+    min-height: 55px;
+  }
+
+  .scroll-wrapper {
+    gap: 18px;
+    padding: 0 12px;
+  }
+
+  .categories-scroll {
+    padding: 20px 0;
+  }
+
+  .categories-scroll::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .category-tab.active .category-card {
+    transform: translateY(-8px);
+  }
+
+  .category-card:hover {
+    transform: translateY(-4px);
+  }
+}
+
+/* Mobile Small (375px - 575px) */
+@media (min-width: 375px) and (max-width: 575px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .category-card {
+    border-radius: 16px;
+    width: 140px;
+    min-width: 140px;
+    height: 165px;
+  }
+
+  .bc-icon {
+    min-height: 115px;
+  }
+
+  .category-icon {
+    padding: 9px;
+  }
+
+  .category-icon img {
+    border-radius: 5px;
+  }
+
+  .category-name {
+    font-size: 15px;
+    padding: 12px 8px;
+    font-weight: 600;
+    min-height: 50px;
+  }
+
   .scroll-wrapper {
     gap: 15px;
+    padding: 0 10px;
   }
 
-  /* تصغير CategoryItem */
-  .category-tab {
-    transform: scale(0.85); 
+  .categories-scroll {
+    padding: 18px 0;
   }
 
-  .category-tab.active {
-    transform: scale(0.95); 
+  .categories-scroll::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  .category-tab.active .category-card {
+    transform: translateY(-6px);
+  }
+
+  .category-card:hover {
+    transform: translateY(-3px);
   }
 }
 
-/* Mobile Small (< 480px) */
-@media (max-width: 480px) {
-  .categories-scroll {
-    margin: 20px 0;
+/* Mobile Extra Small (< 375px) */
+@media (max-width: 374px) {
+  body {
+    padding: 15px 8px;
+  }
+
+  .category-card {
+    border-radius: 14px;
+    width: 125px;
+    min-width: 125px;
+    height: 150px;
+  }
+
+  .bc-icon {
+    min-height: 105px;
+  }
+
+  .category-icon {
+    padding: 8px;
+  }
+
+  .category-icon img {
+    border-radius: 5px;
+  }
+
+  .category-name {
+    font-size: 14px;
+    padding: 10px 6px;
+    font-weight: 600;
+    min-height: 45px;
   }
 
   .scroll-wrapper {
     gap: 12px;
+    padding: 0 8px;
   }
 
-  .category-tab {
-    transform: scale(0.75);
+  .categories-scroll {
+    padding: 15px 0;
   }
 
-  .category-tab.active {
-    transform: scale(0.85);
+  .categories-scroll::-webkit-scrollbar {
+    height: 4px;
   }
-}
 
-@media (max-width: 576px) {
   .category-tab.active .category-card {
-    transform: translateY(-8px);
+    transform: translateY(-5px);
+  }
+
+  .category-card:hover {
+    transform: translateY(-2px);
   }
 }
