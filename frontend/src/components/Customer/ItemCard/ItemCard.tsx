@@ -16,39 +16,19 @@ interface ItemCardProps{
   onCartClick?: () => void
 }
 
-export default function ItemCard({id, icon, name, discreption, price, categoryId, cnt,discount, onCartClick}: ItemCardProps){
-  const navigate = useNavigate();
+export default function ItemCard({icon, name, discreption, price, cnt}: ItemCardProps){
   const [count] = useState(cnt);
-  const discountedPrice = price * count * (1 - discount / 100);
-
-  const handleNavigateToMeal = () => {
-    if (onCartClick) {
-      // إذا في دالة ممررة، استخدمها)
-      onCartClick();
-    } else {
-      // وإلا انتقل للصفحة
-      navigate(`/specialMeal/${categoryId}`, {
-        state: {
-          mealId: id,
-          mealName: name,
-          mealPic: icon,
-          mealDescription: discreption,
-          mealPrice: discountedPrice
-        }
-      });
-    }
-  };
 
   return(
     <div className='itemCard-container'>
        <div className='pic-discreption-price'>
-         <img src={pic} alt={name}/>
+         <img src={icon} alt={name}/>
            <div className='disreption-price'>
-             <p className='discreption-text'>{name}</p>
+             <p className='discreption-text'>{discreption}</p>
              <p className='price-text'>{price * count} TL</p>
            </div>
        </div>
-        <div className='cartIcon-container' onClick={handleNavigateToMeal}>
+        <div className='cartIcon-container'>
           <FontAwesomeIcon 
           className='cart-icon' 
           icon={faCartShopping} 

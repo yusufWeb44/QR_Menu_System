@@ -7,19 +7,22 @@ import mandyImg from '../../assets/images/mandy.png';
 import sheeshImg from '../../assets/images/sheesh.png';
 import cocaImg from '../../assets/images/coca.png';
 import pepsiImg from '../../assets/images/pepsi.png';
-import pizzaImg from '../../assets/images/pizza.png';
-import { Diff } from 'lucide-react';
-import CategoryItem from '../../components/Customer/categoriesItems/CategoryItem';
+import CategoryItem from '../../components/Customer/categoriesItems/categoryItem';
 import ItemCard from '../../components/Customer/ItemCard/ItemCard';
 import Header from '../../components/Common/Header/Header';
 import SearchField from '../../components/Customer/SearchField/Search-field';
+import './CategoriesPage.css';
 export default function CategoriesPage(){
         return(
                 <div className='container'>
+                    
+                    <Header></Header>
 
                    <section className='categories-slider'>
                       <CategoryItem name='tobez' icon={burgerImg} id={'1'}></CategoryItem>
                       <CategoryItem name='tobezz' icon={falafelImg} id={'2'}></CategoryItem>
+                      <CategoryItem name='tobezz' icon={falafelImg} id={'2'}></CategoryItem>
+                      <CategoryItem name='tobezzzz' icon={lahmacunImg} id={'4'}></CategoryItem>
                       <CategoryItem name='tobezzz' icon={farrugImg} id={'3'}></CategoryItem>
                       <CategoryItem name='tobezzzz' icon={lahmacunImg} id={'4'}></CategoryItem>
                     </section>
