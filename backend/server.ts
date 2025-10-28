@@ -9,6 +9,8 @@ import menuImagesRoutes from './routes/menuImagesRoutes';
 import menuCategoriesRoutes from './routes/menuCategoriesRoutes';
 import hero_bannersRoutes from './routes/hero_BannersRoutes';
 import branchesRoutes from './routes/branchesRoutes';
+import developerRoutes from './routes/developerRoutes';
+import restaurantAdminRoutes from './routes/restaurantAdminRoutes';
 
 
 const app: Application = express();
@@ -28,6 +30,8 @@ app.use('/api', menuImagesRoutes);
 app.use('/api', menuCategoriesRoutes);
 app.use('/api', hero_bannersRoutes);
 app.use('/api', branchesRoutes);
+app.use('/api', developerRoutes);
+app.use('/api', restaurantAdminRoutes);
 
 // اختبار نقطة البداية
 app.get('/', (req: Request, res: Response) => {
