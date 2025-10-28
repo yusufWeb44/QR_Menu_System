@@ -1,4 +1,4 @@
-// branchesModel.ts
+// backend/models/branchesModel.ts
 import pool from '../config/database';
 
 // Function to get all Restaurant Branches

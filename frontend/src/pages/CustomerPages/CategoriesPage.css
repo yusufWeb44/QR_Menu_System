@@ -1,0 +1,94 @@
+/* ==================== Container ==================== */
+.container {
+  min-height: 100vh;
+  padding-bottom: 20px;
+}
+
+/* ==================== Categories Slider ==================== */
+.categories-slider {
+  display: flex;
+  gap: 12px;
+  padding: 20px 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  direction: rtl;
+}
+
+.categories-slider::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==================== Search Container ==================== */
+.search-container {
+  padding: 0 16px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  direction: rtl;
+}
+
+.categories-search-name {
+  font-size: 24px;
+  font-weight: 700;
+  color: #1a8a8a;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+/* ==================== Items Container ==================== */
+.Items-container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 16px 20px 16px;
+  direction: rtl;
+}
+
+/* ==================== Media Queries ==================== */
+
+/* Tablet and Desktop */
+@media (min-width: 768px) {
+  .categories-slider {
+    padding: 25px 20px;
+    gap: 16px;
+  }
+
+  .search-container {
+    padding: 0 20px 25px 20px;
+    gap: 15px;
+  }
+
+  .categories-search-name {
+    font-size: 28px;
+  }
+
+  .Items-container {
+    padding: 0 20px 25px 20px;
+    gap: 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .categories-slider {
+    padding: 30px 24px;
+    gap: 20px;
+  }
+
+  .search-container {
+    padding: 0 24px 30px 24px;
+  }
+
+  .Items-container {
+    padding: 0 24px 30px 24px;
+    gap: 20px;
+  }
+}

@@ -1,3 +1,4 @@
+// backend/models/menu_imagesModel.ts
 import pool from '../config/database';
 
 const getImagesByItem = async (item_id: number) => {

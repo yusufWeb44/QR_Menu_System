@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import HomeMenu from './components/Customer/HomeMenu/HomeMenu';
-import Category from './components/Customer/Categories/Category';
+import CategoriesPage from './pages/CustomerPages/CategoriesPage';
 import LanguageSelector from './components/Customer/LanguageSelector/LanguageSelector';
 import './App.css';
 import Splash from './components/Customer/Splash/Splash';
@@ -14,7 +14,7 @@ function App() {
         <Route path="/" element={<Splash />} />
         <Route path="/language" element={<LanguageSelector />} />
         <Route path="/homeMenu" element={<HomeMenu />} />
-        <Route path="/category/:categoryId" element={<Category />} />
+        <Route path="/category/:categoryId" element={<CategoriesPage />} />
       </Routes>
     </BrowserRouter>
     </div>

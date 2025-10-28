@@ -1,4 +1,4 @@
-// restaurant_configModel.ts
+// backend/models/restaurant_configModel.ts
 import pool from '../config/database';
 
 // Function to get all Restaurant Configurations

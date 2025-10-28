@@ -1,4 +1,4 @@
-// hero_bannersModel.ts
+// backend/models/hero_bannersModel.ts
 import pool from '../config/database';
 
 // Function to get all Restaurant Hero Banners

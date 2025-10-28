@@ -1,3 +1,4 @@
+// backend/routes/menuImagesRoutes.ts
 import { Router } from 'express';
 import * as menuImageController from '../controllers/menuImagesController';
 

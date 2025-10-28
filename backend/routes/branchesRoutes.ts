@@ -1,3 +1,4 @@
+// backend/routes/branchesRoutes.ts
 import express from 'express';
 import {
   getAllBranchesByRestaurantIdCount,
@@ -14,39 +15,24 @@ import {
 const router = express.Router();
 
 // 🟩 Get all branches belonging to a specific restaurant
-// Example: GET /restaurants/5/branches
 router.get('/restaurants/:restaurant_id/branches', getAllBranchesByRestaurantIdCount);
 
-// 🟩 Get a branch by ID
-// Example: GET /branches/3
-router.get('/branches/:branch_id', getBranchContById);
-
-// 🟩 Get a branch by name
-// Example: GET /branches/name/JeddahMain
+// 🟩 Get branch by name (MUST come before :branch_id route)
 router.get('/branches/name/:branch_name', getBranchContByName);
 
+// 🟩 Get a branch by ID
+router.get('/branches/:branch_id', getBranchContById);
+
 // 🟨 Create a new branch
-// Example: POST /branches
 router.post('/branches', createBranchCont);
 
 // 🟥 Delete a branch by ID
-// Example: DELETE /branches/3
 router.delete('/branches/:branch_id', deleteBranchContById);
 
-// 🟦 Update branch password
-// Example: PUT /branches/3/password
+// 🟦 Update branch fields
 router.put('/branches/:branch_id/password', updateBranchPasswordContById);
-
-// 🟦 Update branch phone
-// Example: PUT /branches/3/phone
 router.put('/branches/:branch_id/phone', updateBranchPhoneContById);
-
-// 🟦 Update branch name
-// Example: PUT /branches/3/name
 router.put('/branches/:branch_id/name', updateBranchNameContById);
-
-// 🟦 Update branch address
-// Example: PUT /branches/3/address
 router.put('/branches/:branch_id/address', updateBranchAddressContById);
 
 export default router;
