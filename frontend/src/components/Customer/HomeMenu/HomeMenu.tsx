@@ -7,8 +7,9 @@ import sliderImg3 from '../../../assets/images/slider3.jpg';
 import falafelImg from '../../../assets/images/falafel.png';
 import farrugImg from '../../../assets/images/farrug.png';
 import lahmacunImg from '../../../assets/images/lahmacun.png';
-import CategoryItem from '../categoriesİtems/categoryItem';
+import CategoryItem from '../categoriesItems/categoryItem';
 import SpecialMeals from '../SpecialMeals/SpecialMeals';
+import './HomeMenu.css'
 import { Link } from 'react-router-dom';
 
 
