@@ -15,6 +15,7 @@ import ItemCard from '../ItemCard/ItemCard';
 import MealModal from '../MealModal/MealModal';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faMagnifyingGlass} from '@fortawesome/free-solid-svg-icons';
+import Header from '../../Common/Header/Header';
 
 /**
  * Category Component - صفحة التصنيف
@@ -222,6 +223,7 @@ const Category = () => {
     <>
       <section className='header-section'>
         <div className='header-container'>
+          <Header/>
         </div>
       </section>
       <section className="categories-scroll-section">

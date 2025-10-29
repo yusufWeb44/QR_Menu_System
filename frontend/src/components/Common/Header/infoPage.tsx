@@ -1,133 +1,72 @@
-import React from 'react';
-import { X, MapPin, Phone, Mail, Clock } from 'lucide-react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {faPhone,faEnvelope,faLocationDot,faClock,faX} from '@fortawesome/free-solid-svg-icons';
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import './infoPage.css'
 
-interface WorkingHour {
-  day: string;
-  hours: string;
+interface InfoPageProps {
+  isOpen: boolean;
+  onClose: () => void;
 }
 
-interface RestaurantInfo {
-  location: string;
-  phone: string;
-  whatsapp: string;
-  email: string;
-  workingHours: WorkingHour[];
-}
-
-const InformationPage: React.FC = () => {
-  const restaurantInfo: RestaurantInfo = {
-    location: 'التاتح - اسطنبول',
-    phone: '+905515535555',
-    whatsapp: '+905515535555',
-    email: 'chikiwiki@gmail.com',
+export default function InfoPage({ isOpen, onClose }: InfoPageProps) {
+  
+  const restaurantInfo = {
+    location: "الفاتح - اسطنبول",
+    phone: "2086 451 551 90+",
+    whatsapp: "2086 451 551 90+",
+    email: "restaurant.com@",
     workingHours: [
-      { day: 'الأحد', hours: 'يفتح 24 ساعة' },
-      { day: 'الإثنين', hours: 'يفتح 24 ساعة' },
-      { day: 'الثلاثاء', hours: 'يفتح 24 ساعة' },
-      { day: 'الأربعاء', hours: 'يفتح 24 ساعة' },
-      { day: 'الخميس', hours: 'يفتح 24 ساعة' },
-      { day: 'الجمعة', hours: 'يفتح 24 ساعة' },
-      { day: 'السبت', hours: 'يفتح 24 ساعة' }
+      { day: "الإثنين - الجمعة", hours: "09:00 - 23:00" },
+      { day: "السبت - الأحد", hours: "10:00 - 00:00" }
     ]
   };
 
-  const handleClose = () => {
-    // في تطبيق حقيقي، يمكن استخدام react-router للرجوع
-    window.history.back();
-  };
+  if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center" dir="rtl">
-      {/* Overlay */}
-      <div
-        className="absolute inset-0 bg-black bg-opacity-50 backdrop-blur-sm"
-        onClick={handleClose}
-      />
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+          <FontAwesomeIcon icon={faX} className='close-icon' onClick={onClose}/>
 
-      {/* Modal */}
-      <div className="relative bg-white rounded-2xl shadow-2xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
-        <div className="p-6">
-          {/* Close Button */}
-          <button
-            onClick={handleClose}
-            className="absolute top-4 left-4 w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
-            aria-label="إغلاق"
-          >
-            <X className="w-6 h-6 text-gray-600" />
-          </button>
+        <h2 className="modal-title">معلومات المطعم</h2>
 
-          {/* Title */}
-          <h2 className="text-2xl font-bold text-gray-800 mb-6 text-center">
-            معلومات المطعم
-          </h2>
-
-          {/* Location */}
-          <div className="flex items-center gap-3 mb-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <MapPin className="w-5 h-5 text-[#27a297] flex-shrink-0" />
-            <span className="font-semibold text-gray-800">{restaurantInfo.location}</span>
+        <div className="info-item">
+          <FontAwesomeIcon icon={faLocationDot} />
+          <div className="info-text">
+            <p>{restaurantInfo.location}</p>
           </div>
+        </div>
 
-          {/* Phone */}
-          <div className="flex items-center gap-3 mb-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <Phone className="w-5 h-5 text-[#27a297] flex-shrink-0" />
-            <a
-              href={`tel:${restaurantInfo.phone}`}
-              className="text-gray-700 hover:text-[#27a297] transition-colors"
-            >
-              {restaurantInfo.phone}
-            </a>
+        <div className="info-item">
+          <FontAwesomeIcon icon={faPhone} />
+          <div className="info-text">
+            <p>{restaurantInfo.phone}</p>
           </div>
+        </div>
 
-          {/* WhatsApp */}
-          <div className="flex items-center gap-3 mb-4 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <svg
-              className="w-5 h-5 text-[#25D366] flex-shrink-0"
-              fill="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-            </svg>
-            <a
-              href={`https://wa.me/${restaurantInfo.whatsapp}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-gray-700 hover:text-[#25D366] transition-colors"
-            >
-              {restaurantInfo.whatsapp}
-            </a>
+        <div className="info-item">
+          <FontAwesomeIcon icon={faWhatsapp} />
+          <div className="info-text">
+            <p>{restaurantInfo.whatsapp}</p>
           </div>
+        </div>
 
-          {/* Email */}
-          <div className="flex items-center gap-3 mb-6 p-3 rounded-lg hover:bg-gray-50 transition-colors">
-            <Mail className="w-5 h-5 text-[#27a297] flex-shrink-0" />
-            <a
-              href={`mailto:${restaurantInfo.email}`}
-              className="text-gray-700 hover:text-[#27a297] transition-colors break-all"
-            >
-              {restaurantInfo.email}
-            </a>
+        <div className="info-item">
+          <FontAwesomeIcon icon={faEnvelope} />
+          <div className="info-text">
+            <p>{restaurantInfo.email}</p>
           </div>
+        </div>
 
-          {/* Divider */}
-          <hr className="border-gray-200 mb-6" />
-
-          {/* Working Hours */}
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <Clock className="w-5 h-5 text-[#27a297]" />
-              <span className="font-bold text-gray-800 text-lg">أوقات العمل :</span>
-            </div>
-
-            <div className="space-y-2">
+        <div className="info-item">
+          <FontAwesomeIcon icon={faClock} />
+          <div className="info-text">
+            <div className="working-hours">
+              <strong className="info-label">ساعات العمل</strong>
               {restaurantInfo.workingHours.map((item, index) => (
-                <div
-                  key={index}
-                  className="flex items-center justify-between p-3 rounded-lg bg-gray-50 hover:bg-gray-100 transition-colors"
-                >
-                  <span className="font-medium text-gray-700">{item.day}</span>
-                  <span className="text-gray-600">{item.hours}</span>
-                </div>
+                <p key={index}>
+                  <strong>{item.day}:</strong> {item.hours}
+                </p>
               ))}
             </div>
           </div>
@@ -135,6 +74,4 @@ const InformationPage: React.FC = () => {
       </div>
     </div>
   );
-};
-
-export default InformationPage;
+}

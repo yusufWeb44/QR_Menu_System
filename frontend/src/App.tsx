@@ -4,19 +4,24 @@ import Category from './components/Customer/Categories/Category';
 import LanguageSelector from './components/Customer/LanguageSelector/LanguageSelector';
 import './App.css';
 import Splash from './components/Customer/Splash/Splash';
+import { CartProvider } from './CartContext';
+import CartPage from './components/Common/Header/cartPage';
 
 function App() {
   return (
     <div className='container'>
-      
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Splash />} />
-        <Route path="/language" element={<LanguageSelector />} />
-        <Route path="/homeMenu" element={<HomeMenu />} />
-        <Route path="/category/:categoryId" element={<Category />} />
-      </Routes>
-    </BrowserRouter>
+      <CartProvider> {/* ← لف الكل عشان البيانات تنتقل بين الصفحات */}
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<Splash />} />
+            <Route path="/language" element={<LanguageSelector />} />
+            <Route path="/homeMenu" element={<HomeMenu />} />
+            <Route path="/category/:categoryId" element={<Category />} />
+            <Route path="/languageSelector" element={<LanguageSelector />} />
+            <Route path="/cartPage" element={<CartPage />} />
+          </Routes>
+        </BrowserRouter>
+      </CartProvider>
     </div>
   );
 }
