@@ -1,25 +1,31 @@
 import './categoryItem.css';
 
 interface CategoryItemProps {
-  id: string;
-  name: string;
-  icon: string;
+  category_id: number;
+  category_name: string;
+  category_image: string;
   isActive?: boolean;
-  onClick?: () => void;
+  onClick?: (categoryId: number) => void;
 }
 
-export default function CategoryItem({ name, icon, isActive = false, onClick }: CategoryItemProps) {
+export default function CategoryItem({
+  category_id,
+  category_name,
+  category_image,
+  isActive = false,
+  onClick
+}: CategoryItemProps) {
   return (
     <article 
       className={`category-card ${isActive ? 'active' : ''}`}
-      onClick={onClick}
+      onClick={() => onClick?.(category_id)}
     >
       <div className="bc-icon">
         <span className="category-icon">
-          <img src={icon} alt={name} />
+          <img src={category_image} alt={category_name} />
         </span>
       </div>
-      <h3 className="category-name">{name}</h3>
+      <h3 className="category-name">{category_name}</h3>
     </article>
   );
 }

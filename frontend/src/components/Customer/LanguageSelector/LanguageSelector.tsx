@@ -10,7 +10,7 @@ export default function LanguageSelector() {
   const handleLanguageSelect = (language: string) => {
     console.log(`Selected language: ${language}`);
     localStorage.setItem('selectedLanguage', language);
-    navigate('/homeMenu');
+    navigate('/home');
   };
 
   return (

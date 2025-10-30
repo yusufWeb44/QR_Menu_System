@@ -3,6 +3,13 @@
     height: 90px;
     background-color: white;
     box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.15);
+<<<<<<< HEAD
+    border-radius: 20px;
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+=======
+>>>>>>> 5e1be0196125f59fd0095f030d26cd0cf5d7c563
 }
 
 header {
