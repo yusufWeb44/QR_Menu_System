@@ -6,6 +6,7 @@ import Splash from './components/Customer/Splash/Splash';
 import { CartProvider } from './CartContext';
 import CartPage from './components/Common/Header/cartPage';
 import Category from './components/Customer/Categories/Category';
+import LoginPage from './pages/DeveloperPages/LoginPage';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
             <Route path="/category/:categoryId" element={<Category />} />
             <Route path="/languageSelector" element={<LanguageSelector />} />
             <Route path="/cartPage" element={<CartPage />} />
+            <Route path="/login" element={<LoginPage />} />
           </Routes>
         </BrowserRouter>
       </CartProvider>
