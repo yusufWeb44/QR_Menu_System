@@ -66,7 +66,7 @@
       "restaurant_id": 1,
       "title": "تذوق أشهى المشاوي الدمشقية",
       "description": "نكهات أصيلة وأجواء شرقية",
-      "banner_image_url": "/assets/images/slider1.jpg",
+      "banner_image_url": "/assets/images/Untitled-1.jpg",
       "display_order": 1
     },
     {
@@ -74,7 +74,7 @@
       "restaurant_id": 1,
       "title": "تذوق أشهى المشاوي الدمشقية",
       "description": "نكهات أصيلة وأجواء شرقية",
-      "banner_image_url": "/assets/images/slider2.jpg",
+      "banner_image_url": "/assets/images/Untitled-2.jpg",
       "display_order": 1
     },
     {
@@ -82,7 +82,7 @@
       "restaurant_id": 1,
       "title": "تذوق أشهى المشاوي الدمشقية",
       "description": "نكهات أصيلة وأجواء شرقية",
-      "banner_image_url": "/assets/images/slider3.jpg",
+      "banner_image_url": "/assets/images/Untitled-3.jpg",
       "display_order": 1
     }
   ]
