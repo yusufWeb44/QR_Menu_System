@@ -69,7 +69,7 @@ export default function HeroSection({ restaurant_id }: HeroSectionProps) {
       >
         <div className="hero-overlay">
           <h2 className="hero-title">{}</h2>
-          <p className="hero-description">{currentBanner.description}</p>
+          <p className="hero-description">{}</p>
         </div>
       </div>
 
