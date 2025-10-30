@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
-import "./DashboardPage.css";
 import SearchIcon from "@mui/icons-material/Search";
 export default function DashboardPage() {
   const [restaurants, setRestaurants] = useState<any[]>([]);
