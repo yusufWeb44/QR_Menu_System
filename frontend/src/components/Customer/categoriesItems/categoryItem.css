@@ -8,10 +8,11 @@
 
 .scroll-wrapper {
   display: flex;
+  padding-top: 10px;
   gap: 10px;
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding: 10px 0px;
+  padding-bottom: 10px;
   width: 100%;
   scrollbar-width: none;
   -ms-overflow-style: none;

@@ -54,7 +54,10 @@
   ],
 
   "featured_items": [
-    { "featured_id": 1, "branch_id": 1, "item_id": 4, "created_at": "2025-10-30T00:00:00Z" }
+    { "featured_id": 1, "branch_id": 1, "item_id": 4, "created_at": "2025-10-30T00:00:00Z" },
+    { "featured_id": 2, "branch_id": 1, "item_id": 2, "created_at": "2025-10-30T00:00:00Z" },
+    { "featured_id": 3, "branch_id": 1, "item_id": 6, "created_at": "2025-10-30T00:00:00Z" },
+    { "featured_id": 1, "branch_id": 1, "item_id": 3, "created_at": "2025-10-30T00:00:00Z" }
   ],
 
   "hero_banners": [

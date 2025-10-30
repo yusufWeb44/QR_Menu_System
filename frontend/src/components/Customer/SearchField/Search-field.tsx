@@ -32,7 +32,7 @@ export default function SearchField({ onSearch }: SearchFieldProps) {
           type="search"
           id="meal-search"
           className="search-input"
-          placeholder="ابحث عن وجبتك المفضلة 🍔"
+          placeholder="ابحث عن وجبتك المفضلة"
           value={searchQuery}
           onChange={handleChange}
         />

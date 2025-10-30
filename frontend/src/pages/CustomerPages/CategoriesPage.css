@@ -1,19 +1,12 @@
 /* ==================== Container ==================== */
 .container {
   min-height: 100vh;
-  padding-bottom: 20px;
 }
 
 /* ==================== Categories Slider ==================== */
 .categories-slider {
-  display: flex;
-  gap: 12px;
-  padding: 20px 16px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
+  margin-top: 10px;
+  padding-right: 10px;
   direction: rtl;
 }
 
@@ -23,10 +16,10 @@
 
 /* ==================== Search Container ==================== */
 .search-container {
-  padding: 0 16px 20px 16px;
+  position: absolute;
+  padding: 10px 10px 0px 0px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
   direction: rtl;
 }
 
@@ -34,8 +27,6 @@
   font-size: 24px;
   font-weight: 700;
   color: #1a8a8a;
-  margin: 0;
-  padding: 0;
 }
 
 /* ==================== Items Container ==================== */

@@ -65,11 +65,10 @@ export default function HeroSection({ restaurant_id }: HeroSectionProps) {
   return (
     <section className="hero-section">
       <div
-        className="hero-slide active"
-        style={{ backgroundImage: `url(${currentBanner.banner_image_url})` }}
+        className="hero-slide active" style={{ backgroundImage: `url(${currentBanner.banner_image_url})`}}
       >
         <div className="hero-overlay">
-          <h2 className="hero-title">{currentBanner.title}</h2>
+          <h2 className="hero-title">{}</h2>
           <p className="hero-description">{currentBanner.description}</p>
         </div>
       </div>
