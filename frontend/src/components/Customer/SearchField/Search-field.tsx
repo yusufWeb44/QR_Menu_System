@@ -1,33 +1,35 @@
 import { faMagnifyingGlass } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useState } from "react";
-import './Search-field.css'
+import "./Search-field.css"
 
-export default function SearchField() {
 
-const [searchQuery, setSearchQuery] = useState('');
+interface SearchFieldProps {
+  onSearch: (query: string) => void;
+}
 
-// Handle search
-const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    console.log('Search query:', searchQuery);
-};
-        return (
-                <section className="search-section">
-        <div className="search-container">
-          <FontAwesomeIcon icon={faMagnifyingGlass} className='search-icon'/>
-          <form className="search-form" role="search" onSubmit={handleSearch} >
-            <input 
-              type="search"
-              id="meal-search"
-              className="search-input"
-              placeholder="ابحث عن وجبتك المفضلة"
-              name="search"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </form>
-        </div>
-      </section>
-)
+export default function SearchField({ onSearch }: SearchFieldProps) {
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const value = e.target.value;
+    setSearchQuery(value);
+    onSearch(value); // يتم إرسال النص مباشرة للفلترة
+  };
+
+  return (
+    <section className="search-section">
+      <div className="search-container">
+        <FontAwesomeIcon icon={faMagnifyingGlass} className="search-icon" />
+        <input
+          type="search"
+          id="meal-search"
+          className="search-input"
+          placeholder="ابحث عن وجبتك المفضلة 🍔"
+          value={searchQuery}
+          onChange={handleSearch}
+        />
+      </div>
+    </section>
+  );
 }
