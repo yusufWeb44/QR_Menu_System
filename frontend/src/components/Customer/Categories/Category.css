@@ -32,6 +32,10 @@
     transform: scale(1.05);
 }
 
+.categories-scroll{
+    padding-top: 50px;
+}
+
 .categories-scroll .category-tab.active .category-card {
     border: 2px solid #1A8A8A;
     box-shadow: 0 4px 15px rgba(26, 138, 138, 0.3);

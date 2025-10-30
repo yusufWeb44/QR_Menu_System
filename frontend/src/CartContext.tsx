@@ -5,10 +5,19 @@ interface CartItem {
   id: number;
   name: string;
   pic: string;
-  about?: string; // إضافة الوصف
+  about?: string;
   price: number;
   discount: number;
   count: number;
+}
+
+interface MealModalData {
+  id: number;
+  name: string;
+  image: string;
+  description: string;
+  price: number;
+  discount: number;
 }
 
 interface CartContextType {
@@ -17,13 +26,17 @@ interface CartContextType {
   removeFromCart: (id: number) => void;
   updateQuantity: (id: number, count: number) => void;
   getTotalPrice: () => number;
-  getItemsCount: () => number; // عدد الأصناف بالسلة
+  getItemsCount: () => number;
+  modalMeal: MealModalData | null;
+  openMealModal: (meal: MealModalData) => void;
+  closeMealModal: () => void;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
+  const [modalMeal, setModalMeal] = useState<MealModalData | null>(null);
 
   const addToCart = (item: CartItem) => {
     setCart(prevCart => {
@@ -46,7 +59,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const updateQuantity = (id: number, count: number) => {
-    if (count < 1) return; // منع الكمية تصير صفر
+    if (count < 1) return;
     
     setCart(prevCart =>
       prevCart.map(item =>
@@ -66,6 +79,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return cart.reduce((total, item) => total + item.count, 0);
   };
 
+  const openMealModal = (meal: MealModalData) => {
+    setModalMeal(meal);
+  };
+
+  const closeMealModal = () => {
+    setModalMeal(null);
+  };
+
   return (
     <CartContext.Provider 
       value={{ 
@@ -74,7 +95,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
         removeFromCart, 
         updateQuantity, 
         getTotalPrice,
-        getItemsCount 
+        getItemsCount,
+        modalMeal,
+        openMealModal,
+        closeMealModal
       }}
     >
       {children}
