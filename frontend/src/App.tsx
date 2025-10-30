@@ -8,6 +8,8 @@ import Splash from './components/Customer/Splash/Splash';
 import { CartProvider, useCart } from './CartContext';
 import LoginPage from './pages/DeveloperPages/LoginPage';
 import CartPage from './components/Common/Header/cartPage';
+import DashboardPage from './pages/DeveloperPages/DashboardPage';
+import AddRestaurantPage from './pages/DeveloperPages/AddRestaurantPage';
 
 function AppContent() {
   const { modalMeal, closeMealModal } = useCart();
@@ -22,6 +24,8 @@ function AppContent() {
         <Route path="/languageSelector" element={<LanguageSelector />} />
         <Route path="/cartPage" element={<CartPage />} />
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/add-restaurant" element={<AddRestaurantPage />} />
       </Routes>
 
       {/* المودال هنا */}
