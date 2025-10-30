@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import './Category.css';
-import CategoryItem from '../categoriesİtems/categoryItem';
+import CategoryItem from '../categoriesItems/categoryItem';
 import burgerImg from '../../../assets/images/burger.png';
 import falafelImg from '../../../assets/images/falafel.png';
 import farrugImg from '../../../assets/images/farrug.png';
