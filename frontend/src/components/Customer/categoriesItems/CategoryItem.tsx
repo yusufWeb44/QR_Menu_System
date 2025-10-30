@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom';
 import './categoryItem.css';
 
 interface CategoryItemProps {
@@ -15,10 +16,17 @@ export default function CategoryItem({
   isActive = false,
   onClick
 }: CategoryItemProps) {
+  const navigate = useNavigate();
+  
+  const handleClick = () => {
+  onClick?.(category_id);
+  navigate(`/categories?category=${category_id}`); 
+};
+
   return (
     <article 
       className={`category-card ${isActive ? 'active' : ''}`}
-      onClick={() => onClick?.(category_id)}
+      onClick={handleClick}
     >
       <div className="bc-icon">
         <span className="category-icon">
