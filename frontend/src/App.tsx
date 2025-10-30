@@ -5,6 +5,7 @@ import LanguageSelector from './components/Customer/LanguageSelector/LanguageSel
 import './App.css';
 import Splash from './components/Customer/Splash/Splash';
 import { CartProvider } from './CartContext';
+import LoginPage from './pages/DeveloperPages/LoginPage';
 import CartPage from './components/Common/Header/cartPage';
 import { Home } from 'lucide-react';
 
@@ -20,6 +21,7 @@ function App() {
             <Route path="/category/:categoryId" element={<CategoriesPage branchId={1} restaurantId={1} />} />
             <Route path="/languageSelector" element={<LanguageSelector />} />
             <Route path="/cartPage" element={<CartPage />} />
+            <Route path="/login" element={<LoginPage />} />
           </Routes>
         </BrowserRouter>
       </CartProvider>

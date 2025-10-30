@@ -179,6 +179,7 @@
 }
 
 .option-section {
+  background-color: white;
   margin-bottom: 20px;
   padding: 20px;
   border-radius: 45px;
@@ -189,6 +190,7 @@
   margin: 0 0 12px 0;
   color: rgb(173, 60, 60);
   font-size: 1.1rem;
+  text-align: center;
 }
 
 .radio-group {
@@ -203,7 +205,7 @@
   gap: 8px;
   padding: 12px 20px;
   border: 2px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: 30px;
   cursor: pointer;
   transition: all 0.3s;
   background: #f7fafc;
@@ -216,7 +218,7 @@
 
 .radio-option.selected {
   border-color: #1A8A8A;
-  background: #c2e2e2;
+  background: #cce7e7;
 }
 
 .radio-option input {
@@ -230,19 +232,25 @@
 
 .notes-section {
   margin-bottom: 20px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 45px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.404);
 }
 
 .notes-section label {
   display: block;
   margin-bottom: 8px;
-  font-weight: 500;
   color: rgb(173, 60, 60);
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .notes-section textarea {
   width: 100%;
   padding: 12px;
-  border: 2px solid #1A8A8A;
+  border: 2px solid lightgray;
   border-radius: 8px;
   font-family: inherit;
   font-size: 1rem;
@@ -252,7 +260,7 @@
 
 .notes-section textarea:focus {
   outline: none;
-  border-color: #2c5282;
+  border-color: #1A8A8A;
 }
 
 .summary-details {
@@ -275,6 +283,15 @@
   padding: 0 30px;
 }
 
+.summary-title{
+  display: block;
+  margin-bottom: 8px;
+  color: rgb(173, 60, 60);
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
 .total-price {
   font-weight: bold;
   color: rgb(173, 60, 60);
@@ -287,11 +304,16 @@
   color: white;
   border: none;
   padding: 15px;
-  border-radius: 8px;
+  border-radius: 30px;
   font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
   transition: background 0.3s;
+}
+
+.icon-btn{
+    transform: scale(1.4);
+    margin-right: 5px;
 }
 
 .checkout-btn:hover {
@@ -301,16 +323,16 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .cart-items-container {
-    flex-direction: column;
+    justify-content: space-between;
   }
 
   .cart-item-image {
-    width: 100%;
-    height: 200px;
+    width: 100px;
+    height: 120px;
   }
 
   .cart-item-controls {
-    flex-direction: column;
+    flex-direction: row;
     align-items: stretch;
   }
 
