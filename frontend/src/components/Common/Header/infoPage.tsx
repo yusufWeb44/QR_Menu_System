@@ -6,20 +6,21 @@ import './infoPage.css'
 interface InfoPageProps {
   isOpen: boolean;
   onClose: () => void;
+  branch_address: string;
+  branch_phone: string;
+  restaurant_email: string;
+  branch_workingHours: { day: string; hours: string }[]
 }
 
-export default function InfoPage({ isOpen, onClose }: InfoPageProps) {
-  
-  const restaurantInfo = {
-    location: "الفاتح - اسطنبول",
-    phone: "2086 451 551 90+",
-    whatsapp: "2086 451 551 90+",
-    email: "restaurant.com@",
-    workingHours: [
-      { day: "الإثنين - الجمعة", hours: "09:00 - 23:00" },
-      { day: "السبت - الأحد", hours: "10:00 - 00:00" }
-    ]
-  };
+export default function InfoPage(
+  {
+   isOpen,
+   onClose,
+   branch_address,
+   branch_phone, 
+   restaurant_email, 
+   branch_workingHours
+  }: InfoPageProps) {
 
   if (!isOpen) return null;
 
@@ -33,28 +34,28 @@ export default function InfoPage({ isOpen, onClose }: InfoPageProps) {
         <div className="info-item">
           <FontAwesomeIcon icon={faLocationDot} />
           <div className="info-text">
-            <p>{restaurantInfo.location}</p>
+            <p>{branch_address}</p>
           </div>
         </div>
 
         <div className="info-item">
           <FontAwesomeIcon icon={faPhone} />
           <div className="info-text">
-            <p>{restaurantInfo.phone}</p>
+            <p>{branch_phone}</p>
           </div>
         </div>
 
         <div className="info-item">
           <FontAwesomeIcon icon={faWhatsapp} />
           <div className="info-text">
-            <p>{restaurantInfo.whatsapp}</p>
+            <p>{branch_phone}</p>
           </div>
         </div>
 
         <div className="info-item">
           <FontAwesomeIcon icon={faEnvelope} />
           <div className="info-text">
-            <p>{restaurantInfo.email}</p>
+            <p>{restaurant_email}</p>
           </div>
         </div>
 
@@ -63,7 +64,7 @@ export default function InfoPage({ isOpen, onClose }: InfoPageProps) {
           <div className="info-text">
             <div className="working-hours">
               <strong className="info-label">ساعات العمل</strong>
-              {restaurantInfo.workingHours.map((item, index) => (
+              {branch_workingHours.map((item, index) => (
                 <p key={index}>
                   <strong>{item.day}:</strong> {item.hours}
                 </p>
