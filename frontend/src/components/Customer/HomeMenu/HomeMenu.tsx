@@ -7,10 +7,11 @@ import sliderImg3 from '../../../assets/images/slider3.jpg';
 import falafelImg from '../../../assets/images/falafel.png';
 import farrugImg from '../../../assets/images/farrug.png';
 import lahmacunImg from '../../../assets/images/lahmacun.png';
-import CategoryItem from '../categoriesItems/categoryItem';
+import CategoryItem from '../categoriesItems/CategoryItem';
 import SpecialMeals from '../SpecialMeals/SpecialMeals';
 import './HomeMenu.css'
 import { Link } from 'react-router-dom';
+import Header from '../../Common/Header/Header';
 
 
 const Home = () => {
@@ -50,11 +51,16 @@ const Home = () => {
 
   return (
     <>
-      <div className="menu-title-section">
+      <section className='header-section'>
+          <div className='header-container'>
+            <Header/>
+          </div>
+      </section>
+      <section className="menu-title-section">
         <h1 className="menu-title">: القائمة</h1>
-      </div>
+      </section>
 
-      <div className="featured-slider-section">
+      <section className="featured-slider-section">
         <div className="slider-container">
           <div className="slider-wrapper">
             <div className="slider-track">
@@ -78,9 +84,9 @@ const Home = () => {
             ))}
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="categories-section">
+      <section className="categories-section">
         <h2 className="section-title">: التصنيفات</h2>
         <div className="categories-grid">
           {categories.map((category) => (
@@ -97,9 +103,9 @@ const Home = () => {
             </Link>
           ))}
         </div>
-      </div>
+      </section>
 
-      <div className='SpecialMeals-section'>
+      <section className='SpecialMeals-section'>
         <h2 className="section-title">: الوجبات المميزة</h2>
         <div className='SpecialMeals-container'>
           {specialMeals.map((meal) => (
@@ -115,7 +121,7 @@ const Home = () => {
               />
           ))}
         </div>
-      </div>
+      </section>
     </>
   );
 };

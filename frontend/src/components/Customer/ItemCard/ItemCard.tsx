@@ -1,7 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCartShopping } from '@fortawesome/free-solid-svg-icons'; 
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import './ItemCard.css';
 
 interface ItemCardProps{
@@ -24,6 +23,7 @@ export default function ItemCard({icon, name, discreption, price, cnt}: ItemCard
        <div className='pic-discreption-price'>
          <img src={icon} alt={name}/>
            <div className='disreption-price'>
+            <p className='meal-name'>{name}</p>
              <p className='discreption-text'>{discreption}</p>
              <p className='price-text'>{price * count} TL</p>
            </div>

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useCart } from '../../../CartContext';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faMinus, faTrash } from '@fortawesome/free-solid-svg-icons';
+import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import './CartPage.css';
 
 export default function CartPage() {
@@ -30,7 +31,7 @@ export default function CartPage() {
     });
     
     message += ` *المبلغ الإجمالي:* ${getTotalPrice().toFixed(0)} TL\n\n`;
-    message += ` *طريقة الدفع:* ${paymentMethod === 'cash' ? 'كاش' :' '}\n`;
+    message += ` *طريقة الدفع:* ${paymentMethod === 'cash' ? 'الدفع عند الباب' :' '}\n`;
     message += ` *طريقة الاستلام:* ${deliveryMethod === 'delivery' ? 'توصيل' : 'استلام من المطعم'}\n`;
     
     if (notes.trim()) {
@@ -136,7 +137,7 @@ export default function CartPage() {
                 checked={paymentMethod === 'cash'}
                 onChange={(e) => setPaymentMethod(e.target.value)}
               />
-              <span>كاش</span>
+              <span>الدفع عند الباب</span>
             </label>
           </div>
         </div>
@@ -163,7 +164,7 @@ export default function CartPage() {
         </div>
         
         <button className="checkout-btn" onClick={handleWhatsAppOrder}>
-          ارسال الطلب عبر الواتساب
+               ارسال الطلب عبر الواتساب  <FontAwesomeIcon icon={faWhatsapp} className='icon-btn'/>
         </button>
       </div>
     </div>
