@@ -1,5 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom"; 
 import "./CategoriesPage.css";
+import mockData from "../../mockDatabase.json";
 
 import Header from "../../components/Common/Header/Header";
 import SearchField from "../../components/Customer/SearchField/Search-field";
@@ -12,38 +14,67 @@ interface CategoriesPageProps {
 }
 
 export default function CategoriesPage({ restaurantId, branchId }: CategoriesPageProps) {
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
+  const [searchParams] = useSearchParams(); 
+  const categoryIdFromURL = searchParams.get("category"); 
+  
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(
+    categoryIdFromURL ? parseInt(categoryIdFromURL) : null
+  );
+  const [categoryName, setCategoryName] = useState<string>("المنتجات");
   const [searchQuery, setSearchQuery] = useState("");
 
-  // 🔹 البحث
+  useEffect(() => {
+    if (categoryIdFromURL) {
+      const id = parseInt(categoryIdFromURL);
+      setSelectedCategory(id);
+      
+      const category = mockData.menu_categories.find(
+        (cat) => cat.category_id === id && cat.branch_id === branchId
+      );
+      
+      if (category) {
+        setCategoryName(category.category_name);
+      }
+    }
+  }, [categoryIdFromURL, branchId]);
+
   const handleSearch = (query: string) => {
     setSearchQuery(query);
   };
 
-  // 🔹 إضافة إلى السلة
   const handleAddToCart = (itemId: number) => {
     console.log("🛒 تمت إضافة المنتج رقم:", itemId);
+  };
+
+  const handleCategorySelect = (id: number) => {
+    setSelectedCategory(id);
+    
+    const category = mockData.menu_categories.find(
+      (cat) => cat.category_id === id && cat.branch_id === branchId
+    );
+    
+    if (category) {
+      setCategoryName(category.category_name);
+    }
   };
 
   return (
     <div className="container">
       <Header branch_id={branchId} restaurant_id={restaurantId} />
 
-      {/* 🔸 شريط الفئات */}
       <section className="categories-slider">
         <CategoryList
           branch_id={branchId}
-          onCategorySelect={(id) => setSelectedCategory(id)}
+          onCategorySelect={handleCategorySelect}
+          selectedCategoryId={selectedCategory}
         />
       </section>
 
-      {/* 🔸 حقل البحث */}
       <section className="search-container">
-        <h1 className="categories-search-name">المنتجات</h1>
+        <h1 className="categories-search-name">{categoryName}</h1>
         <SearchField onSearch={handleSearch} />
       </section>
 
-      {/* 🔸 قائمة المنتجات */}
       <section className="Items-container">
         <ItemCardList
           branch_id={branchId}

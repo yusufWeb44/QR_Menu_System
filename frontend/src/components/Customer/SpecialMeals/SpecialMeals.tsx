@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faMinus, faCartShopping } from '@fortawesome/free-solid-svg-icons'; 
-import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../../CartContext'; 
 import './SpecialMeals.css';
 
@@ -31,8 +30,6 @@ export default function SpecialMeals({
   const [count, setCount] = useState(cnt);
   const [showSuccess, setShowSuccess] = useState(false); // رسالة نجاح
   const { addToCart } = useCart();
-  const navigate = useNavigate();
-
   const discountedPrice = price * count * (1 - discount / 100);
 
   const Increase = (e: React.MouseEvent) => {
@@ -62,9 +59,6 @@ export default function SpecialMeals({
     // رسالة نجاح
     setShowSuccess(true);
     setTimeout(() => setShowSuccess(false), 2000);
-
-    // الانتقال مباشرة إلى صفحة السلة
-    navigate('/cartPage');
   };
 
   return (

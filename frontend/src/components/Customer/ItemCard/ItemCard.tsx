@@ -1,7 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCartShopping } from '@fortawesome/free-solid-svg-icons';
 import { useCart } from '../../../CartContext';
-import { useNavigate } from 'react-router-dom';
 import './ItemCard.css';
 
 interface ItemCardProps {
@@ -19,23 +18,18 @@ export default function ItemCard({
   item_price,
   item_image
 }: ItemCardProps) {
-  const { addToCart } = useCart();
-  const navigate = useNavigate();
+  const { openMealModal } = useCart();
 
   const handleAddToCart = (e: React.MouseEvent) => {
-    e.stopPropagation(); // لمنع أي أحداث أخرى
-    addToCart({
+    e.stopPropagation();
+    openMealModal({
       id: item_id,
       name: item_name,
-      about: item_description,
+      image: item_image,
+      description: item_description,
       price: item_price,
-      pic: item_image,
-      count: 1,
       discount: 0
     });
-
-    // الانتقال مباشرةً إلى صفحة السلة
-    navigate('/cartPage');
   };
 
   return (
@@ -43,6 +37,7 @@ export default function ItemCard({
       <div className="pic-discreption-price">
         <img src={item_image} alt={item_name} />
         <div className="disreption-price">
+          <p className='meal-name'>{item_name}</p>
           <p className="discreption-text">{item_description}</p>
           <p className="price-text">{item_price} TL</p>
         </div>
