@@ -6,6 +6,7 @@ interface ItemCardListProps {
   branch_id: number;
   category_id?: number; // اختياري لتصفية الأصناف حسب الفئة
   onAddToCart?: (itemId: number) => void;
+  searchQuery?: string; // ✅ مضاف
 }
 
 interface MenuItem {
@@ -21,7 +22,8 @@ interface MenuItem {
 export default function ItemCardList({
   branch_id,
   category_id,
-  onAddToCart
+  onAddToCart,
+  searchQuery = ""
 }: ItemCardListProps) {
   const [items, setItems] = useState<MenuItem[]>([]);
 
@@ -44,8 +46,18 @@ export default function ItemCardList({
       );
     }
 
+    // 🔹 تصفية حسب البحث (اسم أو وصف)
+    if (searchQuery.trim() !== "") {
+      const query = searchQuery.toLowerCase();
+      filteredItems = filteredItems.filter(
+        (item) =>
+          item.item_name.toLowerCase().includes(query) ||
+          item.item_description.toLowerCase().includes(query)
+      );
+    }
+
     setItems(filteredItems);
-  }, [branch_id, category_id]);
+  }, [branch_id, category_id, searchQuery]);
 
   if (items.length === 0) {
     return <p className="no-items">لا توجد أصناف متاحة</p>;

@@ -49,6 +49,7 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
           branch_id={branchId}
           category_id={selectedCategory ?? undefined}
           onAddToCart={handleAddToCart}
+          searchQuery={searchQuery}
         />
       </section>
     </div>

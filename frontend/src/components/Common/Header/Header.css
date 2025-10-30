@@ -3,13 +3,10 @@
     height: 90px;
     background-color: white;
     box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.15);
-<<<<<<< HEAD
     border-radius: 20px;
     position: sticky;
     z-index: 1000;
     top: 0;
-=======
->>>>>>> 5e1be0196125f59fd0095f030d26cd0cf5d7c563
 }
 
 header {
@@ -25,9 +22,7 @@ header {
     flex-direction: row-reverse;
     align-items: center;
     list-style: none;
-    margin: 0;
     background-color: white;
-    padding: 0 20px;
 }
 
 .header-icons {
@@ -61,7 +56,7 @@ header {
 /* Responsive Design */
 @media (max-width: 768px) {
     .header-container {
-        height: 90px;
+        height: 80px;
     }
 
     .header-content {
@@ -78,13 +73,13 @@ header {
 
     .logo {
         width: 100px;
-        height: 100px;
+        height: 80px;
     }
 }
 
 @media (max-width: 480px) {
     .header-container {
-        height: 60px;
+        height: 80px;
     }
 
     .header-content {
@@ -100,14 +95,14 @@ header {
     }
 
     .logo {
-        width: 80px;
+        width: 100px;
         height: 80px;
     }
 }
 
 @media (max-width: 360px) {
     .header-container {
-        height: 55px;
+        height: 65px;
     }
 
     .header-content {
@@ -123,7 +118,7 @@ header {
     }
 
     .logo {
-        width: 70px;
-        height: 70px;
+        width: 80px;
+        height: 65px;
     }
 }
