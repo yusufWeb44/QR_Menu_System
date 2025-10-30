@@ -275,7 +275,7 @@ const Category = () => {
                 <ItemCard 
                   id={meal.id}
                   name={meal.name}
-                  icon={meal.image}
+                  pic={meal.image}
                   discreption={meal.description}
                   price={meal.price}
                   categoryId={categoryId || ''}
