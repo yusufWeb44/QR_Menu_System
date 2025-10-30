@@ -1,68 +1,55 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCartShopping } from '@fortawesome/free-solid-svg-icons'; 
-import { useState } from 'react';
+import { faCartShopping } from '@fortawesome/free-solid-svg-icons';
+import { useCart } from '../../../CartContext';
 import { useNavigate } from 'react-router-dom';
 import './ItemCard.css';
 
 interface ItemCardProps {
-  id: number;
-  name: string;
-  pic: string;
-  discreption: string;
-  price: number;
-  categoryId: string;
-  cnt: number;
-  discount: number;
-  onCartClick?: () => void;
+  item_id: number;
+  item_name: string;
+  item_description: string;
+  item_price: number;
+  item_image: string;
 }
 
 export default function ItemCard({
-  id, 
-  pic, 
-  name, 
-  discreption, 
-  price, 
-  categoryId, 
-  cnt, 
-  discount, 
-  onCartClick
+  item_id,
+  item_name,
+  item_description,
+  item_price,
+  item_image
 }: ItemCardProps) {
+  const { addToCart } = useCart();
   const navigate = useNavigate();
-  const [count] = useState(cnt);
-  const discountedPrice = price * count * (1 - discount / 100);
 
-  const handleNavigateToMeal = () => {
-    if (onCartClick) {
-      // إذا في دالة ممررة، استخدمها
-      onCartClick();
-    } else {
-      // وإلا انتقل للصفحة
-      navigate(`/specialMeal/${categoryId}`, {
-        state: {
-          mealId: id,
-          mealName: name,
-          mealPic: pic,
-          mealDescription: discreption,
-          mealPrice: discountedPrice
-        }
-      });
-    }
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation(); // لمنع أي أحداث أخرى
+    addToCart({
+      id: item_id,
+      name: item_name,
+      about: item_description,
+      price: item_price,
+      pic: item_image,
+      count: 1,
+      discount: 0
+    });
+
+    // الانتقال مباشرةً إلى صفحة السلة
+    navigate('/cartPage');
   };
 
   return (
-    <div className='itemCard-container'>
-      <div className='pic-discreption-price'>
-        <img src={pic} alt={name} />
-        <div className='disreption-price'>
-          <p className='discreption-text'>{name}</p>
-          <p className='price-text'>{price * count} TL</p>
+    <div className="itemCard-container">
+      <div className="pic-discreption-price">
+        <img src={item_image} alt={item_name} />
+        <div className="disreption-price">
+          <p className="discreption-text">{item_description}</p>
+          <p className="price-text">{item_price} TL</p>
         </div>
       </div>
-      <div className='cartIcon-container' onClick={handleNavigateToMeal}>
-        <FontAwesomeIcon 
-          className='cart-icon' 
-          icon={faCartShopping} 
-        />
+
+      <div className="cartIcon-container" onClick={handleAddToCart}>
+        <FontAwesomeIcon className="cart-icon" icon={faCartShopping} />
       </div>
     </div>
   );

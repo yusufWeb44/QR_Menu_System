@@ -1,0 +1,27 @@
+.componant-table { 
+  font-size: 24px;
+  font-weight: 700;
+  text-align: right;
+  color: #1a8a8a;
+  margin-top: 10px;
+  margin-right: 15px;
+}
+.componant-table1 { 
+  font-size: 24px;
+  font-weight: 700;
+  margin-right: 5px;
+  text-align: right;
+  color: #1a8a8a;
+  margin-top: 10px;
+}
+.componant-table2 { 
+  font-size: 24px;
+  font-weight: 700;
+  text-align: right;
+  color: #1a8a8a;
+  margin-top: 10px;
+}
+
+.featuredItems-container{
+  margin: 20px;
+}

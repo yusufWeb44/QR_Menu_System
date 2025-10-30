@@ -31,14 +31,14 @@ export default function CartPage() {
     });
     
     message += ` *المبلغ الإجمالي:* ${getTotalPrice().toFixed(0)} TL\n\n`;
-    message += ` *طريقة الدفع:* ${paymentMethod === 'cash' ? 'الدفع عند الباب' :' '}\n`;
+    message += ` *طريقة الدفع:* ${paymentMethod === 'cash' ? 'الدفع عند الباب' : ''}\n`;
     message += ` *طريقة الاستلام:* ${deliveryMethod === 'delivery' ? 'توصيل' : 'استلام من المطعم'}\n`;
     
     if (notes.trim()) {
       message += `\n📝 *ملاحظات:*\n${notes}`;
     }
     
-    const phoneNumber = '90 534 584 53 83';
+    const phoneNumber = '905345845383';
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
     
     window.open(whatsappUrl, '_blank');
@@ -51,20 +51,17 @@ export default function CartPage() {
       <div className="cart-items">
         {cart.map(item => {
           const itemTotal = item.price * item.count * (1 - item.discount / 100);
-          
           return (
             <div key={item.id} className="cart-item-card">
-              {item.discount > 0 && (
-                <div className="discount-badge">{item.discount}%-</div>
-              )}
+              {item.discount > 0 && <div className="discount-badge">{item.discount}%-</div>}
 
-            <div className='cart-items-container'>
-              <div className="cart-item-image">
-                <img src={item.pic} alt={item.name} />
-              </div>
-              
-              <div className="cart-item-details">
-                <div className='name-about-price'>
+              <div className="cart-items-container">
+                <div className="cart-item-image">
+                  <img src={item.pic} alt={item.name} />
+                </div>
+
+                <div className="cart-item-details">
+                  <div className="name-about-price">
                     <h3>{item.name}</h3>
                     {item.about && <p className="item-description">{item.about}</p>}
                     <p className="item-price">{itemTotal.toFixed(0)} TL</p>
@@ -72,33 +69,30 @@ export default function CartPage() {
                       <p>حذف العنصر</p>
                       <FontAwesomeIcon icon={faTrash} />
                     </button>
-                </div>
-                
-                <div className="cart-item-controls">
-                  <div className="quantity-control">
-                    <button 
-                      onClick={() => updateQuantity(item.id, item.count - 1)}
-                      disabled={item.count <= 1}
-                    >
-                      <FontAwesomeIcon icon={faMinus} />
-                    </button>
-                    <span>{item.count}</span>
-                    <button onClick={() => updateQuantity(item.id, item.count + 1)}>
-                      <FontAwesomeIcon icon={faPlus} />
-                    </button>
+                  </div>
+
+                  <div className="cart-item-controls">
+                    <div className="quantity-control">
+                      <button 
+                        onClick={() => updateQuantity(item.id, item.count - 1)}
+                        disabled={item.count <= 1}
+                      >
+                        <FontAwesomeIcon icon={faMinus} />
+                      </button>
+                      <span>{item.count}</span>
+                      <button onClick={() => updateQuantity(item.id, item.count + 1)}>
+                        <FontAwesomeIcon icon={faPlus} />
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
-            
-            </div>
           );
         })}
       </div>
-      
+
       <div className="cart-summary">
-        
-        {/* طريقة الاستلام */}
         <div className="option-section">
           <h3>طريقة الاستلام</h3>
           <div className="radio-group">
@@ -125,7 +119,6 @@ export default function CartPage() {
           </div>
         </div>
 
-                {/* طريقة الدفع */}
         <div className="option-section">
           <h3>طريقة الدفع</h3>
           <div className="radio-group">
@@ -142,7 +135,6 @@ export default function CartPage() {
           </div>
         </div>
 
-        {/* الملاحظات */}
         <div className="notes-section">
           <label htmlFor="notes">اضافة ملاحظات</label>
           <textarea
@@ -153,18 +145,17 @@ export default function CartPage() {
             rows={3}
           />
         </div>
-        
-        {/* المبلغ الإجمالي */}
+
         <div className="summary-details">
-            <h2 className="summary-title">الفاتورة</h2>
+          <h2 className="summary-title">الفاتورة</h2>
           <div className="summary-row">
             <span>المبلغ الاجمالي:</span>
             <span className="total-price">{getTotalPrice().toFixed(0)} TL</span>
           </div>
         </div>
-        
+
         <button className="checkout-btn" onClick={handleWhatsAppOrder}>
-               ارسال الطلب عبر الواتساب  <FontAwesomeIcon icon={faWhatsapp} className='icon-btn'/>
+          ارسال الطلب عبر الواتساب  <FontAwesomeIcon icon={faWhatsapp} className='icon-btn'/>
         </button>
       </div>
     </div>
