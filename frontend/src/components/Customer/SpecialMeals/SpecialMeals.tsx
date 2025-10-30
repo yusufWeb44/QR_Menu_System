@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faPlus, faMinus } from '@fortawesome/free-solid-svg-icons'; 
-import './SpecialMeals.css'
+import { faPlus, faMinus, faCartShopping } from '@fortawesome/free-solid-svg-icons'; 
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '../../../CartContext'; 
+import './SpecialMeals.css';
 
 interface SpecialMealsProps {
   id: number;
@@ -30,7 +31,8 @@ export default function SpecialMeals({
   const [count, setCount] = useState(cnt);
   const [showSuccess, setShowSuccess] = useState(false); // رسالة نجاح
   const { addToCart } = useCart();
-  
+  const navigate = useNavigate();
+
   const discountedPrice = price * count * (1 - discount / 100);
 
   const Increase = (e: React.MouseEvent) => {
@@ -40,33 +42,29 @@ export default function SpecialMeals({
 
   const Decrease = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (count > 1) {
-      setCount(count - 1);
-    }
+    if (count > 1) setCount(count - 1);
   };
 
   const AddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    
-    if (count > 0) {
-      addToCart({
-        id,
-        name,
-        pic,
-        about,
-        price,
-        discount,
-        count
-      });
-      
-      // رسالة نجاح
-      setShowSuccess(true);
-      setTimeout(() => setShowSuccess(false), 2000);
-      
-      // اختياري: إعادة تعيين العداد
-      // setCount(1);
-    }
+
+    addToCart({
+      id,
+      name,
+      pic,
+      about,
+      price,
+      discount,
+      count
+    });
+
+    // رسالة نجاح
+    setShowSuccess(true);
+    setTimeout(() => setShowSuccess(false), 2000);
+
+    // الانتقال مباشرة إلى صفحة السلة
+    navigate('/cartPage');
   };
 
   return (
@@ -80,14 +78,19 @@ export default function SpecialMeals({
         </div>
       )}
       
-      <div className='discount-value'>
-        <p>{discount}%</p>
-      </div>
+      {discount > 0 && (
+        <div className='discount-value'>
+          <p>{discount}%</p>
+        </div>
+      )}
+
       <div className="SpecialMeals-icon">
         <img src={pic} alt={name} />
       </div>
+
       <h3 className="SpecialMeals-title">{name}</h3>
       <p className="SpecialMeals-about">{about}</p>
+
       <div className="content-price">
         <div className="counter">
           <FontAwesomeIcon icon={faMinus} onClick={Decrease}/>
@@ -96,7 +99,10 @@ export default function SpecialMeals({
         </div>
         <p className="price">{discountedPrice.toFixed(2)} TL</p>
       </div>
-      <button onClick={AddToCart}>اضافة الى السلة</button>
+
+      <button className="add-to-cart-btn" onClick={AddToCart}>
+        <FontAwesomeIcon icon={faCartShopping} /> اضف إلى السلة
+      </button>
     </article>
   );
 }

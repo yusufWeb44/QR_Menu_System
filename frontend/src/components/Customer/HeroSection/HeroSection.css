@@ -1,8 +1,11 @@
 .hero-section {
-  width: 100%;
-  height: 450px;
-  overflow: hidden;
+  max-width: 1200px;
+  height: 40vw;
+  max-height: 300px;
+  min-height: 180px;
+  margin: 0px 10px;
   border-radius: 20px;
+  overflow: hidden;
   position: relative;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
@@ -27,33 +30,32 @@
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 40px;
-  background: rgba(0, 0, 0, 0.45);
+  padding: 5% 5%;
+  background: rgba(0, 0, 0, 0.25);
   color: white;
 }
 
 .hero-title {
-  font-size: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: bold;
-  margin-bottom: 10px;
+  margin-bottom: 0.5em;
 }
 
 .hero-description {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
 }
 
-/* 🔸 الأزرار يمين ويسار */
 .arrow-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(0, 0, 0, 0.4);
+  background-color: rgba(0, 0, 0, 0.5);
   color: white;
   border: none;
-  padding: 10px 15px;
+  padding: 0.5em 0.75em;
   cursor: pointer;
   border-radius: 50%;
-  font-size: 24px;
+  font-size: clamp(18px, 2vw, 24px);
   z-index: 10;
   transition: background-color 0.3s;
 }
@@ -63,26 +65,25 @@
 }
 
 .arrow-btn.left {
-  left: 20px;
+  left: 10px;
 }
 
 .arrow-btn.right {
-  right: 20px;
+  right: 10px;
 }
 
-/* 🔸 النقاط السفلية */
 .hero-dots {
   position: absolute;
   bottom: 15px;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
-  gap: 10px;
+  gap: 8px;
 }
 
 .dot {
-  width: 12px;
-  height: 12px;
+  width: clamp(8px, 1.5vw, 12px);
+  height: clamp(8px, 1.5vw, 12px);
   border-radius: 50%;
   background-color: rgba(255, 255, 255, 0.5);
   cursor: pointer;
@@ -93,13 +94,54 @@
   background-color: white;
 }
 
-/* 🔸 في حال عدم وجود بانرات */
 .hero-section.empty {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 300px;
   background-color: #f9f9f9;
   border-radius: 10px;
   color: #666;
+  height: 40vw;
+  max-height: 300px;
+  min-height: 180px;
+}
+
+/* ------------------------ */
+/* Media Queries إضافية للشاشات الصغيرة جدًا */
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 1.4rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .arrow-btn {
+    font-size: 18px;
+    padding: 0.4em 0.6em;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .hero-section {
+    height: 300px;
+  }
+
+  .hero-title {
+    font-size: 2.2rem;
+  }
+
+  .hero-description {
+    font-size: 1.4rem;
+  }
+
+  .arrow-btn {
+    font-size: 26px;
+  }
 }
