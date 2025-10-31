@@ -87,6 +87,13 @@
   transform: scale(0.95);
 }
 
+.cartIcon-container.pressed {
+  background: linear-gradient(135deg, #16a085 0%, #1a8a8a 100%);
+  transform: translateY(3px) scale(0.95);
+  box-shadow: 0 2px 8px rgba(26, 138, 138, 0.2);
+  transition: all 0.2s ease;
+}
+
 .cart-icon {
   color: white;
   font-size: 18px;

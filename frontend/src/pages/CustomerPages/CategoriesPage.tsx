@@ -17,12 +17,11 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
   const [searchParams] = useSearchParams(); 
   const categoryIdFromURL = searchParams.get("category"); 
   
-  const [selectedCategory, setSelectedCategory] = useState<number | null>(
-    categoryIdFromURL ? parseInt(categoryIdFromURL) : null
-  );
+  const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [categoryName, setCategoryName] = useState<string>("المنتجات");
   const [searchQuery, setSearchQuery] = useState("");
 
+  // تحديث الـ selectedCategory من الـ URL
   useEffect(() => {
     if (categoryIdFromURL) {
       const id = parseInt(categoryIdFromURL);
@@ -35,6 +34,10 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
       if (category) {
         setCategoryName(category.category_name);
       }
+    } else {
+      // إذا ما في category في الـ URL، نرجع للحالة الافتراضية
+      setSelectedCategory(null);
+      setCategoryName("المنتجات");
     }
   }, [categoryIdFromURL, branchId]);
 
@@ -57,6 +60,8 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
       setCategoryName(category.category_name);
     }
   };
+
+  console.log("Selected Category ID:", selectedCategory); // للتأكد
 
   return (
     <div className="container">
