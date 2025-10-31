@@ -23,30 +23,45 @@
   overflow: visible;
 }
 
-.modal-content > button {
+.modal-content .content-price {
+  flex-direction: row; 
+}
+
+.modal-content .SpecialMeals-card button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-direction: row-reverse; 
+}
+
+.modal-content .counter {
+  flex-direction: row-reverse; 
+}
+
+.close-icone{
   position: absolute;
   top: 8px;
   right: 8px;
-  background: white;
+
   border: none;
   border-radius: 50%;
-  width: 45px;
-  height: 45px;
+  width: 30px;
+  height: 30px;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   z-index: 1001;
   transition: all 0.2s;
 }
 
-.modal-content > button:hover {
+.close-icone:hover {
   transform: scale(1.1);
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
 }
 
-.modal-content > button:active {
+.close-icone:active {
   transform: scale(0.95);
 }
 

@@ -7,6 +7,7 @@ import Header from "../../components/Common/Header/Header";
 import SearchField from "../../components/Customer/SearchField/Search-field";
 import CategoryList from "../../components/Customer/categoriesItems/CategoryList";
 import ItemCardList from "../../components/Customer/ItemCard/ItemCardList";
+import MealModal from "../../components/Customer/MealModal/MealModal"; // ✅ استورد المودال
 
 interface CategoriesPageProps {
   restaurantId: number;
@@ -20,8 +21,11 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [categoryName, setCategoryName] = useState<string>("المنتجات");
   const [searchQuery, setSearchQuery] = useState("");
+  
+  // ✅ إضافة state للمودال
+  const [selectedMeal, setSelectedMeal] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // تحديث الـ selectedCategory من الـ URL
   useEffect(() => {
     if (categoryIdFromURL) {
       const id = parseInt(categoryIdFromURL);
@@ -35,7 +39,6 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
         setCategoryName(category.category_name);
       }
     } else {
-      // إذا ما في category في الـ URL، نرجع للحالة الافتراضية
       setSelectedCategory(null);
       setCategoryName("المنتجات");
     }
@@ -61,7 +64,11 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
     }
   };
 
-  console.log("Selected Category ID:", selectedCategory); // للتأكد
+  // ✅ إضافة function لفتح المودال
+  const openMealModal = (meal: any) => {
+    setSelectedMeal(meal);
+    setIsModalOpen(true);
+  };
 
   return (
     <div className="container">
@@ -86,8 +93,16 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
           category_id={selectedCategory ?? undefined}
           onAddToCart={handleAddToCart}
           searchQuery={searchQuery}
+          openMealModal={openMealModal} 
         />
       </section>
+
+      {/* ✅ إضافة المودال */}
+      <MealModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        meal={selectedMeal}
+      />
     </div>
   );
 }
