@@ -7,6 +7,7 @@ interface ItemCardListProps {
   category_id?: number; // اختياري لتصفية الأصناف حسب الفئة
   onAddToCart?: (itemId: number) => void;
   searchQuery?: string; // ✅ مضاف
+  openMealModal: (meal: any) => void;
 }
 
 interface MenuItem {
@@ -23,7 +24,8 @@ export default function ItemCardList({
   branch_id,
   category_id,
   onAddToCart,
-  searchQuery = ""
+  searchQuery = "",
+  openMealModal
 }: ItemCardListProps) {
   const [items, setItems] = useState<MenuItem[]>([]);
 
@@ -74,6 +76,7 @@ export default function ItemCardList({
           item_price={item.item_price}
           item_image={item.item_image_url}
           onAddToCart={onAddToCart}
+          openMealModal={openMealModal}
         />
       ))}
     </div>

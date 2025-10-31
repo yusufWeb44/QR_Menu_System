@@ -11,6 +11,7 @@ interface ItemCardProps {
   item_price: number;
   item_image: string;
   onAddToCart?: (itemId: number) => void;
+  openMealModal: (meal: any) => void;
 }
 
 export default function ItemCard({
@@ -19,9 +20,10 @@ export default function ItemCard({
   item_description,
   item_price,
   item_image,
-  onAddToCart
+  onAddToCart,
+  openMealModal
 }: ItemCardProps) {
-  const { openMealModal, addToCart } = useCart();
+  const { addToCart } = useCart();
   const [isPressed, setIsPressed] = useState(false);
 
   // ✅ عند الضغط على الصورة أو النصوص
