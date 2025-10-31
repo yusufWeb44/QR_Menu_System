@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCartShopping } from '@fortawesome/free-solid-svg-icons';
 import { useCart } from '../../../CartContext';
@@ -9,6 +10,7 @@ interface ItemCardProps {
   item_description: string;
   item_price: number;
   item_image: string;
+  onAddToCart?: (itemId: number) => void;
 }
 
 export default function ItemCard({
@@ -16,12 +18,14 @@ export default function ItemCard({
   item_name,
   item_description,
   item_price,
-  item_image
+  item_image,
+  onAddToCart
 }: ItemCardProps) {
-  const { openMealModal } = useCart();
+  const { openMealModal, addToCart } = useCart();
+  const [isPressed, setIsPressed] = useState(false);
 
-  const handleAddToCart = (e: React.MouseEvent) => {
-    e.stopPropagation();
+  // ✅ عند الضغط على الصورة أو النصوص
+  const handleOpenModal = () => {
     openMealModal({
       id: item_id,
       name: item_name,
@@ -32,9 +36,37 @@ export default function ItemCard({
     });
   };
 
+  // ✅ عند الضغط على أيقونة السلة فقط
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation(); 
+
+    setIsPressed(true);
+
+    // إضافة الوجبة مباشرة إلى السلة
+    addToCart({
+      id: item_id,
+      name: item_name,
+      price: item_price,
+      discount: 0,
+      pic: item_image,
+      about: item_description,
+      count: 1
+    });
+
+    if (onAddToCart) {
+      onAddToCart(item_id);
+    }
+
+    // إزالة حالة الضغط بعد 200ms
+    setTimeout(() => {
+      setIsPressed(false);
+    }, 200);
+  };
+
   return (
     <div className="itemCard-container">
-      <div className="pic-discreption-price">
+      {/* ✅ الضغط هنا يفتح تفاصيل الوجبة */}
+      <div className="pic-discreption-price" onClick={handleOpenModal}>
         <img src={item_image} alt={item_name} />
         <div className="disreption-price">
           <p className='meal-name'>{item_name}</p>
@@ -43,7 +75,8 @@ export default function ItemCard({
         </div>
       </div>
 
-      <div className="cartIcon-container" onClick={handleAddToCart}>
+      {/* ✅ الضغط هنا يضيف مباشرة للسلة */}
+      <div className={`cartIcon-container ${isPressed ? 'pressed' : ''}`} onClick={handleAddToCart}>
         <FontAwesomeIcon className="cart-icon" icon={faCartShopping} />
       </div>
     </div>

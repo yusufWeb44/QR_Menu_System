@@ -6,6 +6,7 @@ interface CategoryItemProps {
   category_name: string;
   category_image: string;
   isActive?: boolean;
+  isSelected?: boolean;
   onClick?: (categoryId: number) => void;
 }
 
@@ -14,18 +15,28 @@ export default function CategoryItem({
   category_name,
   category_image,
   isActive = false,
+  isSelected = false,
   onClick
 }: CategoryItemProps) {
   const navigate = useNavigate();
   
   const handleClick = () => {
-  onClick?.(category_id);
-  navigate(`/categories?category=${category_id}`); 
-};
+    if (onClick) {
+      onClick(category_id);
+    }
+    navigate(`/categories?category=${category_id}`); 
+  };
+
+  // بناء الكلاسات بشكل صحيح
+  const cardClasses = [
+    'category-card',
+    isActive && 'active',
+    isSelected && 'selected'
+  ].filter(Boolean).join(' ');
 
   return (
     <article 
-      className={`category-card ${isActive ? 'active' : ''}`}
+      className={cardClasses}
       onClick={handleClick}
     >
       <div className="bc-icon">
