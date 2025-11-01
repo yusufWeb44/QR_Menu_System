@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import "./HeroSection.css";
-import mockData from "../../../mockDatabase.json";
+import { HeroBannersAPI } from "../../../api/hero_bannersAPI";
 
 interface HeroBanner {
   banner_id: number;
@@ -18,25 +18,34 @@ interface HeroSectionProps {
 export default function HeroSection({ restaurant_id }: HeroSectionProps) {
   const [banners, setBanners] = useState<HeroBanner[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [loading, setLoading] = useState(true);
 
-  // 🔹 تحميل البانرات الخاصة بالمطعم
+  // 🔹 جلب البيانات من الـ API
   useEffect(() => {
-    const allBanners = (mockData.hero_banners || []) as HeroBanner[];
-    const filtered = allBanners
-      .filter((b) => b.restaurant_id === restaurant_id)
-      .sort((a, b) => a.display_order - b.display_order);
-    setBanners(filtered);
-    setCurrentIndex(0);
+    async function fetchBanners() {
+      try {
+        setLoading(true);
+        const fetched = await HeroBannersAPI.getAllByRestaurantId(restaurant_id);
+        // ترتيب الصور حسب display_order
+        const sorted = fetched.sort(
+          (a: HeroBanner, b: HeroBanner) => a.display_order - b.display_order
+        );
+        setBanners(sorted);
+        setCurrentIndex(0);
+      } catch (error) {
+        console.error("❌ Error fetching hero banners:", error);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    if (restaurant_id) fetchBanners();
   }, [restaurant_id]);
 
   // 🔹 الانتقال التلقائي كل 10 ثوانٍ
   useEffect(() => {
     if (banners.length === 0) return;
-
-    const interval = setInterval(() => {
-      handleNext();
-    }, 10000);
-
+    const interval = setInterval(() => handleNext(), 10000);
     return () => clearInterval(interval);
   }, [banners, currentIndex]);
 
@@ -52,6 +61,15 @@ export default function HeroSection({ restaurant_id }: HeroSectionProps) {
     );
   };
 
+  // 🔹 حالات التحميل أو عدم وجود بيانات
+  if (loading) {
+    return (
+      <section className="hero-section empty">
+        <p>جارِ تحميل الصور...</p>
+      </section>
+    );
+  }
+
   if (banners.length === 0) {
     return (
       <section className="hero-section empty">
@@ -65,11 +83,14 @@ export default function HeroSection({ restaurant_id }: HeroSectionProps) {
   return (
     <section className="hero-section">
       <div
-        className="hero-slide active" style={{ backgroundImage: `url(${currentBanner.banner_image_url})`}}
+        className="hero-slide active"
+        style={{ backgroundImage: `url(${currentBanner.banner_image_url})` }}
       >
         <div className="hero-overlay">
-          <h2 className="hero-title">{}</h2>
-          <p className="hero-description">{}</p>
+        {/* <h2 className="hero-title">{currentBanner.title}</h2>
+          <p className="hero-description">{currentBanner.description}</p>*/}
+          <h2 className="hero-title"></h2>
+          <p className="hero-description"></p>
         </div>
       </div>
 

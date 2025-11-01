@@ -1,47 +1,46 @@
 import { useState, useEffect } from "react";
-import { useSearchParams } from "react-router-dom"; 
+import { useSearchParams, useParams } from "react-router-dom";
 import "./CategoriesPage.css";
-import mockData from "../../mockDatabase.json";
 
 import Header from "../../components/Common/Header/Header";
 import SearchField from "../../components/Customer/SearchField/Search-field";
 import CategoryList from "../../components/Customer/categoriesItems/CategoryList";
 import ItemCardList from "../../components/Customer/ItemCard/ItemCardList";
-import MealModal from "../../components/Customer/MealModal/MealModal"; // ✅ استورد المودال
+import MealModal from "../../components/Customer/MealModal/MealModal";
 
-interface CategoriesPageProps {
-  restaurantId: number;
-  branchId: number;
-}
+import { MenuCategoriesAPI } from "../../api/menuCategoriesAPI";
 
-export default function CategoriesPage({ restaurantId, branchId }: CategoriesPageProps) {
-  const [searchParams] = useSearchParams(); 
-  const categoryIdFromURL = searchParams.get("category"); 
-  
+export default function CategoriesPage() {
+  const [searchParams] = useSearchParams();
+  const { restaurantId, branchId } = useParams(); // 🔹 جلب القيم من الرابط مثل /menu/:restaurantId/:branchId
+  const categoryIdFromURL = searchParams.get("category");
+
   const [selectedCategory, setSelectedCategory] = useState<number | null>(null);
   const [categoryName, setCategoryName] = useState<string>("المنتجات");
   const [searchQuery, setSearchQuery] = useState("");
-  
-  // ✅ إضافة state للمودال
+
   const [selectedMeal, setSelectedMeal] = useState<any>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   useEffect(() => {
-    if (categoryIdFromURL) {
-      const id = parseInt(categoryIdFromURL);
-      setSelectedCategory(id);
-      
-      const category = mockData.menu_categories.find(
-        (cat) => cat.category_id === id && cat.branch_id === branchId
-      );
-      
-      if (category) {
-        setCategoryName(category.category_name);
+    const fetchCategoryName = async () => {
+      if (!branchId) return;
+
+      if (categoryIdFromURL) {
+        const id = parseInt(categoryIdFromURL);
+        setSelectedCategory(id);
+        try {
+          const category = await MenuCategoriesAPI.getById(Number(branchId), id);
+          setCategoryName(category?.category_name || "المنتجات");
+        } catch {
+          setCategoryName("المنتجات");
+        }
+      } else {
+        setSelectedCategory(null);
+        setCategoryName("المنتجات");
       }
-    } else {
-      setSelectedCategory(null);
-      setCategoryName("المنتجات");
-    }
+    };
+    fetchCategoryName();
   }, [categoryIdFromURL, branchId]);
 
   const handleSearch = (query: string) => {
@@ -52,19 +51,18 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
     console.log("🛒 تمت إضافة المنتج رقم:", itemId);
   };
 
-  const handleCategorySelect = (id: number) => {
+  const handleCategorySelect = async (id: number) => {
+    if (!branchId) return;
+
     setSelectedCategory(id);
-    
-    const category = mockData.menu_categories.find(
-      (cat) => cat.category_id === id && cat.branch_id === branchId
-    );
-    
-    if (category) {
-      setCategoryName(category.category_name);
+    try {
+      const category = await MenuCategoriesAPI.getById(Number(branchId), id);
+      setCategoryName(category?.category_name || "المنتجات");
+    } catch {
+      setCategoryName("المنتجات");
     }
   };
 
-  // ✅ إضافة function لفتح المودال
   const openMealModal = (meal: any) => {
     setSelectedMeal(meal);
     setIsModalOpen(true);
@@ -72,11 +70,11 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
 
   return (
     <div className="container">
-      <Header branch_id={branchId} restaurant_id={restaurantId} />
+      <Header branch_id={Number(branchId)} restaurant_id={Number(restaurantId)} />
 
       <section className="categories-slider1">
         <CategoryList
-          branch_id={branchId}
+          branch_id={Number(branchId)}
           onCategorySelect={handleCategorySelect}
           selectedCategoryId={selectedCategory}
         />
@@ -89,15 +87,14 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
 
       <section className="Items-container">
         <ItemCardList
-          branch_id={branchId}
+          branch_id={Number(branchId)}
           category_id={selectedCategory ?? undefined}
           onAddToCart={handleAddToCart}
           searchQuery={searchQuery}
-          openMealModal={openMealModal} 
+          openMealModal={openMealModal}
         />
       </section>
 
-      {/* ✅ إضافة المودال */}
       <MealModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}

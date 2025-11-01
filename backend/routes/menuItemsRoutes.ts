@@ -1,17 +1,38 @@
-// backend/routes/menuItemsRoutes.ts
-import { Router } from 'express';
-import * as menuItemController from '../controllers/menuItemsController';
+// backend/routes/menu_itemsRoutes.ts
+// ============================================
+import express from 'express';
+import {
+    getAllItemsByCategoryCont,
+    getItemByIdCont,
+    createItemCont,
+    updateItemCont,
+    deleteItemCont
+} from '../controllers/menuItemsController';
 
-const router = Router();
+const router = express.Router();
 
-router.get('/categories/:category_id/items', menuItemController.getAllItemsByCategory);
+// ====================================
+// Menu Items Routes
+// ====================================
 
-router.get('/items/:item_id', menuItemController.getItemById);
+// Get all items by category ID
+// GET /api/menu-items/category/:category_id
+router.get('/category/:category_id', getAllItemsByCategoryCont);
 
-router.post('/items', menuItemController.createItem);
+// Get item by ID
+// GET /api/menu-items/:item_id
+router.get('/:item_id', getItemByIdCont);
 
-router.put('/items/:item_id', menuItemController.updateItem);
+// Create new item
+// POST /api/menu-items
+router.post('/', createItemCont);
 
-router.delete('/items/:item_id', menuItemController.deleteItem);
+// Update item by ID
+// PUT /api/menu-items/:item_id
+router.put('/:item_id', updateItemCont);
+
+// Delete item by ID
+// DELETE /api/menu-items/:item_id
+router.delete('/:item_id', deleteItemCont);
 
 export default router;

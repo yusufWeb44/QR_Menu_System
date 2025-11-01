@@ -3,14 +3,15 @@ import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
 import restaurantsRoutes from './routes/restaurantsRoutes';
-import restautant_config from './routes/restaurant_configRoutes';
+import restaurant_configRoutes from './routes/restaurant_configRoutes';
 import menuItemsRoutes from './routes/menuItemsRoutes';
 import menuImagesRoutes from './routes/menuImagesRoutes';
 import menuCategoriesRoutes from './routes/menuCategoriesRoutes';
 import hero_bannersRoutes from './routes/hero_BannersRoutes';
 import branchesRoutes from './routes/branchesRoutes';
 import developerRoutes from './routes/developerRoutes';
-import restaurantAdminRoutes from './routes/restaurantAdminRoutes';
+import branchAdminRoutes from './routes/branchAdminRoutes';
+import featuredItemsRoutes from './routes/featuredItemsRoutes'
 
 
 const app: Application = express();
@@ -21,17 +22,35 @@ app.use(bodyParser.json()); // لتحليل بيانات JSON القادمة م�
 app.use(bodyParser.urlencoded({ extended: true }));
 
 // Routes
-//  الآن جميع المسارات تبدأ بـ /api
-// مثال: GET /api/restaurants  أو  GET /api/restaurants/3
-app.use('/api', restaurantsRoutes); 
-app.use('/api', restautant_config);
-app.use('/api', menuItemsRoutes);
-app.use('/api', menuImagesRoutes);
-app.use('/api', menuCategoriesRoutes);
-app.use('/api', hero_bannersRoutes);
-app.use('/api', branchesRoutes);
+
+// Restaurants Routes
+app.use('/api/restaurants', restaurantsRoutes);
+
+// Branches Routes
+app.use('/api/branches', branchesRoutes);
+
+// Branch Admins Routes
+app.use('/api/branch-admins', branchAdminRoutes);
+
+// Hero Banners Routes
+app.use('/api/hero-banners', hero_bannersRoutes);
+
+// Featured Items Routes
+app.use('/api/featured-items', featuredItemsRoutes);
+
+// Menu Categories Routes
+app.use('/api/menu-categories', menuCategoriesRoutes);
+
+// Menu Items Routes
+app.use('/api/menu-items', menuItemsRoutes);
+
+// Menu Images Routes
+app.use('/api/menu-images', menuImagesRoutes);
+
+// Restaurant Configuration Routes
+app.use('/api/restaurant-config', restaurant_configRoutes);
+
 app.use('/api', developerRoutes);
-app.use('/api', restaurantAdminRoutes);
 
 // اختبار نقطة البداية
 app.get('/', (req: Request, res: Response) => {

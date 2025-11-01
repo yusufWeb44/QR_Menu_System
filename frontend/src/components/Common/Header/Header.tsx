@@ -1,76 +1,95 @@
-import { Link } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCartShopping, faLanguage, faMap, faCircleInfo } from '@fortawesome/free-solid-svg-icons'; 
+import { faCartShopping, faLanguage, faMap, faCircleInfo } from '@fortawesome/free-solid-svg-icons';
 import InfoPage from './infoPage';
 import './Header.css';
-import mockData from '../../../mockDatabase.json';
+import { BranchesAPI } from '../../../api/branchesAPI';
+import { RestaurantConfigAPI } from '../../../api/restaurant_configAPI';
+import { RestaurantsAPI } from '../../../api/restaurantsAPI';
 
-interface HeaderProps {
-  restaurant_id: number;
-  branch_id: number;
-}
-
-export default function Header({ restaurant_id, branch_id }: HeaderProps) {
+export default function Header() {
+  const { branchId } = useParams<{ branchId: string }>();
   const [isInfoOpen, setIsInfoOpen] = useState(false);
-  const [branchInfo, setBranchInfo] = useState({
-    branch_address: '',
-    branch_phone: '',
-    restaurant_email: '',
-    branch_workingHours: [
-      { day: "الإثنين - الجمعة", hours: "09:00 - 23:00" },
-      { day: "السبت - الأحد", hours: "10:00 - 00:00" }
-    ]
-  });
-  const [restaurantLogo, setRestaurantLogo] = useState('');
+  const [branchInfo, setBranchInfo] = useState<any>(null);
+  const [restaurantLogo, setRestaurantLogo] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [restaurantSlug, setRestaurantSlug] = useState<string | null>(null);
 
   useEffect(() => {
-    // جلب بيانات الفرع
-    const branch = (mockData.branches || []).find(b => b.branch_id === branch_id);
-    const restaurant = (mockData.restaurants || []).find(r => r.restaurant_id === restaurant_id);
-    const restaurantConfig = (mockData.restaurant_config || []).find(c => c.restaurant_id === restaurant_id);
+    if (!branchId) return;
 
-    if (branch && restaurant) {
-      setBranchInfo(prev => ({
-        ...prev,
-        branch_address: branch.branch_address,
-        branch_phone: branch.branch_phone,
-        restaurant_email: restaurant.restaurant_email
-      }));
+    async function fetchData() {
+      setLoading(true);
+      try {
+        // جلب بيانات الفرع فقط باستخدام branchId
+        const branchRes = await BranchesAPI.getById(Number(branchId));
+        const branch = branchRes.data;
+
+        if (!branch) {
+          setBranchInfo(null);
+          return;
+        }
+
+        setBranchInfo(branch);
+
+        try {
+        const configRes = await RestaurantConfigAPI.getByRestaurantId(branch.restaurant_id);
+        console.log('Restaurant Config Response:', configRes.data);
+
+        // تعديل لجلب القيمة سواء كانت في مصفوفة أو كائن مباشر
+        const configData = Array.isArray(configRes.data) ? configRes.data[0] : configRes.data;
+        setRestaurantLogo(configData?.restaurant_logo ?? null);
+        } catch {
+          setRestaurantLogo(null);
+        }
+
+        try {
+          const basicRes = await RestaurantsAPI.getBasicInfo(branch.restaurant_id);
+          setRestaurantSlug(basicRes.data?.restaurant_slug ?? null);
+        } catch {
+          setRestaurantSlug(null);
+        }
+          
+      } catch (error) {
+        console.error('Error fetching branch info:', error);
+        setBranchInfo(null);
+        setRestaurantLogo(null);
+      } finally {
+        setLoading(false);
+      }
     }
 
-    if (restaurantConfig) {
-      setRestaurantLogo(restaurantConfig.restaurant_logo);
-    }
-  }, [branch_id, restaurant_id]);
+    fetchData();
+  }, [branchId]);
+
+  if (loading) return <div className="header-container"><p>جارٍ التحميل...</p></div>;
+  if (!branchInfo) return <div className="header-container"><p>الفرع غير موجود</p></div>;
 
   return (
     <>
       <div className="header-container">
         <header>
           <ul className="header-content">
-            <div className='header-icons'>
-              <Link 
-                to="/cartPage" 
-                state={{ branch_phone: branchInfo.branch_phone }}
-              >
+            <div className="header-icons">
+              <Link to={`/r/${restaurantSlug}/${branchId}/cart`} state={{ branch_phone: branchInfo.branch_phone }}>
                 <li><FontAwesomeIcon icon={faCartShopping} /></li>
               </Link>
-
-              <Link to="/languageSelector">
+              <Link to={`/r/${branchId}`}>
                 <li><FontAwesomeIcon icon={faLanguage} /></li>
               </Link>
-              <Link to="/map">
-                <li><FontAwesomeIcon icon={faMap} /></li> 
-              </Link>   
+              <Link to={`/r/${restaurantSlug}/${branchId}/map`}>
+                <li><FontAwesomeIcon icon={faMap} /></li>
+              </Link>
               <li onClick={() => setIsInfoOpen(true)}>
                 <FontAwesomeIcon icon={faCircleInfo} />
               </li>
             </div>
-            <div className='logo-container'>
-              <Link to="/">
+
+            <div className="logo-container">
+              <Link to={`/r/${restaurantSlug}/${branchId}/home`}>
                 <li>
-                  {restaurantLogo && <img className="logo" src={restaurantLogo} alt="Logo" />}
+                    <img className="logo" src={restaurantLogo ?? undefined} alt="Logo" />
                 </li>
               </Link>
             </div>
@@ -78,14 +97,15 @@ export default function Header({ restaurant_id, branch_id }: HeaderProps) {
         </header>
       </div>
 
-      <InfoPage 
+      <InfoPage
         isOpen={isInfoOpen}
         onClose={() => setIsInfoOpen(false)}
-        branch_address={branchInfo.branch_address}
-        branch_phone={branchInfo.branch_phone}
-        branch_workingHours={branchInfo.branch_workingHours}
-        restaurant_email={branchInfo.restaurant_email}
+        branch_address={branchInfo.branch_address || ''}
+        branch_phone={branchInfo.branch_phone || ''}
+        branch_workingHours={branchInfo.branch_work_days || ''}
+        restaurant_email={branchInfo.restaurant_email || ''}
       />
     </>
   );
+
 }

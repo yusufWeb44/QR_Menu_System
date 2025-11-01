@@ -1,37 +1,58 @@
 // backend/routes/restaurantsRoutes.ts
+// ============================================
 import express from 'express';
 import {
-  getAllRestaurantsCont,
-  getRestaurantContById,
-  getRestaurantContByName,
-  createRestaurantCont,
-  deleteRestaurantContById,
-  updateRestaurantContById,
-  getRestaurantBasicInfoCont,
+    getAllRestaurantsCont,
+    getRestaurantContById,
+    getRestaurantContByName,
+    getRestaurantContBySlug,
+    getRestaurantWithConfigContBySlug,
+    getRestaurantBasicInfoCont,
+    createRestaurantCont,
+    deleteRestaurantContById,
+    updateRestaurantContById
 } from '../controllers/restaurantsController';
 
 const router = express.Router();
 
-// 🟩🟨 Get all restaurants or create new one
-// Example: GET /restaurants?name=Albaik (search by name)
-// Example: POST /restaurants
-router.route('/restaurants')
-  .get(getAllRestaurantsCont)
-  .post(createRestaurantCont);
+// ====================================
+// Restaurants Routes
+// ====================================
 
-// 🟩 Get restaurant by name (MUST come before :restaurant_id)
-// Example: GET /restaurants/name/Albaik
-router.get('/restaurants/name/:restaurant_name', getRestaurantContByName);
+// Get all restaurants
+// GET /api/restaurants
+router.get('/', getAllRestaurantsCont);
 
-// 🟩 Get basic info (MUST come before :restaurant_id)
-// Example: GET /restaurants/3/basic-info
-router.get('/restaurants/:restaurant_id/basic-info', getRestaurantBasicInfoCont);
+// Get restaurant by slug (with config)
+// GET /api/restaurants/slug/:restaurant_slug/config
+router.get('/slug/:restaurant_slug/config', getRestaurantWithConfigContBySlug);
 
-// 🟩🟦🟥 Get, update, or delete restaurant by ID
-// Example: GET /restaurants/3
-router.route('/restaurants/:restaurant_id')
-  .get(getRestaurantContById)
-  .put(updateRestaurantContById)
-  .delete(deleteRestaurantContById);
+// Get restaurant by slug
+// GET /api/restaurants/slug/:restaurant_slug
+router.get('/slug/:restaurant_slug', getRestaurantContBySlug);
+
+// Get restaurant by name
+// GET /api/restaurants/name/:restaurant_name
+router.get('/name/:restaurant_name', getRestaurantContByName);
+
+// Get restaurant basic info by ID
+// GET /api/restaurants/:restaurant_id/basic
+router.get('/:restaurant_id/basic', getRestaurantBasicInfoCont);
+
+// Get restaurant by ID
+// GET /api/restaurants/:restaurant_id
+router.get('/:restaurant_id', getRestaurantContById);
+
+// Create new restaurant
+// POST /api/restaurants
+router.post('/', createRestaurantCont);
+
+// Update restaurant by ID
+// PUT /api/restaurants/:restaurant_id
+router.put('/:restaurant_id', updateRestaurantContById);
+
+// Delete restaurant by ID
+// DELETE /api/restaurants/:restaurant_id
+router.delete('/:restaurant_id', deleteRestaurantContById);
 
 export default router;
