@@ -9,7 +9,7 @@ interface InfoPageProps {
   branch_address: string;
   branch_phone: string;
   restaurant_email: string;
-  branch_workingHours: { day: string; hours: string }[]
+  branch_workingHours: string
 }
 
 export default function InfoPage(
@@ -53,22 +53,11 @@ export default function InfoPage(
         </div>
 
         <div className="info-item">
-          <FontAwesomeIcon icon={faEnvelope} />
-          <div className="info-text">
-            <p>{restaurant_email}</p>
-          </div>
-        </div>
-
-        <div className="info-item">
           <FontAwesomeIcon icon={faClock} />
           <div className="info-text">
             <div className="working-hours">
               <strong className="info-label">ساعات العمل</strong>
-              {branch_workingHours.map((item, index) => (
-                <p key={index}>
-                  <strong>{item.day}:</strong> {item.hours}
-                </p>
-              ))}
+              <p>{branch_workingHours}</p>
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import './categoryItem.css';
 
 interface CategoryItemProps {
@@ -19,26 +19,28 @@ export default function CategoryItem({
   onClick
 }: CategoryItemProps) {
   const navigate = useNavigate();
-  
+  const { restaurantSlug, branchId } = useParams(); // 🟢 نقرأ البيانات من الرابط
+
   const handleClick = () => {
     if (onClick) {
       onClick(category_id);
     }
-    navigate(`/categories?category=${category_id}`); 
+
+    // 🟢 ننتقل لمسار المطعم والفئة المختارة
+    navigate(`/r/${restaurantSlug}/${branchId}/categories?category=${category_id}`);
   };
 
-  // بناء الكلاسات بشكل صحيح
+  // 🟡 بناء الكلاسات
   const cardClasses = [
     'category-card',
     isActive && 'active',
     isSelected && 'selected'
-  ].filter(Boolean).join(' ');
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
-    <article 
-      className={cardClasses}
-      onClick={handleClick}
-    >
+    <article className={cardClasses} onClick={handleClick}>
       <div className="bc-icon">
         <span className="category-icon">
           <img src={category_image} alt={category_name} />

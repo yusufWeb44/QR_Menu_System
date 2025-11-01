@@ -17,18 +17,20 @@ function AppContent() {
   return (
     <>
       <Routes>
+        {/* الصفحات العامة */}
         <Route path="/" element={<Splash />} />
-        <Route path="/language" element={<LanguageSelector />} />
-        <Route path="/home" element={<HomePage />} />
-        <Route path="/categories" element={<CategoriesPage branchId={1} restaurantId={1} />} />
-        <Route path="/languageSelector" element={<LanguageSelector />} />
-        <Route path="/cartPage" element={<CartPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/add-restaurant" element={<AddRestaurantPage />} />
+
+        {/* صفحات المطاعم - Slug للمطعم + ID للفرع */}
+        <Route path="/r/:restaurantSlug/:branchId" element={<LanguageSelector />} />
+        <Route path="/r/:restaurantSlug/:branchId/home" element={<HomePage />} />
+        <Route path="/r/:restaurantSlug/:branchId/categories" element={<CategoriesPage/>} />
+        <Route path="/r/:restaurantSlug/:branchId/cart" element={<CartPage />} />
       </Routes>
 
-      {/* المودال هنا */}
+      {/* المودال */}
       <MealModal
         isOpen={!!modalMeal}
         onClose={closeMealModal}

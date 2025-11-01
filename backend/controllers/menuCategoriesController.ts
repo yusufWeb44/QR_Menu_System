@@ -1,165 +1,130 @@
-// backend/controllers/menuCategoriesController.ts
-
+// backend/controllers/menu_categoriesController.ts
+// ============================================
 import { Request, Response } from 'express';
-import * as menuCategoryModel from '../models/menu_categoriesModel';
+import {
+    getAllCategories,
+    getCategoriesBySlugAndBranchId,
+    getCategoryById,
+    createCategory,
+    updateCategory,
+    deleteCategory
+} from '../models/menu_categoriesModel';
 
-// جلب جميع التصنيفات للفرع
-
-export const getAllCategories = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { branch_id } = req.params;
-
-    if (!branch_id) {
-      res.status(400).json({
-        success: false,
-        message: 'branch_id is required'
-      });
-      return;
+// Get all Categories by Branch ID
+async function getAllCategoriesCont(req: Request, res: Response) {
+    try {
+        const branch_id = Number(req.params.branch_id);
+        const categories = await getAllCategories(branch_id);
+        res.status(200).json(categories);
+    } catch (error) {
+        console.error('Error fetching categories:', error);
+        res.status(500).json({ message: 'Error fetching categories' });
     }
+}
 
-    const categories = await menuCategoryModel.getAllCategories(Number(branch_id));
-
-    res.json({
-      success: true,
-      message: 'Categories fetched successfully',
-      data: categories
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error.message
-    });
-  }
-};
-
-// جلب تصنيف واحد
-
-export const getCategoryById = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { branch_id, categoryId } = req.params;
-
-    if (!branch_id || !categoryId) {
-      res.status(400).json({
-        success: false,
-        message: 'branch_id and categoryId are required'
-      });
-      return;
+// Get Categories by Restaurant Slug and Branch ID
+async function getCategoriesBySlugAndBranchIdCont(req: Request, res: Response) {
+    try {
+        const { restaurant_slug, branch_id } = req.params;
+        const categories = await getCategoriesBySlugAndBranchId(restaurant_slug, Number(branch_id));
+        res.status(200).json(categories);
+    } catch (error) {
+        console.error('Error fetching categories by slug and branch:', error);
+        res.status(500).json({ message: 'Error fetching categories by slug and branch' });
     }
+}
 
-    const category = await menuCategoryModel.getCategoryById(Number(branch_id), Number(categoryId));
-
-    res.json({
-      success: true,
-      message: 'Category fetched successfully',
-      data: category
-    });
-  } catch (error: any) {
-    res.status(404).json({
-      success: false,
-      message: error.message
-    });
-  }
-};
-
-// إنشاء تصنيف جديد
-
-export const createCategory = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { branch_id, category_name, category_image } = req.body;
-
-    if (!branch_id || !category_name) {
-      res.status(400).json({
-        success: false,
-        message: 'branch_id and category_name are required'
-      });
-      return;
+// Get Category by ID
+async function getCategoryByIdCont(req: Request, res: Response) {
+    try {
+        const { branch_id, category_id } = req.params;
+        const category = await getCategoryById(Number(branch_id), Number(category_id));
+        res.status(200).json(category);
+    } catch (error: any) {
+        console.error('Error fetching category by ID:', error);
+        if (error.message === 'Category not found') {
+            res.status(404).json({ message: 'Category not found' });
+        } else {
+            res.status(500).json({ message: 'Error fetching category by ID' });
+        }
     }
+}
 
-    const result = await menuCategoryModel.createCategory({
-      branch_id,
-      category_name,
-      category_image: category_image || null
-    });
-
-    res.status(201).json({
-      success: true,
-      message: 'Category created successfully',
-      data: {
-        categoryId: (result as any).insertId
-      }
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error.message
-    });
-  }
-};
-
-// تحديث تصنيف
-
-export const updateCategory = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { branch_id, categoryId } = req.params;
-    const { category_name, category_image } = req.body;
-
-    if (!branch_id || !categoryId) {
-      res.status(400).json({
-        success: false,
-        message: 'branch_id and categoryId are required'
-      });
-      return;
+// Create Category
+async function createCategoryCont(req: Request, res: Response) {
+    try {
+        const { branch_id, category_name, category_image } = req.body;
+        
+        if (!branch_id || !category_name) {
+            return res.status(400).json({ message: 'Branch ID and category name are required' });
+        }
+        
+        const result = await createCategory({ branch_id, category_name, category_image });
+        res.status(201).json({
+            success: true,
+            message: 'Category created successfully',
+            data: result
+        });
+    } catch (error) {
+        console.error('Error creating category:', error);
+        res.status(500).json({ message: 'Error creating category' });
     }
+}
 
-    if (!category_name && category_image === undefined) {
-      res.status(400).json({
-        success: false,
-        message: 'At least one field (category_name or category_image) is required'
-      });
-      return;
+// Update Category
+async function updateCategoryCont(req: Request, res: Response) {
+    try {
+        const { branch_id, category_id } = req.params;
+        const { category_name, category_image } = req.body;
+        
+        const result = await updateCategory(
+            Number(branch_id),
+            Number(category_id),
+            { category_name, category_image }
+        );
+        
+        res.status(200).json({
+            success: true,
+            message: 'Category updated successfully',
+            data: result
+        });
+    } catch (error: any) {
+        console.error('Error updating category:', error);
+        if (error.message === 'Category not found for this branch') {
+            res.status(404).json({ message: 'Category not found for this branch' });
+        } else if (error.message === 'No fields to update') {
+            res.status(400).json({ message: 'No fields to update' });
+        } else {
+            res.status(500).json({ message: 'Error updating category' });
+        }
     }
+}
 
-    await menuCategoryModel.updateCategory(Number(branch_id), Number(categoryId), {
-      category_name,
-      category_image: category_image || null
-    });
-
-    res.json({
-      success: true,
-      message: 'Category updated successfully'
-    });
-  } catch (error: any) {
-    res.status(404).json({
-      success: false,
-      message: error.message
-    });
-  }
-};
-
-// حذف تصنيف
-
-export const deleteCategory = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { branch_id, categoryId } = req.params;
-
-    if (!branch_id || !categoryId) {
-      res.status(400).json({
-        success: false,
-        message: 'branch_id and categoryId are required'
-      });
-      return;
+// Delete Category
+async function deleteCategoryCont(req: Request, res: Response) {
+    try {
+        const { branch_id, category_id } = req.params;
+        const result = await deleteCategory(Number(branch_id), Number(category_id));
+        res.status(200).json({
+            success: true,
+            message: 'Category deleted successfully',
+            data: result
+        });
+    } catch (error: any) {
+        console.error('Error deleting category:', error);
+        if (error.message === 'Category not found for this branch') {
+            res.status(404).json({ message: 'Category not found for this branch' });
+        } else {
+            res.status(500).json({ message: 'Error deleting category' });
+        }
     }
+}
 
-    await menuCategoryModel.deleteCategory(Number(branch_id), Number(categoryId));
-
-    res.json({
-      success: true,
-      message: 'Category deleted successfully'
-    });
-  } catch (error: any) {
-    res.status(404).json({
-      success: false,
-      message: error.message
-    });
-  }
+export {
+    getAllCategoriesCont,
+    getCategoriesBySlugAndBranchIdCont,
+    getCategoryByIdCont,
+    createCategoryCont,
+    updateCategoryCont,
+    deleteCategoryCont
 };

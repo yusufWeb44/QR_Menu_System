@@ -1,204 +1,129 @@
-// backend/controllers/menuItemsController.ts
+// backend/controllers/menu_itemsController.ts
+// ============================================
 import { Request, Response } from 'express';
-import * as menuItemModel from '../models/menu_itemsModel';
+import {
+    getAllItemsByCategory,
+    getItemById,
+    createItem,
+    updateItem,
+    deleteItem
+} from '../models/menu_itemsModel';
 
-// جلب جميع الأصناف في تصنيف معين
-
-export const getAllItemsByCategory = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { category_id } = req.params;
-
-    if (!category_id) {
-      res.status(400).json({
-        success: false,
-        message: 'category_id is required'
-      });
-      return;
+// Get all Items by Category
+async function getAllItemsByCategoryCont(req: Request, res: Response) {
+    try {
+        const category_id = Number(req.params.category_id);
+        const items = await getAllItemsByCategory(category_id);
+        res.status(200).json(items);
+    } catch (error) {
+        console.error('Error fetching items by category:', error);
+        res.status(500).json({ message: 'Error fetching items by category' });
     }
+}
 
-    const items = await menuItemModel.getAllItemsByCategory(Number(category_id));
+// Get Item by ID
+async function getItemByIdCont(req: Request, res: Response) {
+    try {
+        const item_id = Number(req.params.item_id);
+        const item = await getItemById(item_id);
+        res.status(200).json(item);
+    } catch (error: any) {
+        console.error('Error fetching item by ID:', error);
+        if (error.message === 'Item not found') {
+            res.status(404).json({ message: 'Item not found' });
+        } else {
+            res.status(500).json({ message: 'Error fetching item by ID' });
+        }
+    }
+}
 
-    res.json({
-      success: true,
-      message: 'Items fetched successfully',
-      data: items
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error.message
-    });
-  }
+// Create Item
+async function createItemCont(req: Request, res: Response) {
+    try {
+        const { category_id, item_name, item_description, item_price, item_image, item_discount } = req.body;
+        
+        if (!category_id || !item_name || !item_description || item_price === undefined) {
+            return res.status(400).json({ 
+                message: 'Category ID, item name, description, and price are required' 
+            });
+        }
+        
+        const result = await createItem({
+            category_id,
+            item_name,
+            item_description,
+            item_price,
+            item_image,
+            item_discount
+        });
+        
+        res.status(201).json({
+            success: true,
+            message: 'Item created successfully',
+            data: result
+        });
+    } catch (error) {
+        console.error('Error creating item:', error);
+        res.status(500).json({ message: 'Error creating item' });
+    }
+}
+
+// Update Item
+async function updateItemCont(req: Request, res: Response) {
+    try {
+        const item_id = Number(req.params.item_id);
+        const { item_name, item_description, item_price, item_discount, is_active, item_image } = req.body;
+        
+        const result = await updateItem(item_id, {
+            item_name,
+            item_description,
+            item_price,
+            item_discount,
+            is_active,
+            item_image
+        });
+        
+        res.status(200).json({
+            success: true,
+            message: 'Item updated successfully',
+            data: result
+        });
+    } catch (error: any) {
+        console.error('Error updating item:', error);
+        if (error.message === 'Item not found') {
+            res.status(404).json({ message: 'Item not found' });
+        } else if (error.message === 'No fields to update') {
+            res.status(400).json({ message: 'No fields to update' });
+        } else {
+            res.status(500).json({ message: 'Error updating item' });
+        }
+    }
+}
+
+// Delete Item
+async function deleteItemCont(req: Request, res: Response) {
+    try {
+        const item_id = Number(req.params.item_id);
+        const result = await deleteItem(item_id);
+        res.status(200).json({
+            success: true,
+            message: 'Item deleted successfully',
+            data: result
+        });
+    } catch (error: any) {
+        console.error('Error deleting item:', error);
+        if (error.message === 'Item not found') {
+            res.status(404).json({ message: 'Item not found' });
+        } else {
+            res.status(500).json({ message: 'Error deleting item' });
+        }
+    }
+}
+
+export {
+    getAllItemsByCategoryCont,
+    getItemByIdCont,
+    createItemCont,
+    updateItemCont,
+    deleteItemCont
 };
-
-// جلب صنف واحد
-
-export const getItemById = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { item_id } = req.params;
-
-    if (!item_id) {
-      res.status(400).json({
-        success: false,
-        message: 'item_id is required'
-      });
-      return;
-    }
-
-    const item = await menuItemModel.getItemById(Number(item_id));
-
-    res.json({
-      success: true,
-      message: 'Item fetched successfully',
-      data: item
-    });
-  } catch (error: any) {
-    res.status(404).json({
-      success: false,
-      message: error.message
-    });
-  }
-};
-
-// إنشاء صنف جديد
-
-export const createItem = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { category_id, item_name, item_description, item_price, image_url } = req.body;
-
-    if (!category_id || !item_name || !item_price) {
-      res.status(400).json({
-        success: false,
-        message: 'category_id, item_name, and item_price are required'
-      });
-      return;
-    }
-
-    if (typeof item_price !== 'number' || item_price <= 0) {
-      res.status(400).json({
-        success: false,
-        message: 'item_price must be a positive number'
-      });
-      return;
-    }
-
-    const result = await menuItemModel.createItem({
-      category_id,
-      item_name,
-      item_description: item_description || '',
-      item_price,
-      image_url: image_url || null
-    });
-
-    res.status(201).json({
-      success: true,
-      message: 'Item created successfully',
-      data: {
-        itemId: (result as any).insertId
-      }
-    });
-  } catch (error: any) {
-    res.status(500).json({
-      success: false,
-      message: error.message
-    });
-  }
-};
-
-// تحديث صنف
-
-export const updateItem = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { item_id } = req.params;
-    const { item_name, item_description, item_price, is_active, image_url } = req.body;
-
-    if (!item_id) {
-      res.status(400).json({
-        success: false,
-        message: 'item_id is required'
-      });
-      return;
-    }
-
-    if (!item_name && !item_description && item_price === undefined && is_active === undefined && image_url === undefined) {
-      res.status(400).json({
-        success: false,
-        message: 'At least one field is required to update'
-      });
-      return;
-    }
-
-    if (item_price !== undefined && (typeof item_price !== 'number' || item_price <= 0)) {
-      res.status(400).json({
-        success: false,
-        message: 'item_price must be a positive number'
-      });
-      return;
-    }
-
-    await menuItemModel.updateItem(Number(item_id), {
-      item_name,
-      item_description,
-      item_price,
-      is_active,
-      image_url
-    });
-
-    res.json({
-      success: true,
-      message: 'Item updated successfully'
-    });
-  } catch (error: any) {
-    res.status(404).json({
-      success: false,
-      message: error.message
-    });
-  }
-};
-
-// حذف صنف
-export const deleteItem = async (req: Request, res: Response): Promise<void> => {
-  try {
-    const { item_id } = req.params;
-
-    if (!item_id) {
-      res.status(400).json({
-        success: false,
-        message: 'item_id is required'
-      });
-      return;
-    }
-
-    await menuItemModel.deleteItem(Number(item_id));
-
-    res.json({
-      success: true,
-      message: 'Item deleted successfully'
-    });
-  } catch (error: any) {
-    res.status(404).json({
-      success: false,
-      message: error.message
-    });
-  }
-};
-
-
-// ===== src/routes/menuItemsRoutes.ts =====
-import { Router } from 'express';
-import * as menuItemController from '../controllers/menuItemsController';
-
-const router = Router();
-
-// جلب جميع الأصناف في تصنيف معين
-router.get('/categories/:category_id/items', menuItemController.getAllItemsByCategory);
-// جلب صنف واحد
-router.get('/items/:item_id', menuItemController.getItemById);
-// إنشاء صنف جديد
-router.post('/items', menuItemController.createItem);
-// تحديث صنف
-router.put('/items/:item_id', menuItemController.updateItem);
-// حذف صنف
-router.delete('/items/:item_id', menuItemController.deleteItem);
-
-export default router;

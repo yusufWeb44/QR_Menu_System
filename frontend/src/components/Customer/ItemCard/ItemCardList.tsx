@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import ItemCard from "./ItemCard";
-import mockData from "../../../mockDatabase.json";
+import { MenuItemsAPI } from "../../../api/menuItemsAPI";
+import { MenuCategoriesAPI } from "../../../api/menuCategoriesAPI";
+import "./itemCard.css";
 
 interface ItemCardListProps {
   branch_id: number;
@@ -16,7 +18,7 @@ interface MenuItem {
   item_name: string;
   item_description: string;
   item_price: number;
-  item_image_url: string;
+  item_image: string;
   is_active: boolean;
 }
 
@@ -28,38 +30,58 @@ export default function ItemCardList({
   openMealModal
 }: ItemCardListProps) {
   const [items, setItems] = useState<MenuItem[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // 🔹 جلب الفئات الخاصة بالفرع
-    const branchCategories = (mockData.menu_categories || [])
-      .filter((cat) => cat.branch_id === branch_id)
-      .map((cat) => cat.category_id);
+    async function fetchItems() {
+      try {
+        setLoading(true);
 
-    // 🔹 جلب الأصناف من الفئات التابعة لهذا الفرع
-    let filteredItems = (mockData.menu_items || []).filter(
-      (item) =>
-        branchCategories.includes(item.category_id) && item.is_active
-    );
+        // 🔹 الخطوة 1: جلب الفئات الخاصة بالفرع
+        const categories = await MenuCategoriesAPI.getByBranchId(branch_id);
+        const branchCategories = categories.map((cat: any) => cat.category_id);
 
-    // 🔹 إذا تم تمرير category_id، نعرض فقط تلك الفئة
-    if (category_id) {
-      filteredItems = filteredItems.filter(
-        (item) => item.category_id === category_id
-      );
+        let allItems: MenuItem[] = [];
+
+        // 🔹 الخطوة 2: جلب الأصناف من كل فئة
+        for (const catId of branchCategories) {
+          const res = await MenuItemsAPI.getByCategoryId(catId);
+          if (res.data && Array.isArray(res.data)) {
+            allItems = [...allItems, ...res.data];
+          }
+        }
+
+        // 🔹 الخطوة 3: تصفية حسب الفئة المحددة
+        let filtered = allItems.filter((item) => item.is_active);
+        if (category_id) {
+          filtered = filtered.filter((item) => item.category_id === category_id);
+        }
+
+        // 🔹 الخطوة 4: تصفية حسب البحث
+        if (searchQuery.trim() !== "") {
+          const query = searchQuery.toLowerCase();
+          filtered = filtered.filter(
+            (item) =>
+              item.item_name.toLowerCase().includes(query) ||
+              item.item_description.toLowerCase().includes(query)
+          );
+        }
+
+        setItems(filtered);
+      } catch (error) {
+        console.error("❌ خطأ في تحميل الأصناف:", error);
+        setItems([]);
+      } finally {
+        setLoading(false);
+      }
     }
 
-    // 🔹 تصفية حسب البحث (اسم أو وصف)
-    if (searchQuery.trim() !== "") {
-      const query = searchQuery.toLowerCase();
-      filteredItems = filteredItems.filter(
-        (item) =>
-          item.item_name.toLowerCase().includes(query) ||
-          item.item_description.toLowerCase().includes(query)
-      );
-    }
-
-    setItems(filteredItems);
+    if (branch_id) fetchItems();
   }, [branch_id, category_id, searchQuery]);
+
+  if (loading) {
+    return <p className="loading">جاري تحميل الأصناف...</p>;
+  }
 
   if (items.length === 0) {
     return <p className="no-items">لا توجد أصناف متاحة</p>;
@@ -74,7 +96,7 @@ export default function ItemCardList({
           item_name={item.item_name}
           item_description={item.item_description}
           item_price={item.item_price}
-          item_image={item.item_image_url}
+          item_image={item.item_image}
           onAddToCart={onAddToCart}
           openMealModal={openMealModal}
         />

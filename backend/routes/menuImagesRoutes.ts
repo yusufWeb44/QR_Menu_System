@@ -1,17 +1,38 @@
-// backend/routes/menuImagesRoutes.ts
-import { Router } from 'express';
-import * as menuImageController from '../controllers/menuImagesController';
+// backend/routes/menu_imagesRoutes.ts
+// ============================================
+import express from 'express';
+import {
+    getImagesByItemCont,
+    getImageByIdCont,
+    createImageCont,
+    updateImageCont,
+    deleteImageCont
+} from '../controllers/menuImagesController';
 
-const router = Router();
+const router = express.Router();
 
-router.get('/items/:item_id/images', menuImageController.getImagesByItem);
+// ====================================
+// Menu Images Routes
+// ====================================
 
-router.get('/images/:menu_image_id', menuImageController.getImageById);
+// Get all images by item ID
+// GET /api/menu-images/item/:item_id
+router.get('/item/:item_id', getImagesByItemCont);
 
-router.post('/images', menuImageController.createImage);
+// Get image by ID
+// GET /api/menu-images/:menu_image_id
+router.get('/:menu_image_id', getImageByIdCont);
 
-router.put('/images/:menu_image_id', menuImageController.updateImage);
+// Create new image
+// POST /api/menu-images
+router.post('/', createImageCont);
 
-router.delete('/images/:menu_image_id', menuImageController.deleteImage);
+// Update image by ID
+// PUT /api/menu-images/:menu_image_id
+router.put('/:menu_image_id', updateImageCont);
+
+// Delete image by ID
+// DELETE /api/menu-images/:menu_image_id
+router.delete('/:menu_image_id', deleteImageCont);
 
 export default router;

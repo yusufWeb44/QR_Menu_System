@@ -1,179 +1,233 @@
-// backend/controllers/branchesController.ts
+// backend/controllers/branchesController.ts (محدث بالكامل)
+// ============================================
 import { Request, Response } from 'express';
 import {
-getAllBranchesByRestaurantId,
-getBranchById,
-getBranchByName,
-createBranch,
-deleteBranchById,
-updateBranchPasswordById,
-updateBranchPhoneById,
-updateBranchNameById,
-updateBranchAddressById
+    getAllBranchesByRestaurantId,
+    getAllBranchesByRestaurantSlug,
+    getBranchById,
+    getBranchByName,
+    getBranchBySlugAndId,
+    verifyBranchBelongsToRestaurant,
+    createBranch,
+    deleteBranchById,
+    updateBranchNameById,
+    updateBranchAddressById,
+    updateBranchPhoneById,
+    updateBranchWorkDaysById
 } from '../models/branchesModel';
 
-// Function to get all branches by Restaurant ID
-
+// Get all branches by Restaurant ID
 async function getAllBranchesByRestaurantIdCount(req: Request, res: Response) {
-        try {
-        // router.get('/restaurants/:restaurant_id/branches', getAllBranchesByRestaurantIdCount);
+    try {
         const restaurant_id = parseInt(req.params.restaurant_id, 10);
         const branches = await getAllBranchesByRestaurantId(restaurant_id);
-        res.status(200).json(branches); // 200 = OK
-        } catch (error) {
+        res.status(200).json(branches);
+    } catch (error) {
         console.error('Error fetching branches by Restaurant ID:', error);
-        res.status(500).json({ message: 'Error fetching branches by Restaurant ID' }); // 500 = Internal Server Error
+        res.status(500).json({ message: 'Error fetching branches by Restaurant ID' });
     }
 }
 
-// Function to get a branch by ID
+// Get all branches by Restaurant Slug (جديد)
+async function getAllBranchesByRestaurantSlugCont(req: Request, res: Response) {
+    try {
+        const restaurant_slug = req.params.restaurant_slug;
+        const branches = await getAllBranchesByRestaurantSlug(restaurant_slug);
+        res.status(200).json(branches);
+    } catch (error) {
+        console.error('Error fetching branches by slug:', error);
+        res.status(500).json({ message: 'Error fetching branches by slug' });
+    }
+}
 
+// Get a branch by ID
 async function getBranchContById(req: Request, res: Response) {
-        try {
-        // router.get('/branches/:branch_id', getBranchContById);
+    try {
         const branch_id = Number(req.params.branch_id);
         const branch = await getBranchById(branch_id);
-        res.status(200).json(branch); // 200 = OK
-        } catch (error) {
+        if (branch) {
+            res.status(200).json(branch);
+        } else {
+            res.status(404).json({ message: 'Branch not found' });
+        }
+    } catch (error) {
         console.error('Error fetching branch by ID:', error);
-        res.status(500).json({ message: 'Error fetching branch by ID' }); // 500 = Internal Server Error
+        res.status(500).json({ message: 'Error fetching branch by ID' });
     }
 }
 
-// Function to get a branch by Name
+// Get Branch with Restaurant Info by Slug + Branch ID (جديد - الأهم!)
+async function getBranchBySlugAndIdCont(req: Request, res: Response) {
+    try {
+        const { restaurant_slug, branch_id } = req.params;
+        const branch = await getBranchBySlugAndId(restaurant_slug, Number(branch_id));
+        
+        if (branch) {
+            res.status(200).json(branch);
+        } else {
+            res.status(404).json({ message: 'Branch not found' });
+        }
+    } catch (error) {
+        console.error('Error fetching branch:', error);
+        res.status(500).json({ message: 'Error fetching branch' });
+    }
+}
 
+// Verify Branch belongs to Restaurant (جديد - middleware helper)
+async function verifyBranchCont(req: Request, res: Response) {
+    try {
+        const { restaurant_slug, branch_id } = req.params;
+        const isValid = await verifyBranchBelongsToRestaurant(restaurant_slug, Number(branch_id));
+        
+        res.status(200).json({ valid: isValid });
+    } catch (error) {
+        console.error('Error verifying branch:', error);
+        res.status(500).json({ message: 'Error verifying branch' });
+    }
+}
+
+// Get a branch by Name
 async function getBranchContByName(req: Request, res: Response) {
-        try {
-        // router.get('/branches/name/:branch_name', getBranchContByName);
+    try {
         const branch_name = req.params.branch_name;
         const branch = await getBranchByName(branch_name);
-        res.status(200).json(branch); // 200 = OK
-        } catch (error) {
+        if (branch) {
+            res.status(200).json(branch);
+        } else {
+            res.status(404).json({ message: 'Branch not found' });
+        }
+    } catch (error) {
         console.error('Error fetching branch by Name:', error);
-        res.status(500).json({ message: 'Error fetching branch by Name' }); // 500 = Internal Server Error
+        res.status(500).json({ message: 'Error fetching branch by Name' });
     }
 }
 
-// Function to create a new branch
-
+// Create a new branch
 async function createBranchCont(req: Request, res: Response) {
-        try {
-        // router.post('/branches', createBranchCont);
-        const { restaurant_id, branch_name, branch_address, branch_phone, password } = req.body;
-        const result = await createBranch({ restaurant_id, branch_name, branch_address, branch_phone, password });
-        if (result) {
-            res.status(201).json({ message: 'Branch created successfully' }); // 201 = Created
+    try {
+        const { restaurant_id, branch_name, branch_address, branch_phone, branch_work_days } = req.body;
+        
+        if (!restaurant_id || !branch_name) {
+            return res.status(400).json({ message: 'Restaurant ID and branch name are required' });
+        }
+        
+        const result = await createBranch({ 
+            restaurant_id, 
+            branch_name, 
+            branch_address, 
+            branch_phone,
+            branch_work_days
+        });
+        
+        if (result.success) {
+            res.status(201).json({ 
+                message: 'Branch created successfully',
+                branch_id: result.branch_id
+            });
         } else {
-            res.status(400).json({ message: 'Failed to create branch' }); // 400 = Bad Request
+            res.status(400).json({ message: 'Failed to create branch' });
         }
-        } catch (error) {
-            console.error('Error creating branch:', error);
-            res.status(500).json({ message: 'Error creating branch' }); // 500 = Internal Server Error
-        }
+    } catch (error) {
+        console.error('Error creating branch:', error);
+        res.status(500).json({ message: 'Error creating branch' });
+    }
 }
 
-// Function to delete a branch by ID
-
+// Delete a branch by ID
 async function deleteBranchContById(req: Request, res: Response) {
-        try {
-        // router.delete('/branches/:branch_id', deleteBranchContById);
+    try {
         const branch_id = Number(req.params.branch_id);
         const result = await deleteBranchById(branch_id);
-        if (result) {
-            res.status(200).json({ message: 'Branch deleted successfully' }); // 200 = OK
+        if (result.success) {
+            res.status(200).json({ message: 'Branch deleted successfully' });
         } else {
-            res.status(404).json({ message: 'Branch not found' }); // 404 = Not Found
+            res.status(404).json({ message: 'Branch not found' });
         }
     } catch (error) {
         console.error('Error deleting branch by ID:', error);
-        res.status(500).json({ message: 'Error deleting branch by ID' }); // 500 = Internal Server Error
+        res.status(500).json({ message: 'Error deleting branch by ID' });
     }
 }
 
-// Function to update branch password by branch ID
-
-async function updateBranchPasswordContById(req: Request, res: Response) {
-        try {
-        // router.put('/branches/:branch_id/password', updateBranchPasswordContById);
-        const branch_id = Number(req.params.branch_id);
-        const { newPassword } = req.body;
-        const result = await updateBranchPasswordById(branch_id, newPassword);
-        if (result) {
-            res.status(200).json({ message: 'Branch password updated successfully' }); // 200 = OK
-        } else {
-            res.status(404).json({ message: 'Branch not found' }); // 404 = Not Found
-        }
-        } catch (error) {
-        console.error('Error updating branch password by ID:', error);
-        res.status(500).json({ message: 'Error updating branch password by ID' }); // 500 = Internal Server Error
-    }
-}
-
-// Function to update branch phone by branch ID
-
+// Update branch phone by branch ID
 async function updateBranchPhoneContById(req: Request, res: Response) {
-        try {
-        // router.put('/branches/:branch_id/phone', updateBranchPhoneContById);
+    try {
         const branch_id = Number(req.params.branch_id);
         const { newPhone } = req.body;
         const result = await updateBranchPhoneById(branch_id, newPhone);
-        if (result) {
-            res.status(200).json({ message: 'Branch phone updated successfully' }); // 200 = OK
+        if (result.success) {
+            res.status(200).json({ message: 'Branch phone updated successfully' });
         } else {
-            res.status(404).json({ message: 'Branch not found' }); // 404 = Not Found
+            res.status(404).json({ message: 'Branch not found' });
         }
-        } catch (error) {
+    } catch (error) {
         console.error('Error updating branch phone by ID:', error);
-        res.status(500).json({ message: 'Error updating branch phone by ID' }); // 500 = Internal Server Error
+        res.status(500).json({ message: 'Error updating branch phone by ID' });
     }
 }
 
-// Function to update branch name by branch ID
-
+// Update branch name by branch ID
 async function updateBranchNameContById(req: Request, res: Response) {
-        try {
-        // router.put('/branches/:branch_id/name', updateBranchNameContById);
+    try {
         const branch_id = Number(req.params.branch_id);
         const { newName } = req.body;
         const result = await updateBranchNameById(branch_id, newName);
-        if (result) {
-            res.status(200).json({ message: 'Branch name updated successfully' }); // 200 = OK
+        if (result.success) {
+            res.status(200).json({ message: 'Branch name updated successfully' });
         } else {
-            res.status(404).json({ message: 'Branch not found' }); // 404 = Not Found
+            res.status(404).json({ message: 'Branch not found' });
         }
     } catch (error) {
         console.error('Error updating branch name by ID:', error);
-        res.status(500).json({ message: 'Error updating branch name by ID' }); // 500 = Internal Server Error
+        res.status(500).json({ message: 'Error updating branch name by ID' });
     }
 }
 
-// Function to update branch address by branch ID
-
+// Update branch address by branch ID
 async function updateBranchAddressContById(req: Request, res: Response) {
-        try {
-        // router.put('/branches/:branch_id/address', updateBranchAddressContById);
+    try {
         const branch_id = Number(req.params.branch_id);
         const { newAddress } = req.body;
         const result = await updateBranchAddressById(branch_id, newAddress);
-        if (result) {
-            res.status(200).json({ message: 'Branch address updated successfully' }); // 200 = OK
+        if (result.success) {
+            res.status(200).json({ message: 'Branch address updated successfully' });
         } else {
-            res.status(404).json({ message: 'Branch not found' }); // 404 = Not Found
+            res.status(404).json({ message: 'Branch not found' });
         }
-        }catch (error){
-                console.error('Error updating branch address by ID:', error);
-                res.status(500).json({ message: 'Error updating branch address by ID' }); // 500 = Internal Server Error
+    } catch (error) {
+        console.error('Error updating branch address by ID:', error);
+        res.status(500).json({ message: 'Error updating branch address by ID' });
+    }
+}
+
+// Update branch work days by branch ID (جديد)
+async function updateBranchWorkDaysContById(req: Request, res: Response) {
+    try {
+        const branch_id = Number(req.params.branch_id);
+        const { workDays } = req.body;
+        const result = await updateBranchWorkDaysById(branch_id, workDays);
+        if (result.success) {
+            res.status(200).json({ message: 'Branch work days updated successfully' });
+        } else {
+            res.status(404).json({ message: 'Branch not found' });
         }
+    } catch (error) {
+        console.error('Error updating branch work days:', error);
+        res.status(500).json({ message: 'Error updating branch work days' });
+    }
 }
 
 export {
-    updateBranchPasswordContById,
+    getAllBranchesByRestaurantIdCount,
+    getAllBranchesByRestaurantSlugCont,
+    getBranchContById,
+    getBranchBySlugAndIdCont,
+    verifyBranchCont,
+    getBranchContByName,
+    createBranchCont,
+    deleteBranchContById,
     updateBranchPhoneContById,
     updateBranchNameContById,
     updateBranchAddressContById,
-    getAllBranchesByRestaurantIdCount,
-    getBranchContById,
-    getBranchContByName,
-    createBranchCont,
-    deleteBranchContById
+    updateBranchWorkDaysContById
 };

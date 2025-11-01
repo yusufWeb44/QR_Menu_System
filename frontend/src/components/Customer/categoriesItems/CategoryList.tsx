@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import CategoryItem from "./CategoryItem";
-import mockData from "../../../mockDatabase.json";
+import { MenuCategoriesAPI } from "../../../api/menuCategoriesAPI"; // 👈 استدعاء الـ API
+import "./categoryItem.css";
 
 interface CategoryListProps {
   branch_id: number;
@@ -22,12 +23,25 @@ export default function CategoryList({
   selectedCategoryId = null
 }: CategoryListProps) {
   const [categories, setCategories] = useState<Category[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const branchCategories = (mockData.menu_categories || []).filter(
-      (cat: any) => cat.branch_id === branch_id && (cat.is_active === undefined || cat.is_active)
-    );
-    setCategories(branchCategories);
+    async function fetchCategories() {
+      try {
+        setLoading(true);
+        const data = await MenuCategoriesAPI.getByBranchId(branch_id); // 👈 استدعاء API فعلي
+        setCategories(data);
+      } catch (error) {
+        console.error("خطأ في تحميل الفئات:", error);
+        setCategories([]);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    if (branch_id) {
+      fetchCategories();
+    }
   }, [branch_id]);
 
   const handleCategoryClick = (categoryId: number) => {
@@ -36,9 +50,8 @@ export default function CategoryList({
     }
   };
 
-  if (categories.length === 0) {
-    return <p className="no-categories">لا توجد فئات متاحة</p>;
-  }
+  if (loading) return <p className="loading">جاري التحميل...</p>;
+  if (categories.length === 0) return <p className="no-categories">لا توجد فئات متاحة</p>;
 
   return (
     <div className="categoryList-container scroll-wrapper">

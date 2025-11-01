@@ -1,38 +1,73 @@
 // backend/routes/branchesRoutes.ts
+// ============================================
 import express from 'express';
 import {
-  getAllBranchesByRestaurantIdCount,
-  getBranchContById,
-  getBranchContByName,
-  createBranchCont,
-  deleteBranchContById,
-  updateBranchPasswordContById,
-  updateBranchPhoneContById,
-  updateBranchNameContById,
-  updateBranchAddressContById
+    getAllBranchesByRestaurantIdCount,
+    getAllBranchesByRestaurantSlugCont,
+    getBranchContById,
+    getBranchBySlugAndIdCont,
+    verifyBranchCont,
+    getBranchContByName,
+    createBranchCont,
+    deleteBranchContById,
+    updateBranchPhoneContById,
+    updateBranchNameContById,
+    updateBranchAddressContById,
+    updateBranchWorkDaysContById
 } from '../controllers/branchesController';
 
 const router = express.Router();
 
-// 🟩 Get all branches belonging to a specific restaurant
-router.get('/restaurants/:restaurant_id/branches', getAllBranchesByRestaurantIdCount);
+// ====================================
+// Branches Routes
+// ====================================
 
-// 🟩 Get branch by name (MUST come before :branch_id route)
-router.get('/branches/name/:branch_name', getBranchContByName);
+// Get branch by restaurant slug and branch ID (Most specific - should be first)
+// GET /api/branches/r/:restaurant_slug/:branch_id
+router.get('/r/:restaurant_slug/:branch_id', getBranchBySlugAndIdCont);
 
-// 🟩 Get a branch by ID
-router.get('/branches/:branch_id', getBranchContById);
+// Verify branch belongs to restaurant
+// GET /api/branches/r/:restaurant_slug/:branch_id/verify
+router.get('/r/:restaurant_slug/:branch_id/verify', verifyBranchCont);
 
-// 🟨 Create a new branch
-router.post('/branches', createBranchCont);
+// Get all branches by restaurant slug
+// GET /api/branches/slug/:restaurant_slug
+router.get('/slug/:restaurant_slug', getAllBranchesByRestaurantSlugCont);
 
-// 🟥 Delete a branch by ID
-router.delete('/branches/:branch_id', deleteBranchContById);
+// Get all branches by restaurant ID
+// GET /api/branches/restaurant/:restaurant_id
+router.get('/restaurant/:restaurant_id', getAllBranchesByRestaurantIdCount);
 
-// 🟦 Update branch fields
-router.put('/branches/:branch_id/password', updateBranchPasswordContById);
-router.put('/branches/:branch_id/phone', updateBranchPhoneContById);
-router.put('/branches/:branch_id/name', updateBranchNameContById);
-router.put('/branches/:branch_id/address', updateBranchAddressContById);
+// Get branch by name
+// GET /api/branches/name/:branch_name
+router.get('/name/:branch_name', getBranchContByName);
+
+// Get branch by ID
+// GET /api/branches/:branch_id
+router.get('/:branch_id', getBranchContById);
+
+// Create new branch
+// POST /api/branches
+router.post('/', createBranchCont);
+
+// Update branch name
+// PATCH /api/branches/:branch_id/name
+router.patch('/:branch_id/name', updateBranchNameContById);
+
+// Update branch address
+// PATCH /api/branches/:branch_id/address
+router.patch('/:branch_id/address', updateBranchAddressContById);
+
+// Update branch phone
+// PATCH /api/branches/:branch_id/phone
+router.patch('/:branch_id/phone', updateBranchPhoneContById);
+
+// Update branch work days
+// PATCH /api/branches/:branch_id/work-days
+router.patch('/:branch_id/work-days', updateBranchWorkDaysContById);
+
+// Delete branch by ID
+// DELETE /api/branches/:branch_id
+router.delete('/:branch_id', deleteBranchContById);
 
 export default router;
