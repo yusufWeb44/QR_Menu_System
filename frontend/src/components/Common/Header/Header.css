@@ -1,12 +1,22 @@
+/* ==================== Header Container ==================== */
 .header-container {
     width: 100%;
-    height: 90px;
-    background-color: white;
-    box-shadow: 0px 10px 10px rgba(0, 0, 0, 0.15);
-    border-radius: 20px;
+    height: 85px;
+    background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: 0 0 24px 24px;
     position: sticky;
     z-index: 1000;
     top: 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(26, 138, 138, 0.08);
+    transition: all 0.3s ease;
+}
+
+/* حالة عند السكرول */
+.header-container.scrolled {
+    height: 75px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
 header {
@@ -14,6 +24,7 @@ header {
     height: 100%;
 }
 
+/* ==================== Header Content ==================== */
 .header-content {
     width: 100%;
     height: 100%;
@@ -22,91 +33,255 @@ header {
     flex-direction: row-reverse;
     align-items: center;
     list-style: none;
-    background-color: white;
+    background-color: transparent;
+    padding: 0 24px;
+    max-width: 1400px;
+    margin: 0 auto;
 }
 
+/* ==================== Header Icons ==================== */
 .header-icons {
     display: flex;
-    gap: 25px;
+    gap: 20px;
     align-items: center;
 }
 
 .header-icons li {
-    font-size: 25px;
+    font-size: 24px;
     color: #1A8A8A;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+}
+
+/* تأثير دائرة خلفية عند hover */
+.header-icons li::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 138, 138, 0.08);
+    border-radius: 12px;
+    transform: scale(0);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-icons li:hover::before {
+    transform: scale(1);
 }
 
 .header-icons li:hover {
-    color: #29B1B5;
-    transform: scale(1.1);
+    color: #16a085;
+    transform: translateY(-2px);
 }
 
+.header-icons li:active {
+    transform: translateY(0) scale(0.95);
+}
+
+/* أيقونة نشطة */
+.header-icons li.active {
+    color: #16a085;
+}
+
+.header-icons li.active::before {
+    transform: scale(1);
+    background: rgba(26, 138, 138, 0.12);
+}
+
+/* Badge للإشعارات */
+.header-icons li .badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: linear-gradient(135deg, #e63946 0%, #f77f00 100%);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 5px;
+    border-radius: 10px;
+    min-width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(230, 57, 70, 0.4);
+    animation: pulse-badge 2s infinite;
+}
+
+@keyframes pulse-badge {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+/* ==================== Logo Container ==================== */
 .logo-container {
     display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.logo-container:hover {
+    transform: scale(1.02);
+}
+
+.logo-container:active {
+    transform: scale(0.98);
 }
 
 .logo {
-    width: 130px;
-    height: 130px;
+    width: 120px;
+    height: 120px;
     object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.05));
+    transition: filter 0.3s ease;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
+.logo-container:hover .logo {
+    filter: drop-shadow(0 4px 8px rgba(26, 138, 138, 0.15));
+}
+
+/* ==================== Search Bar (اختياري) ==================== */
+.header-search {
+    display: flex;
+    align-items: center;
+    background: rgba(26, 138, 138, 0.05);
+    border-radius: 16px;
+    padding: 8px 16px;
+    gap: 8px;
+    max-width: 300px;
+    flex: 1;
+    margin: 0 20px;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.header-search:focus-within {
+    background: white;
+    border-color: #1A8A8A;
+    box-shadow: 0 4px 12px rgba(26, 138, 138, 0.15);
+}
+
+.header-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+    color: #2d3436;
+}
+
+.header-search input::placeholder {
+    color: #636e72;
+}
+
+.header-search .search-icon {
+    color: #1A8A8A;
+    font-size: 18px;
+}
+
+/* ==================== Responsive Design ==================== */
+
+/* Desktop Large (1200px+) */
+@media (min-width: 1200px) {
+    .header-content {
+        padding: 0 32px;
+    }
+
+    .header-icons {
+        gap: 24px;
+    }
+
+    .header-icons li {
+        width: 48px;
+        height: 48px;
+        font-size: 26px;
+    }
+}
+
+/* Tablet (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
     .header-container {
         height: 80px;
     }
 
     .header-content {
-        padding: 0 15px;
+        padding: 0 20px;
     }
 
     .header-icons {
-        gap: 18px;
+        gap: 16px;
     }
 
     .header-icons li {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
+
+    .logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .header-search {
+        max-width: 200px;
+        margin: 0 16px;
+    }
+}
+
+/* Mobile Large (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+    .header-container {
+        height: 75px;
+        border-radius: 0 0 20px 20px;
+    }
+
+    .header-content {
+        padding: 0 16px;
+    }
+
+    .header-icons {
+        gap: 14px;
+    }
+
+    .header-icons li {
+        width: 38px;
+        height: 38px;
         font-size: 20px;
+        border-radius: 10px;
     }
 
     .logo {
-        width: 100px;
-        height: 80px;
+        width: 90px;
+        height: 90px;
+    }
+
+    .header-search {
+        display: none;
     }
 }
 
-@media (max-width: 480px) {
+/* Mobile Medium (480px - 575px) */
+@media (min-width: 480px) and (max-width: 575px) {
     .header-container {
-        height: 80px;
+        height: 70px;
+        border-radius: 0 0 18px 18px;
     }
 
     .header-content {
-        padding: 0 12px;
-    }
-
-    .header-icons {
-        gap: 15px;
-    }
-
-    .header-icons li {
-        font-size: 18px;
-    }
-
-    .logo {
-        width: 100px;
-        height: 80px;
-    }
-}
-
-@media (max-width: 360px) {
-    .header-container {
-        height: 65px;
-    }
-
-    .header-content {
-        padding: 0 10px;
+        padding: 0 14px;
     }
 
     .header-icons {
@@ -114,11 +289,234 @@ header {
     }
 
     .header-icons li {
-        font-size: 16px;
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+        border-radius: 10px;
+    }
+
+    .header-icons li .badge {
+        top: 6px;
+        right: 6px;
+        font-size: 9px;
+        min-width: 16px;
+        height: 16px;
+        padding: 2px 4px;
     }
 
     .logo {
-        width: 80px;
+        width: 85px;
+        height: 85px;
+    }
+
+    .header-search {
+        display: none;
+    }
+}
+
+/* Mobile Small (360px - 479px) */
+@media (min-width: 360px) and (max-width: 479px) {
+    .header-container {
         height: 65px;
+        border-radius: 0 0 16px 16px;
+    }
+
+    .header-content {
+        padding: 0 12px;
+    }
+
+    .header-icons {
+        gap: 10px;
+    }
+
+    .header-icons li {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+        border-radius: 8px;
+    }
+
+    .header-icons li .badge {
+        top: 5px;
+        right: 5px;
+        font-size: 8px;
+        min-width: 14px;
+        height: 14px;
+        padding: 1px 3px;
+    }
+
+    .logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .header-search {
+        display: none;
+    }
+}
+
+/* Mobile Extra Small (less than 360px) */
+@media (max-width: 359px) {
+    .header-container {
+        height: 60px;
+        border-radius: 0 0 14px 14px;
+    }
+
+    .header-content {
+        padding: 0 10px;
+    }
+
+    .header-icons {
+        gap: 8px;
+    }
+
+    .header-icons li {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+        border-radius: 8px;
+    }
+
+    .header-icons li .badge {
+        top: 4px;
+        right: 4px;
+        font-size: 8px;
+        min-width: 12px;
+        height: 12px;
+        padding: 1px 2px;
+    }
+
+    .logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .header-search {
+        display: none;
+    }
+}
+
+/* ==================== Loading State ==================== */
+.header-container.loading {
+    pointer-events: none;
+}
+
+.header-container.loading .header-icons li,
+.header-container.loading .logo {
+    opacity: 0.5;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ==================== Menu Button (للموبايل) ==================== */
+.menu-button {
+    display: none;
+    font-size: 24px;
+    color: #1A8A8A;
+    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.menu-button::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(26, 138, 138, 0.08);
+    border-radius: 12px;
+    transform: scale(0);
+    transition: transform 0.3s ease;
+}
+
+.menu-button:hover::before {
+    transform: scale(1);
+}
+
+.menu-button:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 767px) {
+    .menu-button {
+        display: flex;
+    }
+}
+
+/* ==================== Accessibility ==================== */
+.header-icons li:focus,
+.logo-container:focus,
+.menu-button:focus {
+    outline: 3px solid rgba(26, 138, 138, 0.4);
+    outline-offset: 2px;
+}
+
+.header-icons li:focus:not(:focus-visible),
+.logo-container:focus:not(:focus-visible),
+.menu-button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ==================== Dark Mode Support (اختياري) ==================== */
+@media (prefers-color-scheme: dark) {
+    .header-container {
+        background: linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 100%);
+        border-bottom-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .header-icons li {
+        color: #29B1B5;
+    }
+
+    .header-icons li:hover {
+        color: #1abc9c;
+    }
+
+    .header-search {
+        background: rgba(255, 255, 255, 0.05);
+    }
+
+    .header-search:focus-within {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: #29B1B5;
+    }
+
+    .header-search input {
+        color: #ffffff;
+    }
+
+    .header-search input::placeholder {
+        color: #a0a0a0;
+    }
+}
+
+/* ==================== Performance Optimization ==================== */
+.header-container,
+.header-icons li,
+.logo-container {
+    will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .header-container,
+    .header-icons li,
+    .logo-container,
+    .header-icons li::before,
+    .logo {
+        transition: none;
+        animation: none;
     }
 }

@@ -1,27 +1,34 @@
+.slider-container {
+  padding-top: 15px;
+}
+
 .componant-table { 
   font-size: 24px;
   font-weight: 700;
   text-align: right;
   color: #1a8a8a;
-  margin-top: 10px;
-  margin-right: 15px;
+  padding-right: 5px;
 }
 .componant-table1 { 
   font-size: 24px;
   font-weight: 700;
-  margin-right: 5px;
   text-align: right;
   color: #1a8a8a;
-  margin-top: 10px;
+}
+
+.featuredItems-container {
+  padding-top: 15px;
 }
 .componant-table2 { 
   font-size: 24px;
   font-weight: 700;
   text-align: right;
   color: #1a8a8a;
-  margin-top: 10px;
+  padding-right: 5px;
 }
 
-.featuredItems-container{
-  margin: 20px;
+.categories-slider {
+  padding-top: 15px ;
+  padding-right: 5px;
+  direction: rtl;
 }
