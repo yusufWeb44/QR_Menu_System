@@ -50,9 +50,13 @@ export default function Header({ restaurant_id, branch_id }: HeaderProps) {
         <header>
           <ul className="header-content">
             <div className='header-icons'>
-              <Link to="/cartPage">
+              <Link 
+                to="/cartPage" 
+                state={{ branch_phone: branchInfo.branch_phone }}
+              >
                 <li><FontAwesomeIcon icon={faCartShopping} /></li>
               </Link>
+
               <Link to="/languageSelector">
                 <li><FontAwesomeIcon icon={faLanguage} /></li>
               </Link>

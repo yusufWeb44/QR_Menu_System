@@ -74,7 +74,7 @@ export default function CategoriesPage({ restaurantId, branchId }: CategoriesPag
     <div className="container">
       <Header branch_id={branchId} restaurant_id={restaurantId} />
 
-      <section className="categories-slider">
+      <section className="categories-slider1">
         <CategoryList
           branch_id={branchId}
           onCategorySelect={handleCategorySelect}

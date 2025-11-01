@@ -25,8 +25,6 @@
   opacity: 1;
 }
 
-
-
 .hero-title {
   font-size: clamp(1.5rem, 4vw, 2rem);
   font-weight: bold;
@@ -72,6 +70,7 @@
   transform: translateX(-50%);
   display: flex;
   gap: 8px;
+  z-index: 10;
 }
 
 .dot {
@@ -100,8 +99,60 @@
 }
 
 /* ------------------------ */
-/* Media Queries إضافية للشاشات الصغيرة جدًا */
-@media (max-width: 480px) {
+/* Media Queries */
+
+/* Mobile - Extra Small (< 360px) */
+@media (max-width: 359px) {
+  .hero-section {
+    height: 45vw;
+    max-height: 200px;
+    min-height: 160px;
+    margin: 0px 8px;
+    border-radius: 15px;
+  }
+
+  .hero-title {
+    font-size: 1.2rem;
+  }
+
+  .hero-description {
+    font-size: 0.85rem;
+  }
+
+  .arrow-btn {
+    font-size: 16px;
+    padding: 0.35em 0.55em;
+  }
+
+  .arrow-btn.left {
+    left: 8px;
+  }
+
+  .arrow-btn.right {
+    right: 8px;
+  }
+
+  .hero-dots {
+    bottom: 12px;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* Mobile - Small (360px - 480px) */
+@media (min-width: 360px) and (max-width: 480px) {
+  .hero-section {
+    height: 42vw;
+    max-height: 220px;
+    min-height: 170px;
+    margin: 0px 10px;
+    border-radius: 18px;
+  }
+
   .hero-title {
     font-size: 1.4rem;
   }
@@ -115,15 +166,159 @@
     padding: 0.4em 0.6em;
   }
 
+  .arrow-btn.left {
+    left: 10px;
+  }
+
+  .arrow-btn.right {
+    right: 10px;
+  }
+
+  .hero-dots {
+    bottom: 15px;
+    gap: 8px;
+  }
+
   .dot {
     width: 8px;
     height: 8px;
   }
 }
 
-@media (min-width: 1200px) {
+/* Mobile - Large & Phablet (481px - 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+  .hero-section {
+    height: 38vw;
+    max-height: 240px;
+    min-height: 190px;
+    margin: 0px 12px;
+    border-radius: 20px;
+  }
+
+  .hero-title {
+    font-size: 1.6rem;
+  }
+
+  .hero-description {
+    font-size: 1.1rem;
+  }
+
+  .arrow-btn {
+    font-size: 20px;
+    padding: 0.45em 0.7em;
+  }
+
+  .arrow-btn.left {
+    left: 12px;
+  }
+
+  .arrow-btn.right {
+    right: 12px;
+  }
+
+  .hero-dots {
+    bottom: 16px;
+    gap: 9px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+  }
+}
+
+/* Tablet - Portrait (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .hero-section {
+    height: 35vw;
+    max-height: 260px;
+    min-height: 200px;
+    margin: 0px 15px;
+    border-radius: 22px;
+  }
+
+  .hero-title {
+    font-size: 1.8rem;
+  }
+
+  .hero-description {
+    font-size: 1.15rem;
+  }
+
+  .arrow-btn {
+    font-size: 22px;
+    padding: 0.5em 0.75em;
+  }
+
+  .arrow-btn.left {
+    left: 15px;
+  }
+
+  .arrow-btn.right {
+    right: 15px;
+  }
+
+  .hero-dots {
+    bottom: 18px;
+    gap: 10px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+/* Tablet - Landscape & Small Desktop (992px - 1199px) */
+@media (min-width: 992px) and (max-width: 1199px) {
+  .hero-section {
+    height: 32vw;
+    max-height: 280px;
+    min-height: 220px;
+    margin: 0px 20px;
+    border-radius: 24px;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-description {
+    font-size: 1.25rem;
+  }
+
+  .arrow-btn {
+    font-size: 24px;
+    padding: 0.55em 0.8em;
+  }
+
+  .arrow-btn.left {
+    left: 18px;
+  }
+
+  .arrow-btn.right {
+    right: 18px;
+  }
+
+  .hero-dots {
+    bottom: 20px;
+    gap: 11px;
+  }
+
+  .dot {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+/* Desktop - Large (1200px - 1599px) */
+@media (min-width: 1200px) and (max-width: 1599px) {
   .hero-section {
     height: 300px;
+    max-height: 300px;
+    min-height: 300px;
+    margin: 0px 25px;
+    border-radius: 25px;
   }
 
   .hero-title {
@@ -136,5 +331,79 @@
 
   .arrow-btn {
     font-size: 26px;
+    padding: 0.6em 0.85em;
+  }
+
+  .arrow-btn.left {
+    left: 20px;
+  }
+
+  .arrow-btn.right {
+    right: 20px;
+  }
+
+  .hero-dots {
+    bottom: 22px;
+    gap: 12px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+  }
+}
+
+/* Desktop - Extra Large (1600px+) */
+@media (min-width: 1600px) {
+  .hero-section {
+    height: 320px;
+    max-height: 320px;
+    min-height: 320px;
+    margin: 0px 30px;
+    border-radius: 28px;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-description {
+    font-size: 1.5rem;
+  }
+
+  .arrow-btn {
+    font-size: 28px;
+    padding: 0.65em 0.9em;
+  }
+
+  .arrow-btn.left {
+    left: 25px;
+  }
+
+  .arrow-btn.right {
+    right: 25px;
+  }
+
+  .hero-dots {
+    bottom: 25px;
+    gap: 14px;
+  }
+
+  .dot {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Hover Effects for Desktop */
+@media (hover: hover) {
+  .arrow-btn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .dot:hover {
+    background-color: #1a8a8a;
+    transform: scale(1.2);
   }
 }

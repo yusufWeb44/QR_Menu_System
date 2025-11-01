@@ -1,30 +1,80 @@
+/* ==================== Special Meals Card ==================== */
 .SpecialMeals-card {
-  background: white;
-  border-radius: 24px;
-  padding: 20px;
+  background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
+  border-radius: 28px;
+  padding: 24px;
   text-align: center;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
   position: relative;
+  width: 100%;
+  min-width: 280px;
   max-width: 380px;
   margin: 25px auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: 2px solid rgba(26, 138, 138, 0.08);
+  overflow: hidden;
 }
 
+/* تأثير الوهج عند hover */
+.SpecialMeals-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #1A8A8A 0%, #16a085 50%, #1A8A8A 100%);
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.SpecialMeals-card:hover::before {
+  transform: scaleX(1);
+}
+
+.SpecialMeals-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(26, 138, 138, 0.15), 0 4px 12px rgba(0, 0, 0, 0.08);
+  border-color: rgba(26, 138, 138, 0.15);
+}
+
+/* ==================== Discount Badge ==================== */
 .discount-value {
   position: absolute;
-  top: 15px;
-  left: 15px;
-  background: #00CED1;
+  top: 20px;
+  left: 20px;
+  background: linear-gradient(135deg, #e63946 0%, #f77f00 100%);
   color: white;
-  padding: 6px 12px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 15px;
   z-index: 2;
+  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
+  animation: pulse-discount 2s infinite;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
+.discount-value::before {
+  content: '🔥';
+  font-size: 14px;
+}
+
+@keyframes pulse-discount {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* ==================== Image Container ==================== */
 .SpecialMeals-icon {
   width: 100%;
   height: 280px;
@@ -33,156 +83,330 @@
   align-items: center;
   margin: 0 auto;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fff5f5 0%, #fff8e1 100%);
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) inset;
+}
+
+/* تأثير التكبير عند hover */
+.SpecialMeals-icon::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at center, transparent 0%, rgba(26, 138, 138, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.SpecialMeals-card:hover .SpecialMeals-icon::after {
+  opacity: 1;
 }
 
 .SpecialMeals-icon img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 16px;
+  padding: 16px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  z-index: 1;
 }
 
+.SpecialMeals-card:hover .SpecialMeals-icon img {
+  transform: scale(1.08) rotate(2deg);
+}
+
+/* ==================== Title & Description ==================== */
 .SpecialMeals-title {
-  font-size: 18px;
+  font-size: 19px;
   color: #1A8A8A;
-  font-weight: 600;
+  font-weight: 700;
   margin: 8px 0 4px 0;
   text-align: start;
   padding-right: 10px;
+  line-height: 1.3;
+  transition: color 0.3s ease;
+}
+
+.SpecialMeals-card:hover .SpecialMeals-title {
+  color: #16a085;
 }
 
 .SpecialMeals-about {
   font-size: 13px;
-  color: #B8B8B8;
-  font-style: initial;  
-  line-height: 1.4;
+  color: #7f8c8d;
+  font-style: normal;
+  line-height: 1.5;
   margin: 0 0 12px 0;
   text-align: start;
   padding-right: 10px;
-  min-height: 35px;
+  min-height: 38px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
+/* ==================== Price & Counter Section ==================== */
 .content-price {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin: 8px 0;
-  padding: 0 5px;
-  flex-direction: row-reverse; /* 🔁 يعكس ترتيب العناصر */
+  margin: 12px 0;
+  padding: 16px;
+  flex-direction: row-reverse;
+  background: rgba(26, 138, 138, 0.04);
+  border-radius: 16px;
+  border: 2px solid rgba(26, 138, 138, 0.08);
 }
 
-
+/* ==================== Counter ==================== */
 .counter {
   display: flex;
   align-items: center;
-  gap: 15px;
-  background: transparent;
-  border-radius: 12px;
-  padding: 8px 12px;
+  gap: 14px;
+  background: white;
+  border-radius: 14px;
+  padding: 6px 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
 .counter svg {
-  width: 20px;
-  height: 20px;
+  width: 36px;
+  height: 36px;
   cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.counter svg:first-child {
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   color: white;
-  background:#1A8A8A;
+  background: linear-gradient(135deg, #1A8A8A 0%, #16a085 100%);
   padding: 8px;
-  border-radius: 50%;
-}
-
-.counter svg:last-child {
-  color: white;
-  background:#1A8A8A;
-  padding: 8px;
-  border-radius: 50%;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(26, 138, 138, 0.25);
 }
 
 .counter svg:hover {
-  transform: scale(1.1);
-  opacity: 0.9;
+  transform: scale(1.15) rotate(-5deg);
+  box-shadow: 0 4px 12px rgba(26, 138, 138, 0.35);
+}
+
+.counter svg:active {
+  transform: scale(0.95);
 }
 
 .counter span {
-  font-size: 18px;
-  font-weight: 600;
-  color: #2c3e50;
-  min-width: 25px;
-  text-align: center;
-}
-
-.price {
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 700;
   color: #1A8A8A;
-  margin: 0;
+  min-width: 32px;
+  text-align: center;
+  user-select: none;
 }
 
-.SpecialMeals-card button {
-  width: 100%;
-  background:#1A8A8A;
-  color: white;
-  border: 2px solid#1A8A8A;
-  border-radius: 12px;
-  padding: 14px 20px;
+/* ==================== Price ==================== */
+.price {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1A8A8A;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.price::after {
+  content: 'TL';
   font-size: 16px;
   font-weight: 600;
+  color: #7f8c8d;
+}
+
+/* سعر قبل الخصم */
+.price.has-discount {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.price.has-discount::before {
+  content: attr(data-original-price) ' TL';
+  font-size: 16px;
+  color: #95a5a6;
+  text-decoration: line-through;
+  font-weight: 600;
+}
+
+/* ==================== Add to Cart Button ==================== */
+.SpecialMeals-card button {
+  width: 100%;
+  background: linear-gradient(135deg, #1A8A8A 0%, #16a085 100%);
+  color: white;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 16px 24px;
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
   margin-top: 8px;
-  display: flex;              
-  align-items: center;      
-  justify-content: center;   
-  gap: 8px;                   
-  flex-direction: row; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-direction: row;
+  box-shadow: 0 4px 16px rgba(26, 138, 138, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+/* تأثير التموج */
+.SpecialMeals-card button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.SpecialMeals-card button:hover::before {
+  width: 300px;
+  height: 300px;
 }
 
 .SpecialMeals-card button:hover {
-  background: #ffffff;
+  background: white;
   color: #1A8A8A;
-  border: 2px solid #1A8A8A;
-  transform: translateY(-2px);
+  border-color: #1A8A8A;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(26, 138, 138, 0.4);
 }
 
 .SpecialMeals-card button:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
 }
 
-/* Desktop - Large screens (1200px+) */
-@media (min-width: 1200px) {
+.SpecialMeals-card button svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.3s ease;
+}
+
+.SpecialMeals-card button:hover svg {
+  transform: scale(1.2);
+}
+
+/* ==================== Success Message ==================== */
+.success-message {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #1A8A8A 0%, #16a085 100%);
+  color: white;
+  padding: 18px 32px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  z-index: 10;
+  animation: fadeInOut 2.5s ease;
+  box-shadow: 0 8px 24px rgba(26, 138, 138, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.success-message::before {
+  content: '✓';
+  width: 28px;
+  height: 28px;
+  background: white;
+  color: #1A8A8A;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+@keyframes fadeInOut {
+  0%, 100% { 
+    opacity: 0; 
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  15%, 85% { 
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ==================== Special Meals Container ==================== */
+.special-meals-list {
+  width: 100%;
+  padding: 30px 0;
+}
+
+.special-meals-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  padding: 0 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ==================== Responsive Design ==================== */
+
+/* Mobile - Single card (< 576px) */
+@media (max-width: 575px) {
+  .special-meals-container {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 0 12px;
+  }
+  
   .SpecialMeals-card {
-    max-width: 400px;
-    padding: 24px;
-  }
-
-  .SpecialMeals-icon {
-    height: 320px;
-  }
-
-  .SpecialMeals-title {
-    font-size: 20px;
-  }
-
-  .SpecialMeals-about {
-    font-size: 14px;
-  }
-
-  .price {
-    font-size: 26px;
+    min-width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
   }
 }
 
-/* iPad / Tablet - Portrait (768px - 1024px) */
+/* Small Tablets - 2 cards (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .special-meals-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 0 16px;
+  }
+  
+  .SpecialMeals-card {
+    min-width: 240px;
+    max-width: 100%;
+  }
+}
+
+/* Tablets - 2 cards (768px - 1024px) */
 @media (min-width: 768px) and (max-width: 1024px) {
+  .special-meals-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    padding: 0 24px;
+  }
+  
   .SpecialMeals-card {
-    max-width: 340px;
-    padding: 18px;
-    margin: 20px auto;
+    min-width: 280px;
+    max-width: 380px;
+    padding: 20px;
   }
 
   .SpecialMeals-icon {
@@ -190,39 +414,70 @@
   }
 
   .SpecialMeals-title {
-    font-size: 17px;
-  }
-
-  .SpecialMeals-about {
-    font-size: 12px;
-    min-height: 32px;
+    font-size: 18px;
   }
 
   .price {
-    font-size: 22px;
-  }
-
-  .counter span {
-    font-size: 17px;
-  }
-
-  .counter {
-    gap: 13px;
-  }
-
-  .SpecialMeals-card button {
-    padding: 13px 18px;
-    font-size: 15px;
+    font-size: 24px;
   }
 }
 
-/* Mobile - Large phones (481px - 767px) */
-@media (max-width: 767px) {
+/* Desktop - 3 cards (1025px - 1399px) */
+@media (min-width: 1025px) and (max-width: 1399px) {
+  .special-meals-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    padding: 0 30px;
+  }
+  
   .SpecialMeals-card {
-    max-width: 100%;
-    padding: 18px;
-    border-radius: 20px;
-    margin: 15px auto;
+    min-width: 280px;
+    max-width: 380px;
+  }
+}
+
+/* Large Desktop - 3 cards (1400px+) */
+@media (min-width: 1400px) {
+  .special-meals-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .SpecialMeals-card {
+    min-width: 320px;
+    max-width: 420px;
+    padding: 28px;
+  }
+
+  .SpecialMeals-icon {
+    height: 320px;
+  }
+
+  .SpecialMeals-title {
+    font-size: 21px;
+  }
+
+  .SpecialMeals-about {
+    font-size: 14px;
+    min-height: 42px;
+  }
+
+  .price {
+    font-size: 28px;
+  }
+
+  .SpecialMeals-card button {
+    padding: 18px 28px;
+    font-size: 17px;
+  }
+}
+
+/* Mobile Large (481px - 767px) */
+@media (min-width: 481px) and (max-width: 767px) {
+  .SpecialMeals-card {
+    padding: 20px;
+    border-radius: 24px;
+    gap: 12px;
   }
 
   .SpecialMeals-icon {
@@ -239,43 +494,66 @@
     font-size: 12px;
     text-align: center;
     padding-right: 0;
+    min-height: 35px;
   }
 
   .price {
     font-size: 22px;
   }
 
+  .counter svg {
+    width: 34px;
+    height: 34px;
+  }
+
   .counter span {
-    font-size: 16px;
+    font-size: 18px;
+  }
+
+  .SpecialMeals-card button {
+    padding: 14px 20px;
+    font-size: 15px;
   }
 }
 
-/* Mobile - Small phones (360px - 480px) */
-@media (max-width: 480px) {
+/* Mobile Medium (360px - 480px) */
+@media (min-width: 360px) and (max-width: 480px) {
   .SpecialMeals-card {
-    padding: 16px;
-    border-radius: 18px;
-    margin: 12px auto;
+    padding: 18px;
+    border-radius: 22px;
+    margin: 0 auto;
+    gap: 10px;
   }
 
   .SpecialMeals-icon {
     height: 200px;
+    border-radius: 18px;
   }
 
   .discount-value {
-    top: 12px;
-    left: 12px;
-    padding: 5px 10px;
+    top: 15px;
+    left: 15px;
+    padding: 6px 12px;
     font-size: 13px;
+    border-radius: 10px;
   }
 
   .SpecialMeals-title {
     font-size: 16px;
+    text-align: center;
+    padding-right: 0;
   }
 
   .SpecialMeals-about {
     font-size: 11px;
-    min-height: 30px;
+    min-height: 32px;
+    text-align: center;
+    padding-right: 0;
+  }
+
+  .content-price {
+    padding: 12px;
+    border-radius: 14px;
   }
 
   .price {
@@ -283,57 +561,210 @@
   }
 
   .counter {
-    gap: 12px;
-    padding: 6px 10px;
+    gap: 10px;
+    padding: 5px 8px;
+    border-radius: 12px;
   }
 
   .counter svg {
-    width: 18px;
-    height: 18px;
-    padding: 7px;
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+    border-radius: 8px;
+  }
+
+  .counter span {
+    font-size: 17px;
+    min-width: 28px;
   }
 
   .SpecialMeals-card button {
-    padding: 12px 18px;
-    font-size: 15px;
+    padding: 13px 18px;
+    font-size: 14px;
+    gap: 8px;
+    border-radius: 14px;
+  }
+
+  .SpecialMeals-card button svg {
+    width: 18px;
+    height: 18px;
   }
 }
 
-/* Mobile - Extra small phones (< 360px) */
-@media (max-width: 360px) {
+/* Mobile Small (< 360px) */
+@media (max-width: 359px) {
   .SpecialMeals-card {
-    padding: 14px;
-    margin: 10px auto;
+    padding: 16px;
+    border-radius: 20px;
+    gap: 8px;
   }
 
   .SpecialMeals-icon {
     height: 180px;
+    border-radius: 16px;
+  }
+
+  .discount-value {
+    top: 12px;
+    left: 12px;
+    padding: 5px 10px;
+    font-size: 12px;
   }
 
   .SpecialMeals-title {
     font-size: 15px;
+    text-align: center;
+    padding-right: 0;
   }
 
   .SpecialMeals-about {
     font-size: 10px;
+    min-height: 30px;
+    text-align: center;
+    padding-right: 0;
+  }
+
+  .content-price {
+    padding: 10px;
+    border-radius: 12px;
   }
 
   .price {
     font-size: 18px;
   }
 
+  .price::after {
+    font-size: 14px;
+  }
+
+  .counter {
+    gap: 8px;
+    padding: 4px 6px;
+  }
+
   .counter svg {
-    width: 16px;
-    height: 16px;
-    padding: 6px;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
   }
 
   .counter span {
-    font-size: 15px;
+    font-size: 16px;
+    min-width: 26px;
   }
 
   .SpecialMeals-card button {
-    padding: 10px 15px;
+    padding: 11px 16px;
+    font-size: 13px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+
+  .SpecialMeals-card button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .success-message {
+    padding: 14px 24px;
     font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .success-message::before {
+    width: 24px;
+    height: 24px;
+    font-size: 16px;
+  }
+}
+
+/* ==================== Loading State ==================== */
+.SpecialMeals-card.loading {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.SpecialMeals-card.loading .SpecialMeals-icon {
+  background: linear-gradient(
+    90deg,
+    rgba(26, 138, 138, 0.05) 25%,
+    rgba(26, 138, 138, 0.1) 50%,
+    rgba(26, 138, 138, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* ==================== Out of Stock ==================== */
+.SpecialMeals-card.out-of-stock {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.SpecialMeals-card.out-of-stock::after {
+  content: 'غير متوفر';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-15deg);
+  background: rgba(230, 57, 70, 0.95);
+  color: white;
+  padding: 12px 32px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+  z-index: 20;
+}
+
+/* ==================== Touch Optimization ==================== */
+@media (hover: none) and (pointer: coarse) {
+  .counter svg {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .SpecialMeals-card button {
+    min-height: 48px;
+  }
+}
+
+/* ==================== Accessibility ==================== */
+.SpecialMeals-card button:focus,
+.counter svg:focus {
+  outline: 3px solid rgba(26, 138, 138, 0.4);
+  outline-offset: 2px;
+}
+
+.SpecialMeals-card button:focus:not(:focus-visible),
+.counter svg:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ==================== Performance ==================== */
+.SpecialMeals-card,
+.SpecialMeals-icon img,
+.counter svg,
+.SpecialMeals-card button {
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .SpecialMeals-card,
+  .SpecialMeals-icon img,
+  .counter svg,
+  .SpecialMeals-card button,
+  .discount-value {
+    transition: none;
+    animation: none;
   }
 }
