@@ -10,6 +10,7 @@ import LoginPage from './pages/DeveloperPages/LoginPage';
 import CartPage from './components/Common/Header/cartPage';
 import DashboardPage from './pages/DeveloperPages/DashboardPage';
 import AddRestaurantPage from './pages/DeveloperPages/AddRestaurantPage';
+import EditRestaurantPage from './pages/DeveloperPages/EditRestaurantPage';
 
 function AppContent() {
   const { modalMeal, closeMealModal } = useCart();
@@ -22,6 +23,7 @@ function AppContent() {
         <Route path="/login" element={<LoginPage />} />
         <Route path="/dashboard" element={<DashboardPage />} />
         <Route path="/add-restaurant" element={<AddRestaurantPage />} />
+        <Route path="/edit-restaurant/:restaurantId" element={<EditRestaurantPage />} />
 
         {/* صفحات المطاعم - Slug للمطعم + ID للفرع */}
         <Route path="/r/:restaurantSlug/:branchId" element={<LanguageSelector />} />

@@ -1,159 +1,247 @@
-import React, { useState } from 'react';
-import axios from 'axios';
-import './AddRestaurantPage.css';
+import React, { useState } from "react";
+import axios from "axios";
+import styles from './AddRestaurantPage.module.css';
+import logo from '../../assets/images/VECTECH.png'
 
 export default function AddRestaurantPage() {
+  // ========== States ==========
   const [formData, setFormData] = useState({
-    restaurant_name: '',
-    restaurant_email: '',
-    restaurant_phone: '',
-    restaurant_description: ''
+    restaurant_name: "",
+    restaurant_email: "",
+    restaurant_phone: "",
+    restaurant_description: "",
   });
 
+  const [errors, setErrors] = useState<any>({});
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState('');
-  const [success, setSuccess] = useState('');
-  const [errors, setErrors] = useState<{[key: string]: string}>({});
+  const [successMessage, setSuccessMessage] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
 
+  const token = localStorage.getItem("token");
+  const email = localStorage.getItem("developer_email");
+
+  // ========== Validation ==========
   const validateForm = () => {
-    const newErrors: {[key: string]: string} = {};
+    const newErrors: any = {};
 
     if (!formData.restaurant_name.trim()) {
-      newErrors.restaurant_name = 'اسم المطعم مطلوب';
+      newErrors.restaurant_name = "اسم المطعم مطلوب";
     }
-
+    
     if (!formData.restaurant_email.trim()) {
-      newErrors.restaurant_email = 'البريد الإلكتروني مطلوب';
-    } else if (!formData.restaurant_email.includes('@')) {
-      newErrors.restaurant_email = 'صيغة البريد غير صحيحة';
+      newErrors.restaurant_email = "البريد الإلكتروني مطلوب";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.restaurant_email)) {
+      newErrors.restaurant_email = "البريد الإلكتروني غير صحيح";
     }
 
     if (!formData.restaurant_phone.trim()) {
-      newErrors.restaurant_phone = 'رقم الهاتف مطلوب';
+      newErrors.restaurant_phone = "رقم الهاتف مطلوب";
+    } else if (!/^\d{7,}$/.test(formData.restaurant_phone.replace(/[^0-9]/g, ""))) {
+      newErrors.restaurant_phone = "رقم الهاتف يجب أن يكون 7 أرقام على الأقل";
     }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  // ========== Handlers ==========
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+    // Clear error for this field when user starts typing
+    if (errors[name]) {
+      setErrors({
+        ...errors,
+        [name]: "",
+      });
+    }
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setError('');
-    setSuccess('');
 
     if (!validateForm()) {
       return;
     }
 
     setLoading(true);
+    setErrorMessage("");
+    setSuccessMessage("");
 
     try {
-      const response = await axios.post('http://localhost:5000/api/restaurants', formData);
+      const response = await axios.post(
+        "http://localhost:5000/api/restaurants",
+        formData
+      );
 
-      setSuccess('تم إضافة المطعم بنجاح!');
+      setSuccessMessage("تم إضافة المطعم بنجاح!");
+      
+      // Reset form
       setFormData({
-        restaurant_name: '',
-        restaurant_email: '',
-        restaurant_phone: '',
-        restaurant_description: ''
+        restaurant_name: "",
+        restaurant_email: "",
+        restaurant_phone: "",
+        restaurant_description: "",
       });
 
-      // الرجوع للـ Dashboard بعد ثانيتين
+      // Redirect after 1.5 seconds
       setTimeout(() => {
-        window.location.href = '/dashboard';
-      }, 2000);
-
-    } catch (err: any) {
-      setError('حدث خطأ في إضافة المطعم. حاول مرة أخرى');
-      console.error('Error:', err);
+        window.location.href = "/dashboard";
+      }, 1500);
+    } catch (error: any) {
+      console.error("Error creating restaurant:", error);
+      
+      const message = error.response?.data?.message || "حدث خطأ في إضافة المطعم";
+      setErrorMessage(message);
     } finally {
       setLoading(false);
     }
   };
 
   const handleCancel = () => {
-    window.location.href = '/dashboard';
+    window.location.href = "/dashboard";
   };
 
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("developer_email");
+    window.location.href = "/login";
+  };
+
+  // Check authentication
+  if (!token) {
+    window.location.href = "/login";
+    return null;
+  }
+
   return (
-    <div className="add-restaurant-page">
-      <div className="form-container">
-        <div className="form-header">
-          <h1>إضافة مطعم جديد</h1>
-          <p>ملء البيانات الأساسية للمطعم</p>
+    <div className={styles["add-restaurant-page"]}>
+      {/* ========== NAVBAR ========== */}
+      <div className={styles.navbar}>
+        <div className={styles["navbar-left"]}>
+          <img
+            className={styles.logo}
+            src={logo}
+            alt="Logo"
+          />
         </div>
+        <div className={styles["navbar-right"]}>
+          <span className={styles["user-email"]}>{email}</span>
+          <button onClick={handleLogout} className={styles["logout-btn"]}>
+            تسجيل الخروج
+          </button>
+        </div>
+      </div>
 
-        {error && <div className="alert alert-error">{error}</div>}
-        {success && <div className="alert alert-success">{success}</div>}
+      {/* ========== CONTENT ========== */}
+      <div className={styles["page-content"]}>
+        <div className={styles["form-container"]}>
+          <h1 className={styles["page-title"]}>إضافة مطعم جديد</h1>
 
-        <form onSubmit={handleSubmit} className="restaurant-form">
-          <div className="form-group">
-            <label>اسم المطعم *</label>
-            <input
-              type="text"
-              name="restaurant_name"
-              value={formData.restaurant_name}
-              onChange={handleChange}
-              placeholder="أدخل اسم المطعم"
-              className={errors.restaurant_name ? 'input-error' : ''}
-            />
-            {errors.restaurant_name && <span className="field-error">{errors.restaurant_name}</span>}
-          </div>
+          {/* ========== SUCCESS MESSAGE ========== */}
+          {successMessage && (
+            <div className={`${styles["message"]} ${styles.success}`}>
+              ✓ {successMessage}
+            </div>
+          )}
 
-          <div className="form-group">
-            <label>البريد الإلكتروني *</label>
-            <input
-              type="email"
-              name="restaurant_email"
-              value={formData.restaurant_email}
-              onChange={handleChange}
-              placeholder="أدخل البريد الإلكتروني"
-              className={errors.restaurant_email ? 'input-error' : ''}
-            />
-            {errors.restaurant_email && <span className="field-error">{errors.restaurant_email}</span>}
-          </div>
+          {/* ========== ERROR MESSAGE ========== */}
+          {errorMessage && (
+            <div className={`${styles["message"]} ${styles.error}`}>
+              ✕ {errorMessage}
+            </div>
+          )}
 
-          <div className="form-group">
-            <label>رقم الهاتف *</label>
-            <input
-              type="tel"
-              name="restaurant_phone"
-              value={formData.restaurant_phone}
-              onChange={handleChange}
-              placeholder="أدخل رقم الهاتف"
-              className={errors.restaurant_phone ? 'input-error' : ''}
-            />
-            {errors.restaurant_phone && <span className="field-error">{errors.restaurant_phone}</span>}
-          </div>
+          {/* ========== FORM ========== */}
+          <form onSubmit={handleSubmit} className={styles["form"]}>
+            {/* Row 1: Restaurant Name */}
+            <div className={styles["form-group"]}>
+              <label htmlFor="restaurant_name">اسم المطعم :</label>
+              <input
+                id="restaurant_name"
+                type="text"
+                name="restaurant_name"
+                value={formData.restaurant_name}
+                onChange={handleInputChange}
+                placeholder="أدخل اسم المطعم"
+                className={`${styles["form-input"]} ${errors.restaurant_name ? styles.error : ""}`}
+              />
+              {errors.restaurant_name && (
+                <span className={styles["error-text"]}>{errors.restaurant_name}</span>
+              )}
+            </div>
 
-          <div className="form-group">
-            <label>الوصف</label>
-            <textarea
-              name="restaurant_description"
-              value={formData.restaurant_description}
-              onChange={handleChange}
-              placeholder="أدخل وصف المطعم (اختياري)"
-              rows={5}
-            />
-          </div>
+            {/* Row 2: Email and Phone */}
+            <div className={styles["form-row"]}>
+              <div className={styles["form-group"]}>
+                <label htmlFor="restaurant_email">البريد الإلكتروني :</label>
+                <input
+                  id="restaurant_email"
+                  type="email"
+                  name="restaurant_email"
+                  value={formData.restaurant_email}
+                  onChange={handleInputChange}
+                  placeholder="example@email.com"
+                  className={`${styles["form-input"]} ${errors.restaurant_email ? styles.error : ""}`}
+                />
+                {errors.restaurant_email && (
+                  <span className={styles["error-text"]}>{errors.restaurant_email}</span>
+                )}
+              </div>
 
-          <div className="form-actions">
-            <button type="submit" className="btn btn-primary" disabled={loading}>
-              {loading ? 'جاري الإضافة...' : 'إضافة المطعم'}
-            </button>
-            <button type="button" className="btn btn-secondary" onClick={handleCancel}>
-              إلغاء
-            </button>
-          </div>
-        </form>
+              <div className={styles["form-group"]}>
+                <label htmlFor="restaurant_phone">رقم الهاتف :</label>
+                <input
+                  id="restaurant_phone"
+                  type="tel"
+                  name="restaurant_phone"
+                  value={formData.restaurant_phone}
+                  onChange={handleInputChange}
+                  placeholder="مثال: 0123456789"
+                  className={`${styles["form-input"]} ${errors.restaurant_phone ? styles.error : ""}`}
+                />
+                {errors.restaurant_phone && (
+                  <span className={styles["error-text"]}>{errors.restaurant_phone}</span>
+                )}
+              </div>
+            </div>
+
+            {/* Row 3: Description */}
+            <div className={styles["form-group"]}>
+              <label htmlFor="restaurant_description">وصف المطعم :</label>
+              <textarea
+                id="restaurant_description"
+                name="restaurant_description"
+                value={formData.restaurant_description}
+                onChange={handleInputChange}
+                placeholder="أدخل وصف المطعم (اختياري)"
+                className={styles["form-textarea"]}
+                rows={5}
+              />
+            </div>
+
+            {/* ========== BUTTONS ========== */}
+            <div className={styles["form-buttons"]}>
+              <button
+                type="submit"
+                disabled={loading}
+                className={styles["submit-btn"]}
+              >
+                {loading ? "جاري الحفظ..." : "إضافة المطعم"}
+              </button>
+              <button
+                type="button"
+                onClick={handleCancel}
+                className={styles["cancel-btn"]}
+              >
+                إلغاء
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );
