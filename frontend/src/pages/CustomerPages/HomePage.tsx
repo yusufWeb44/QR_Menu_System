@@ -14,17 +14,17 @@ export default function HomePage() {
 
   return (
     <div className="homePage-container">
-      <Header branch_id={Number(branchId)} restaurant_id={restaurantId} />
+      <Header />
 
       <main className="main-content">
         <section className="slider-container">
           <h2 className="componant-table">القائمة</h2>
           <HeroSection restaurant_id={restaurantId} />
         </section>
-        
+
         <section className="categories-slider">
           <h2 className="componant-table1">التصنيفات</h2>
-          <CategoryList 
+          <CategoryList
             branch_id={Number(branchId)}
             selectedCategoryId={null}
           />

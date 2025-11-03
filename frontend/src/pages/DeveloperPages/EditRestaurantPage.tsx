@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { RestaurantsAPI } from '../../api/restaurantsAPI';
 import { BranchesAPI } from '../../api/branchesAPI';
+import RestaurantConfig from '../../components/Developer/RestaurantConfig/RestaurantConfig';
 import styles from './EditRestaurantPage.module.css';
 import logo from '../../assets/images/VECTECH.png';
 
@@ -458,6 +459,9 @@ export default function EditRestaurantPage() {
           </div>
 
         
+
+          {/* ========== RESTAURANT CONFIG SECTION ========== */}
+          <RestaurantConfig restaurantId={Number(restaurantId)} />
 
           {/* ========== BRANCHES SECTION ========== */}
           <div className={styles["section"]}>
