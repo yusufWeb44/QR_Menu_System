@@ -2,6 +2,7 @@
 import express, { Application, Request, Response } from 'express';
 import cors from 'cors';
 import bodyParser from 'body-parser';
+import path from 'path';
 import restaurantsRoutes from './routes/restaurantsRoutes';
 import restaurant_configRoutes from './routes/restaurant_configRoutes';
 import menuItemsRoutes from './routes/menuItemsRoutes';
@@ -11,7 +12,8 @@ import hero_bannersRoutes from './routes/hero_BannersRoutes';
 import branchesRoutes from './routes/branchesRoutes';
 import developerRoutes from './routes/developerRoutes';
 import branchAdminRoutes from './routes/branchAdminRoutes';
-import featuredItemsRoutes from './routes/featuredItemsRoutes'
+import featuredItemsRoutes from './routes/featuredItemsRoutes';
+import uploadRoutes from './routes/uploadRoutes';
 
 
 const app: Application = express();
@@ -20,6 +22,9 @@ const app: Application = express();
 app.use(cors()); // السماح بطلبات من مصادر مختلفة (frontend مثلاً)
 app.use(bodyParser.json()); // لتحليل بيانات JSON القادمة من الطلبات
 app.use(bodyParser.urlencoded({ extended: true }));
+
+// Serve static files (uploads)
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Routes
 
@@ -49,6 +54,9 @@ app.use('/api/menu-images', menuImagesRoutes);
 
 // Restaurant Configuration Routes
 app.use('/api/restaurant-config', restaurant_configRoutes);
+
+// Upload Routes
+app.use('/api/upload', uploadRoutes);
 
 app.use('/api', developerRoutes);
 
