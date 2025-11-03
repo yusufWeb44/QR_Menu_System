@@ -39,8 +39,17 @@ export default function Header() {
 
         // تعديل لجلب القيمة سواء كانت في مصفوفة أو كائن مباشر
         const configData = Array.isArray(configRes.data) ? configRes.data[0] : configRes.data;
-        setRestaurantLogo(configData?.restaurant_logo ?? null);
-        } catch {
+        const logoUrl = configData?.restaurant_logo;
+        console.log('Logo URL:', logoUrl);
+
+        // إضافة رابط السيرفر الكامل للصورة
+        if (logoUrl) {
+          setRestaurantLogo(`http://localhost:5000${logoUrl}`);
+        } else {
+          setRestaurantLogo(null);
+        }
+        } catch (error) {
+          console.error('Error fetching config:', error);
           setRestaurantLogo(null);
         }
 
@@ -89,7 +98,11 @@ export default function Header() {
             <div className="logo-container">
               <Link to={`/r/${restaurantSlug}/${branchId}/home`}>
                 <li>
-                    <img className="logo" src={restaurantLogo ?? undefined} alt="Logo" />
+                  {restaurantLogo ? (
+                    <img className="logo" src={restaurantLogo} alt="Restaurant Logo" />
+                  ) : (
+                    <div className="logo-placeholder">Logo</div>
+                  )}
                 </li>
               </Link>
             </div>
