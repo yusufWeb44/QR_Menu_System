@@ -16,7 +16,7 @@ body {
   margin: 0;
   background: 
     linear-gradient(rgba(240, 240, 240, 0.9), rgba(255, 255, 255, 1)), /* طبقة شفافة */
-    url('./assets/images/istockphoto-876700382-612x612.jpg');
+    url('./../public/assets/images/istockphoto-876700382-612x612.jpg');
   background-size: cover; 
   background-position: center;
   background-repeat: no-repeat;

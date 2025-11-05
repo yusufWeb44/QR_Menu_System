@@ -1,20 +1,16 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import HomePage from './pages/CustomerPages/HomePage';
-import CategoriesPage from './pages/CustomerPages/CategoriesPage';
-import LanguageSelector from './components/Customer/LanguageSelector/LanguageSelector';
-import MealModal from './components/Customer/MealModal/MealModal';
-import './App.css';
-import Splash from './components/Customer/Splash/Splash';
-import { CartProvider, useCart } from './CartContext';
-import LoginPage from './pages/DeveloperPages/LoginPage';
-import CartPage from './components/Common/Header/cartPage';
-import DashboardPage from './pages/DeveloperPages/DashboardPage';
-import AddRestaurantPage from './pages/DeveloperPages/AddRestaurantPage';
-import EditRestaurantPage from './pages/DeveloperPages/EditRestaurantPage';
+import CategoriesPage from './Sections/CustomerPages/CategoryPage/CategoriesPage';
+import LanguageSelector from './Sections/CustomerPages/LanguaugePage/LanguageSelector';
+import Splash from './Sections/CustomerPages/Components/Splash/Splash';
+import { CartProvider } from './CartContext';
+import LoginPage from './Sections/DeveloperPages/LoginPage';
+import DashboardPage from './Sections/DeveloperPages/DashboardPage';
+import AddRestaurantPage from './Sections/DeveloperPages/AddRestaurantPage';
+import EditRestaurantPage from './Sections/DeveloperPages/EditRestaurantPage';
+import HomePage from './Sections/CustomerPages/HomePage/HomePage';
+import CartPage from './Sections/CustomerPages/Components/Common/Header/cartPage';
 
 function AppContent() {
-  const { modalMeal, closeMealModal } = useCart();
-
   return (
     <>
       <Routes>
@@ -33,11 +29,6 @@ function AppContent() {
       </Routes>
 
       {/* المودال */}
-      <MealModal
-        isOpen={!!modalMeal}
-        onClose={closeMealModal}
-        meal={modalMeal}
-      />
     </>
   );
 }
