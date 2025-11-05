@@ -80,7 +80,7 @@ export default function Header() {
               <Link to={`/r/${restaurantSlug}/${branchId}/cart`} state={{ branch_phone: branchInfo.branch_phone }}>
                 <li><FontAwesomeIcon icon={faCartShopping} /></li>
               </Link>
-              <Link to={`/r/${branchId}/languageSelector`}>
+              <Link to={`/r/${restaurantSlug}/${branchId}`}>
                 <li><FontAwesomeIcon icon={faLanguage} /></li>
               </Link>
               <Link to={`/r/${restaurantSlug}/${branchId}/map`}>
