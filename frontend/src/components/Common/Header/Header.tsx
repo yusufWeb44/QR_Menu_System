@@ -41,13 +41,9 @@ export default function Header() {
         const configData = Array.isArray(configRes.data) ? configRes.data[0] : configRes.data;
         const logoUrl = configData?.restaurant_logo;
         console.log('Logo URL:', logoUrl);
+        
+          setRestaurantLogo(logoUrl);
 
-        // إضافة رابط السيرفر الكامل للصورة
-        if (logoUrl) {
-          setRestaurantLogo(`http://localhost:5000${logoUrl}`);
-        } else {
-          setRestaurantLogo(null);
-        }
         } catch (error) {
           console.error('Error fetching config:', error);
           setRestaurantLogo(null);
