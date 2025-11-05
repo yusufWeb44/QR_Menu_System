@@ -31,14 +31,12 @@ export default function LanguageSelector() {
 
         <button 
           className="language-button"
-          onClick={() => handleLanguageSelect('en')}
         >
           English <CIcon icon={cifUs} className='button-emoji-Us'/> 
         </button>
 
         <button 
           className="language-button"
-          onClick={() => handleLanguageSelect('tr')}
         >
           Türkçe <CIcon icon={cifTr} className='button-emoji-Tr'/>
         </button>

@@ -470,39 +470,6 @@ header {
     outline: none;
 }
 
-/* ==================== Dark Mode Support (اختياري) ==================== */
-@media (prefers-color-scheme: dark) {
-    .header-container {
-        background: linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 100%);
-        border-bottom-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .header-icons li {
-        color: #29B1B5;
-    }
-
-    .header-icons li:hover {
-        color: #1abc9c;
-    }
-
-    .header-search {
-        background: rgba(255, 255, 255, 0.05);
-    }
-
-    .header-search:focus-within {
-        background: rgba(255, 255, 255, 0.08);
-        border-color: #29B1B5;
-    }
-
-    .header-search input {
-        color: #ffffff;
-    }
-
-    .header-search input::placeholder {
-        color: #a0a0a0;
-    }
-}
-
 /* ==================== Performance Optimization ==================== */
 .header-container,
 .header-icons li,

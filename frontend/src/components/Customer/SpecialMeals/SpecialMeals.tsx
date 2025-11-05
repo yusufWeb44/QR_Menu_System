@@ -91,7 +91,7 @@ export default function SpecialMeals({
           <span>{count}</span>
           <FontAwesomeIcon icon={faPlus} onClick={Increase}/>
         </div>
-        <p className="price">{discountedPrice.toFixed(2)} TL</p>
+        <p className="price">{discountedPrice.toFixed(2)}</p>
       </div>
 
       <button className="add-to-cart-btn" onClick={AddToCart}>
