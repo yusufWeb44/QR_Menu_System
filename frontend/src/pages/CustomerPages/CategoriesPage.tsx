@@ -70,7 +70,7 @@ export default function CategoriesPage() {
 
   return (
     <div className="container">
-      <Header branch_id={Number(branchId)} restaurant_id={Number(restaurantId)} />
+      <Header/>
 
       <section className="categories-slider1">
         <CategoryList
