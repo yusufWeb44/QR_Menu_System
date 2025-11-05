@@ -3,6 +3,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px;
   background: white;
   border-radius: 24px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
@@ -62,10 +63,6 @@
   transition: transform 0.3s ease;
 }
 
-.itemCard-container:hover .pic-discreption-price img {
-  transform: scale(1.05) rotate(2deg);
-}
-
 /* ===== النصوص ===== */
 .disreption-price {
   display: flex;
@@ -93,11 +90,14 @@
   color: #e63946;
   margin: 0;
   text-align: right;
-  line-height: 1.4;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.5;
   opacity: 0.9;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-wrap: break-word;
+  max-width: 100%;
 }
 
 .price-text {
@@ -112,7 +112,7 @@
 }
 
 .price-text::before {
-  content: '';
+  content: none;
   display: inline-block;
   width: 4px;
   height: 4px;
@@ -136,40 +136,6 @@
   box-shadow: 0 4px 14px rgba(26, 138, 138, 0.3);
   position: relative;
   overflow: hidden;
-}
-
-/* تأثير التموج عند الضغط */
-.cartIcon-container::after {
-  content: '';
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  transform: scale(0);
-  transition: transform 0.5s ease;
-}
-
-.cartIcon-container:hover::after {
-  transform: scale(2);
-  opacity: 0;
-}
-
-.cartIcon-container:hover {
-  background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
-  transform: scale(1.08) rotate(-8deg);
-  box-shadow: 0 6px 20px rgba(26, 138, 138, 0.4);
-}
-
-.cartIcon-container:active {
-  transform: scale(0.92) rotate(-8deg);
-}
-
-.cartIcon-container.pressed {
-  background: linear-gradient(135deg, #138073 0%, #128c7e 100%);
-  transform: scale(0.88) rotate(-8deg);
-  box-shadow: 0 2px 8px rgba(26, 138, 138, 0.25);
-  transition: all 0.15s ease;
 }
 
 .cart-icon {
@@ -196,6 +162,7 @@
     padding: 18px;
     margin: 14px 16px;
     border-radius: 20px;
+    gap: 14px;
   }
 
   .pic-discreption-price {
@@ -237,6 +204,7 @@
     padding: 16px;
     margin: 12px 14px;
     border-radius: 18px;
+    gap: 12px;
   }
 
   .pic-discreption-price {
@@ -278,6 +246,7 @@
   .itemCard-container {
     padding: 14px;
     margin: 10px 12px;
+    gap: 10px;
   }
 
   .pic-discreption-price {
