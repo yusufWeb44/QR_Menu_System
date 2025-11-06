@@ -29,8 +29,7 @@ export default function MealModal({ isOpen, onClose, meal }: MealModalProps) {
 
         <div 
           className="modal-content"
-          onClick={(e) => e.stopPropagation()} // منع إغلاق المودال عند الضغط عليه
-          
+          onClick={(e) => e.stopPropagation()}
         >
         
           <X size={24} color="#333" onClick={onClose} className='close-icone'/>

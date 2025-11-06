@@ -22,15 +22,25 @@ interface CartContextType {
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
-  // ✅ اقرأ من localStorage عند التحميل
   const [cart, setCart] = useState<CartItem[]>(() => {
-    const savedCart = localStorage.getItem('cart');
-    return savedCart ? JSON.parse(savedCart) : [];
+    try {
+      const savedCart = localStorage.getItem('cart');
+      if (savedCart) {
+        return JSON.parse(savedCart);
+      }
+      return [];
+    } catch (error) {
+      console.error('Error loading cart:', error);
+      return [];
+    }
   });
 
-  // ✅ احفظ في localStorage كل ما تتغير السلة
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cart));
+    try {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    } catch (error) {
+      console.error('Error saving cart:', error);
+    }
   }, [cart]);
 
   const addToCart = (item: CartItem) => {
@@ -84,8 +94,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
       {children}
     </CartContext.Provider>
   );
-}
+} // ✅ هون بينتهي CartProvider
 
+// ✅ useCart برا CartProvider
 // eslint-disable-next-line react-refresh/only-export-components
 export function useCart() {
   const context = useContext(CartContext);

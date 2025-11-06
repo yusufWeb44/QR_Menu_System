@@ -1,3 +1,4 @@
+@import url('../../../../assets/css/theme.css');
 /* ==================== Base Styles ==================== */
 * {
   margin: 0;
@@ -34,7 +35,6 @@
   min-width: 145px;
   max-width: 145px;
   height: 130px;
-  border: 2px solid rgba(26, 138, 138, 0.08);
 }
 
 /* تأثير gradient خفيف في الخلفية */
@@ -45,7 +45,6 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, rgba(26, 138, 138, 0.02) 0%, rgba(22, 160, 133, 0.02) 100%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
@@ -76,10 +75,10 @@
 
 /* ==================== Selected State ==================== */
 .category-card.selected {
-  background: linear-gradient(135deg, #1A8A8A 0%, #16a085 100%);
-  border: 2px solid #16a085;
+  background: var(--selected-bg);
+  border: 2px solid var(--primary-hover);
   transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 8px 24px rgba(26, 138, 138, 0.3);
+  box-shadow: var(--selected-shadow);
 }
 
 .category-card.selected::before {
@@ -99,7 +98,7 @@
 }
 
 .category-card.selected .category-name {
-  color: #ffffff;
+  color: var(--text-light);
   font-weight: 700;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
@@ -107,15 +106,13 @@
 /* hover للـ selected */
 .category-card.selected:hover {
   transform: translateY(-8px) scale(1.04);
-  box-shadow: 0 12px 32px rgba(26, 138, 138, 0.4);
 }
 
 /* ==================== Category Card Hover (للعناصر الغير محددة) ==================== */
 .category-card:not(.selected):hover {
-  background: linear-gradient(135deg, #1A8A8A 0%, #16a085 100%);
+  background: var(--primary-gradient);
   transform: translateY(-6px) scale(1.02);
   box-shadow: 0 8px 20px rgba(26, 138, 138, 0.25);
-  border-color: #16a085;
 }
 
 .category-card:not(.selected):hover::before {
@@ -134,7 +131,7 @@
 }
 
 .category-card:not(.selected):hover .category-name {
-  color: #ffffff;
+  color: var(--text-light);
   transform: translateY(-2px);
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }

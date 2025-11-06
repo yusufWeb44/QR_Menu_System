@@ -1,3 +1,4 @@
+@import url('../../../../../assets/css/theme.css');
 /* ==================== Header Container ==================== */
 .header-container {
     width: 100%;
@@ -48,7 +49,7 @@ header {
 
 .header-icons li {
     font-size: 24px;
-    color: #1A8A8A;
+    color: var(--primary-color);
     cursor: pointer;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     position: relative;
@@ -77,7 +78,7 @@ header {
 }
 
 .header-icons li:hover {
-    color: #16a085;
+    color: var(--primary-hover);
     transform: translateY(-2px);
 }
 
@@ -87,7 +88,7 @@ header {
 
 /* أيقونة نشطة */
 .header-icons li.active {
-    color: #16a085;
+    color: var(--primary-hover);
 }
 
 .header-icons li.active::before {
@@ -169,7 +170,7 @@ header {
 
 .header-search:focus-within {
     background: white;
-    border-color: #1A8A8A;
+    border-color: var(--primary-color);
     box-shadow: 0 4px 12px rgba(26, 138, 138, 0.15);
 }
 
@@ -187,7 +188,7 @@ header {
 }
 
 .header-search .search-icon {
-    color: #1A8A8A;
+    color: var(--primary-color);
     font-size: 18px;
 }
 
@@ -420,7 +421,7 @@ header {
 .menu-button {
     display: none;
     font-size: 24px;
-    color: #1A8A8A;
+    color: var(--primary-color);
     cursor: pointer;
     width: 44px;
     height: 44px;

@@ -8,6 +8,7 @@ import CategoryList from "../Components/CategoryList/CategoryList";
 import SpecialMealsList from "../Components/SpecialMeals/SpecialMealsList";
 import { BranchesAPI } from "../../../api/branchesAPI";
 import Header from "../Components/Common/Header/Header";
+import { useRestaurantTheme } from "../../../theme";
 
 export default function HomePage() {
   const { restaurantSlug, branchId } = useParams();
@@ -32,6 +33,8 @@ export default function HomePage() {
 
     if (restaurantSlug && branchId) fetchData();
   }, [restaurantSlug, branchId]);
+
+  useRestaurantTheme(restaurantSlug || '#1A8A8A');
 
   if (validBranch === false)
     return <p>⚠️ هذا الفرع - المطعم غير تابع لهذا الرابط أو غير موجود.</p>;

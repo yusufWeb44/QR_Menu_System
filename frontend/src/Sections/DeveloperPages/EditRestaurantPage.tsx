@@ -3,7 +3,7 @@ import { RestaurantsAPI } from '../../api/restaurantsAPI';
 import { BranchesAPI } from '../../api/branchesAPI';
 import RestaurantConfig from './Components/RestaurantConfig/RestaurantConfig';
 import styles from './EditRestaurantPage.module.css';
-import logo from '../../../public/assets/images/VECTECH.png';
+import logo from "../../assets/images/VECTECH.png";
 
 interface Branch {
   branch_id: number;

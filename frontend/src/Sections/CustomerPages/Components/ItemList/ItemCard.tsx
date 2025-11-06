@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCartShopping } from '@fortawesome/free-solid-svg-icons';
-import { useCart } from '../../../../CartContext';
+import { useCart } from '../Common/Header/CartContext';
 import './ItemCard.css';
 
 interface ItemCardProps {

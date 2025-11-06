@@ -10,6 +10,7 @@ import MealModal from "../Components/MealModal/MealModal";
 import { MenuCategoriesAPI } from "../../../api/menuCategoriesAPI";
 import { BranchesAPI } from "../../../api/branchesAPI";
 import Header from "../Components/Common/Header/Header";
+import { useRestaurantTheme } from "../../../theme";
 
 export default function CategoriesPage() {
   const [searchParams] = useSearchParams();
@@ -86,6 +87,8 @@ export default function CategoriesPage() {
     setSelectedMeal(meal);
     setIsModalOpen(true);
   };
+      useRestaurantTheme(restaurantSlug || '#1A8A8A');
+    
   if (validBranch === false)
     return <p>⚠️ هذا الفرع - المطعم غير تابع لهذا الرابط أو غير موجود.</p>;
 

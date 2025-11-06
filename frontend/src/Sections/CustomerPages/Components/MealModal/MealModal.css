@@ -1,3 +1,4 @@
+@import url('../../../../assets/css/theme.css');
 /* ==================== Modal Overlay ==================== */
 .modal-overlay {
   position: fixed;
@@ -81,7 +82,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: linear-gradient(90deg, #1A8A8A 0%, #16a085 50%, #1A8A8A 100%);
+  background: linear-gradient(90deg, var(--primary-color) 0%, var(--primary-hover) 50%, var(--primary-color) 100%);
   z-index: 1;
 }
 
@@ -99,8 +100,8 @@
   justify-content: center;
   gap: 8px;
   flex-direction: row-reverse;
-  background: #1A8A8A;
-  color: white;
+  background: var(--button-bg);
+  color: var(--button-text);
   border: none;
   padding: 14px 28px;
   border-radius: 50px;
@@ -133,7 +134,7 @@
 }
 
 .modal-content .SpecialMeals-card button:hover {
-  background: #16a085;
+  background: var(--button-hover-bg);
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(26, 138, 138, 0.35);
 }
@@ -158,8 +159,8 @@
   width: 36px;
   height: 36px;
   border-radius: 50%;
-  background: #1A8A8A;
-  color: white;
+  background: var(--button-bg);
+  color: var(--button-text);
   border: none;
   cursor: pointer;
   display: flex;
@@ -172,7 +173,7 @@
 }
 
 .modal-content .counter button:hover {
-  background: #16a085;
+  background: var(--button-hover-bg);
   transform: scale(1.08);
   box-shadow: 0 3px 10px rgba(26, 138, 138, 0.3);
 }
@@ -184,7 +185,7 @@
 .modal-content .counter span {
   font-size: 20px;
   font-weight: 700;
-  color: #1A8A8A;
+  color: var(--text-color);
   min-width: 40px;
   text-align: center;
 }

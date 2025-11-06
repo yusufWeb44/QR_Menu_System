@@ -3,8 +3,10 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faMinus, faTrash } from '@fortawesome/free-solid-svg-icons';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { useNavigate, useParams } from 'react-router-dom';
+import { useCart } from './CartContext';
 import './CartPage.css';
 import { BranchesAPI } from '../../../../../api/branchesAPI';
+
 
 
 export default function CartPage() {

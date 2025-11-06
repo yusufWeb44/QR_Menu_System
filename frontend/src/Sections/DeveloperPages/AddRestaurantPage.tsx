@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import axios from "axios";
 import styles from './AddRestaurantPage.module.css';
-import logo from '../../../public/assets/images/VECTECH.png';
+import logo from "../../assets/images/VECTECH.png";
 
 export default function AddRestaurantPage() {
   // ========== States ==========
