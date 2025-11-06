@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import "./LoginPage.css";
-import logo from '../../../public/assets/images/LoginPage.jpg';
+import loginBg from "../../assets/images/LoginPage.jpg";
 
 export default function LoginPage() {
   const [loading, setLoading] = useState(false);

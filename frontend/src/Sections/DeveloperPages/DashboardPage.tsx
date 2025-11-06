@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import axios from "axios";
 import SearchIcon from "@mui/icons-material/Search";
 import styles from './DashboardPage.module.css';
-import logo from '../../../public/assets/images/VECTECH.png';
+import logo from "../../assets/images/VECTECH.png";
 
 export default function DashboardPage() {
   // ========== States ==========

@@ -1,0 +1,31 @@
+:root {
+  /* اللون الأساسي */
+  --primary-color: #1A8A8A;
+
+  /* تدرجات وألوان مشتقة مباشرة من اللون الأساسي */
+  --primary-hover: color-mix(in srgb, var(--primary-color) 85%, white 15%);
+  --primary-gradient: linear-gradient(
+    135deg,
+    var(--primary-color) 0%,
+    color-mix(in srgb, var(--primary-color) 80%, white 20%) 100%
+  );
+  --primary-shadow: 0 8px 24px color-mix(in srgb, var(--primary-color) 30%, black 10%);
+
+  /* ألوان النص */
+  --text-color: var(--primary-color);
+  --text-light: color-mix(in srgb, var(--primary-color) 10%, white 90%);
+  --text-dark: color-mix(in srgb, var(--primary-color) 20%, black 80%);
+
+  /* الخلفيات */
+  --bg-light: color-mix(in srgb, var(--primary-color) 5%, white 95%);
+  --bg-hover: color-mix(in srgb, var(--primary-color) 10%, white 90%);
+
+  /* الأزرار */
+  --button-bg: var(--primary-color);
+  --button-hover-bg: var(--primary-hover);
+  --button-text: color-mix(in srgb, var(--primary-color) 10%, white 90%);
+
+  /* العناصر المحددة */
+  --selected-bg: var(--primary-gradient);
+  --selected-shadow: var(--primary-shadow);
+}

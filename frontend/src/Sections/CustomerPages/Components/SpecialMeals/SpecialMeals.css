@@ -1,3 +1,4 @@
+@import url('../../../../assets/css/theme.css');
 /* ==================== Special Meals Card ==================== */
 .SpecialMeals-card {
   background: linear-gradient(180deg, #ffffff 0%, #fafafa 100%);
@@ -96,7 +97,7 @@
 /* ==================== Title & Description ==================== */
 .SpecialMeals-title {
   font-size: 19px;
-  color: #1A8A8A;
+  color: var(--text-color);
   font-weight: 700;
   margin: 8px 0 4px 0;
   text-align: start;
@@ -106,7 +107,7 @@
 }
 
 .SpecialMeals-card:hover .SpecialMeals-title {
-  color: #16a085;
+  color: var(--primary-hover);
 }
 
 .SpecialMeals-about {
@@ -153,8 +154,8 @@
   height: 36px;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-  color: white;
-  background: linear-gradient(135deg, #1A8A8A 0%, #16a085 100%);
+  color: var(--button-text);
+  background: var(--selected-bg);
   padding: 2px;
   border-radius: 10px;
   box-shadow: 0 2px 8px rgba(26, 138, 138, 0.25);
@@ -167,7 +168,7 @@
 .counter span {
   font-size: 20px;
   font-weight: 700;
-  color: #1A8A8A;
+  color: var(--text-color);
   min-width: 32px;
   text-align: center;
   user-select: none;
@@ -177,7 +178,7 @@
 .price {
   font-size: 26px;
   font-weight: 800;
-  color: #1A8A8A;
+  color: var(--text-color);
   margin: 0;
   display: flex;
   align-items: center;
@@ -210,8 +211,8 @@
 /* ==================== Add to Cart Button ==================== */
 .SpecialMeals-card button {
   width: 100%;
-  background: linear-gradient(135deg, #1A8A8A 0%, #16a085 100%);
-  color: white;
+  background: var(--selected-bg);
+  color: var(--button-text);
   border: 2px solid transparent;
   border-radius: 16px;
   padding: 16px 24px;
@@ -251,8 +252,8 @@
 
 .SpecialMeals-card button:hover {
   background: white;
-  color: #1A8A8A;
-  border-color: #1A8A8A;
+  color: var(--text-color);
+  border-color: var(--primary-color);
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(26, 138, 138, 0.4);
 }
@@ -277,8 +278,8 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  background: linear-gradient(135deg, #1A8A8A 0%, #16a085 100%);
-  color: white;
+  background: var(--selected-bg);
+  color: var(--button-text);
   padding: 18px 32px;
   border-radius: 16px;
   font-size: 16px;
@@ -296,7 +297,7 @@
   width: 28px;
   height: 28px;
   background: white;
-  color: #1A8A8A;
+  color: var(--text-color);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -315,7 +316,6 @@
     transform: translate(-50%, -50%) scale(1);
   }
 }
-
 /* ==================== Special Meals Container ==================== */
 .special-meals-list {
   width: 100%;

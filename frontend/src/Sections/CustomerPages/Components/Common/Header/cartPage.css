@@ -1,4 +1,4 @@
-
+@import url('../../../../../assets/css/theme.css');
 .cart-page {
   max-width: 1200px;
   margin: 0 auto;
@@ -9,7 +9,7 @@
 .cart-title {
   text-align: center;
   margin-bottom: 30px;
-  color: #1A8A8A;
+  color: var(--primary-color);
   font-size: 2rem;
 }
 
@@ -86,7 +86,6 @@
 }
 
 .name-about-price h3 {
-
   color: rgb(173, 60, 60);
   font-size: 1.3rem;
 }
@@ -117,8 +116,8 @@
 }
 
 .quantity-control button {
-  background: #1A8A8A;
-  color: white;
+  background: var(--button-bg);
+  color: var(--button-text);
   border: none;
   width: 30px;
   height: 30px;
@@ -168,7 +167,7 @@
 }
 
 .cart-summary {
-    margin-top: 80px;
+  margin-top: 80px;
 }
 
 .summary-title {
@@ -213,11 +212,11 @@
 }
 
 .radio-option:hover {
-  border-color: #1A8A8A;
+  border-color: var(--primary-color);
 }
 
 .radio-option.selected {
-  border-color: #1A8A8A;
+  border-color: var(--primary-color);
   background: #cce7e7;
 }
 
@@ -260,7 +259,7 @@
 
 .notes-section textarea:focus {
   outline: none;
-  border-color: #1A8A8A;
+  border-color: var(--primary-color);
 }
 
 .summary-details {
@@ -270,8 +269,8 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.404);
 }
 
-.summary-details span{
-    color: rgb(173, 60, 60);
+.summary-details span {
+  color: rgb(173, 60, 60);
 }
 
 .summary-row {
@@ -283,7 +282,7 @@
   padding: 0 30px;
 }
 
-.summary-title{
+.summary-title {
   display: block;
   margin-bottom: 8px;
   color: rgb(173, 60, 60);
@@ -311,26 +310,26 @@
   transition: background 0.3s;
 }
 
-.icon-btn{
-    transform: scale(1.4);
-    margin-right: 5px;
+.icon-btn {
+  transform: scale(1.4);
+  margin-right: 5px;
 }
 
 .checkout-btn:hover {
   background: #1fb855;
 }
 
-/* Responsive Design */
+/* ==================== Responsive Design ==================== */
 @media (max-width: 768px) {
   .cart-items-container {
     justify-content: space-between;
   }
 
-  .cart-item-details h3{
+  .cart-item-details h3 {
     font-size: 14px;
   }
 
-  .remove-btn{
+  .remove-btn {
     font-size: 10px;
   }
 
