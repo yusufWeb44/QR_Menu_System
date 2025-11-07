@@ -8,7 +8,6 @@ import { BranchesAPI } from '../../../../../api/branchesAPI';
 import { RestaurantConfigAPI } from '../../../../../api/restaurant_configAPI';
 import { RestaurantsAPI } from '../../../../../api/restaurantsAPI';
 
-
 export default function Header() {
   const { branchId } = useParams<{ branchId: string }>();
   const [isInfoOpen, setIsInfoOpen] = useState(false);
@@ -35,16 +34,14 @@ export default function Header() {
         setBranchInfo(branch);
 
         try {
-        const configRes = await RestaurantConfigAPI.getByRestaurantId(branch.restaurant_id);
-        console.log('Restaurant Config Response:', configRes.data);
+          const configRes = await RestaurantConfigAPI.getByRestaurantId(branch.restaurant_id);
+          console.log('Restaurant Config Response:', configRes.data);
 
-        // تعديل لجلب القيمة سواء كانت في مصفوفة أو كائن مباشر
-        const configData = Array.isArray(configRes.data) ? configRes.data[0] : configRes.data;
-        const logoUrl = configData?.restaurant_logo;
-        console.log('Logo URL:', logoUrl);
-        
+          const configData = Array.isArray(configRes.data) ? configRes.data[0] : configRes.data;
+          const logoUrl = configData?.restaurant_logo;
+          console.log('Logo URL:', logoUrl);
+
           setRestaurantLogo(logoUrl);
-
         } catch (error) {
           console.error('Error fetching config:', error);
           setRestaurantLogo(null);
@@ -56,7 +53,6 @@ export default function Header() {
         } catch {
           setRestaurantSlug(null);
         }
-          
       } catch (error) {
         console.error('Error fetching branch info:', error);
         setBranchInfo(null);
@@ -81,12 +77,25 @@ export default function Header() {
               <Link to={`/r/${restaurantSlug}/${branchId}/cart`} state={{ branch_phone: branchInfo.branch_phone }}>
                 <li><FontAwesomeIcon icon={faCartShopping} /></li>
               </Link>
+
               <Link to={`/r/${restaurantSlug}/${branchId}`}>
                 <li><FontAwesomeIcon icon={faLanguage} /></li>
               </Link>
-              <Link to={`/r/${restaurantSlug}/${branchId}/map`}>
-                <li><FontAwesomeIcon icon={faMap} /></li>
-              </Link>
+
+              <li
+                onClick={() => {
+                  if (branchInfo?.branch_address) {
+                    const address = encodeURIComponent(branchInfo.branch_address);
+                    const googleMapsUrl = `https://www.google.com/maps?q=${address}`;
+                    window.open(googleMapsUrl, '_blank');
+                  } else {
+                    alert('عنوان الفرع غير متوفر.');
+                  }
+                }}
+              >
+                <FontAwesomeIcon icon={faMap} />
+              </li>
+
               <li onClick={() => setIsInfoOpen(true)}>
                 <FontAwesomeIcon icon={faCircleInfo} />
               </li>
@@ -117,5 +126,4 @@ export default function Header() {
       />
     </>
   );
-
 }
