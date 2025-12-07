@@ -11,7 +11,7 @@
   gap: 12px;
   overflow-x: auto;
   scroll-behavior: smooth;
-  padding: 16px 12px;
+  padding: 10px 10px 0px 0px;
   width: 100%;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -35,6 +35,10 @@
   min-width: 145px;
   max-width: 145px;
   height: 130px;
+}
+
+.categoryList-container {
+  direction: rtl;
 }
 
 /* تأثير gradient خفيف في الخلفية */
@@ -195,7 +199,6 @@
 .category-card.selected:active {
   transform: translateY(-4px) scale(1.01);
 }
-
 /* ==================== Media Queries ==================== */
 
 /* Desktop Large (1200px+) */
@@ -307,7 +310,6 @@
 
   .scroll-wrapper {
     gap: 10px;
-    padding: 14px 10px;
   }
 }
 
@@ -330,18 +332,17 @@
   }
 
   .category-icon img {
-    padding: 8px;
+    padding: 2px;
   }
 
   .category-name {
-    font-size: 10px;
+    font-size: 12px;
     padding: 0 4px 6px;
-    font-weight: 600;
+    font-weight: 1000;
   }
 
   .scroll-wrapper {
     gap: 8px;
-    padding: 12px 8px;
   }
 }
 
@@ -374,7 +375,6 @@
 
   .scroll-wrapper {
     gap: 6px;
-    padding: 10px 6px;
   }
 }
 

@@ -1,36 +1,26 @@
-@import url('../../../assets/css/theme.css');
+/* HomePage.css */
 .slider-container {
-  padding-top: 15px;
+  padding-top: 10px;
 }
-
-.componant-table { 
-  font-size: 24px;
-  font-weight: 700;
-  text-align: right;
-  color: var(--text-color);
-  padding-right: 15px;
-}
-.componant-table1 { 
-  font-size: 24px;
-  font-weight: 700;
-  text-align: right;
-  color: var(--text-color);
-  padding-right: 15px;
-}
-
-.featuredItems-container {
-  padding-top: 15px;
-}
-.componant-table2 { 
-  font-size: 24px;
-  font-weight: 700;
-  text-align: right;
-  color: var(--text-color);
-  padding-right: 15px;
-}
-
 .categories-slider {
-  padding-top: 15px ;
-  padding-right: 5px;
-  direction: rtl;
+  padding-top: 20px;
+  justify-items: center;
+}
+.featuredItems-container {
+  padding-top: 20px;
+  justify-items: center;
+}
+.componant-table1 {
+  color: var(--text-color);
+}
+.componant-table2 {
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+.main-content {
+width: 100%;
+display: flex;
+flex-direction: column;
+max-width: 1600px;
+margin: 0 auto;
 }

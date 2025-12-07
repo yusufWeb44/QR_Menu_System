@@ -1,0 +1,45 @@
+.footer-container {
+  width: 100%;
+  padding: 22px 0;
+  background: linear-gradient(180deg, #3b3b3b 0%, #2a2a2a 100%); /* فضي غامق */
+  color: #f5f5f5; /* نص أبيض خفيف */
+  text-align: right;
+  margin-top: 40px;
+}
+
+.footer-content {
+  width: 92%;
+  margin: 0 auto;
+}
+
+.footer-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.footer-info p {
+  font-size: 14px;
+  opacity: 0.9;
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+.footer-info strong {
+  color: #ffffff;
+}
+
+.footer-divider {
+  margin: 14px 0;
+  border: none;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.footer-copy {
+  font-size: 13px;
+  opacity: 0.8;
+  text-align: center;
+  margin-top: 10px;
+}
