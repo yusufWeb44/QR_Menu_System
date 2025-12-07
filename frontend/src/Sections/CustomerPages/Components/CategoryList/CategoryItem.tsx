@@ -43,7 +43,12 @@ export default function CategoryItem({
     <article className={cardClasses} onClick={handleClick}>
       <div className="bc-icon">
         <span className="category-icon">
-          <img src={category_image} alt={category_name} />
+          <img
+           src={category_image} 
+           alt={category_name} 
+           loading="lazy"
+           decoding="async"
+           />
         </span>
       </div>
       <h3 className="category-name">{category_name}</h3>

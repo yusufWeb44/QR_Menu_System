@@ -1,43 +1,53 @@
+// frontend/src/App.tsx
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+import Splash from './Sections/CustomerPages/Components/Splash/Splash';
+import HomePage from './Sections/CustomerPages/HomePage/HomePage';
 import CategoriesPage from './Sections/CustomerPages/CategoryPage/CategoriesPage';
 import LanguageSelector from './Sections/CustomerPages/LanguaugePage/LanguageSelector';
-import Splash from './Sections/CustomerPages/Components/Splash/Splash';
-import { CartProvider } from './Sections/CustomerPages/Components/Common/Header/CartContext';
+
 import LoginPage from './Sections/DeveloperPages/LoginPage';
 import DashboardPage from './Sections/DeveloperPages/DashboardPage';
 import AddRestaurantPage from './Sections/DeveloperPages/AddRestaurantPage';
 import EditRestaurantPage from './Sections/DeveloperPages/EditRestaurantPage';
-import HomePage from './Sections/CustomerPages/HomePage/HomePage';
-import CartPage from './Sections/CustomerPages/Components/Common/Header/cartPage';
 
-function AppContent() {
-  return (
-    <>
-      <Routes>
-        <Route path="/" element={<Splash />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/dashboard" element={<DashboardPage />} />
-        <Route path="/add-restaurant" element={<AddRestaurantPage />} />
-        <Route path="/edit-restaurant/:restaurantId" element={<EditRestaurantPage />} />
+import { RestaurantProvider } from './contexts/RestaurantContext';
 
-        <Route path="/r/:restaurantSlug/:branchId" element={<LanguageSelector />} />
-        <Route path="/r/:restaurantSlug/:branchId/home" element={<HomePage />} />
-        <Route path="/r/:restaurantSlug/:branchId/categories" element={<CategoriesPage />} />
-        <Route path="/r/:restaurantSlug/:branchId/cart" element={<CartPage />} />
-      </Routes>
-    </>
-  );
-}
+import { CartProvider } from './contexts/CartContext';
+import { CartDrawerProvider } from './contexts/CartDrawerContext';
+import CartDrawer from './Sections/CustomerPages/Components/CartDrawer/CartDrawer';
+import FloatingCartBar from './Sections/CustomerPages/Components/FloatingCartBar/FloatingCartBar';
 
 function App() {
   return (
-    <div className="container">
-      <BrowserRouter>
-        <CartProvider>
-          <AppContent />
-        </CartProvider>
-      </BrowserRouter>
-    </div>
+    <BrowserRouter>
+      <CartProvider>
+        <CartDrawerProvider>
+          <Routes>
+            <Route path="/" element={<Splash />} />
+            <Route path="/login" element={<LoginPage />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/add-restaurant" element={<AddRestaurantPage />} />
+            <Route path="/edit-restaurant/:restaurantId" element={<EditRestaurantPage />} />
+
+            <Route
+              path="/r/:restaurantSlug/:branchId/*"
+              element={
+                <RestaurantProvider>
+                  <FloatingCartBar />
+                  <CartDrawer />
+                  <Routes>
+                    <Route path="" element={<LanguageSelector />} />
+                    <Route path="home" element={<HomePage />} />
+                    <Route path="categories" element={<CategoriesPage />} />
+                  </Routes>
+                </RestaurantProvider>
+              }
+            />
+          </Routes>
+        </CartDrawerProvider>
+      </CartProvider>
+    </BrowserRouter>
   );
 }
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCartShopping } from '@fortawesome/free-solid-svg-icons';
-import { useCart } from '../Common/Header/CartContext';
+import { useCart } from "../../../../contexts/CartContext";
 import './ItemCard.css';
 
 interface ItemCardProps {
@@ -23,10 +23,10 @@ export default function ItemCard({
   onAddToCart,
   openMealModal
 }: ItemCardProps) {
-  const { addToCart } = useCart();
-  const [isPressed, setIsPressed] = useState(false);
 
-  // ✅ عند الضغط على الصورة أو النصوص
+  const { addToCart } = useCart();
+  const [loaded, setLoaded] = useState(false);
+
   const handleOpenModal = () => {
     openMealModal({
       id: item_id,
@@ -38,13 +38,9 @@ export default function ItemCard({
     });
   };
 
-  // ✅ عند الضغط على أيقونة السلة فقط
   const handleAddToCart = (e: React.MouseEvent) => {
-    e.stopPropagation(); 
+    e.stopPropagation();
 
-    setIsPressed(true);
-
-    // إضافة الوجبة مباشرة إلى السلة
     addToCart({
       id: item_id,
       name: item_name,
@@ -55,21 +51,32 @@ export default function ItemCard({
       count: 1
     });
 
-    if (onAddToCart) {
-      onAddToCart(item_id);
-    }
-
-    // إزالة حالة الضغط بعد 200ms
-    setTimeout(() => {
-      setIsPressed(false);
-    }, 200);
+    if (onAddToCart) onAddToCart(item_id);
   };
 
   return (
     <div className="itemCard-container">
-      {/* ✅ الضغط هنا يفتح تفاصيل الوجبة */}
       <div className="pic-discreption-price" onClick={handleOpenModal}>
-        <img src={item_image} alt={item_name} />
+
+        {/* صورة الوجبة */}
+        <div className="item-image-wrapper">
+          <img
+            src={item_image}
+            alt={item_name}
+            className={`item-img ${loaded ? "loaded" : ""}`}
+            loading="lazy"
+            decoding="async"
+            onLoad={() => setLoaded(true)}
+            onError={(e) => {
+              (e.target as HTMLImageElement).src = "/fallback-meal.png";
+              setLoaded(true);
+            }}
+          />
+
+          {/* Placeholder Shimmer */}
+          {!loaded && <div className="shimmer-placeholder"></div>}
+        </div>
+
         <div className="disreption-price">
           <p className='meal-name'>{item_name}</p>
           <p className="discreption-text">{item_description}</p>
@@ -77,8 +84,7 @@ export default function ItemCard({
         </div>
       </div>
 
-      {/* ✅ الضغط هنا يضيف مباشرة للسلة */}
-      <div className={`cartIcon-container ${isPressed ? 'pressed' : ''}`} onClick={handleAddToCart}>
+      <div className="cartIcon-container" onClick={handleAddToCart}>
         <FontAwesomeIcon className="cart-icon" icon={faCartShopping} />
       </div>
     </div>

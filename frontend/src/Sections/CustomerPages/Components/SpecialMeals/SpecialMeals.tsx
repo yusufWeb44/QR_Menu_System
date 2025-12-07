@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faPlus, faMinus, faCartShopping } from '@fortawesome/free-solid-svg-icons'; 
-import { useCart } from '../Common/Header/CartContext'; 
+import { useCart } from "../../../../contexts/CartContext";
 import './SpecialMeals.css';
 
 interface SpecialMealsProps {
@@ -82,21 +82,24 @@ export default function SpecialMeals({
         <img src={pic} alt={name} />
       </div>
 
-      <h3 className="SpecialMeals-title">{name}</h3>
-      <p className="SpecialMeals-about">{about}</p>
-
-      <div className="content-price">
+      <div className="SpecialMeals-info">
+        <div className="meal-details">
+          <h3 className="SpecialMeals-title">{name}</h3>
+          <p className="SpecialMeals-about">{about}</p>
+        </div>
+        <p className="price">{discountedPrice.toFixed(2)}</p>
+      </div>
+      
+      <div className="add-to-cart-container">
         <div className="counter">
           <FontAwesomeIcon icon={faMinus} onClick={Decrease}/>
           <span>{count}</span>
           <FontAwesomeIcon icon={faPlus} onClick={Increase}/>
         </div>
-        <p className="price">{discountedPrice.toFixed(2)}</p>
-      </div>
-
-      <button className="add-to-cart-btn" onClick={AddToCart}>
-        <FontAwesomeIcon icon={faCartShopping} /> اضف إلى السلة
+        <button className="add-to-cart-btn" onClick={AddToCart}>
+        <FontAwesomeIcon icon={faCartShopping} /> أضف للسلة
       </button>
+      </div>
     </article>
   );
 }

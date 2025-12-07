@@ -1,14 +1,13 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import ItemCard from "./ItemCard";
 import { MenuItemsAPI } from "../../../../api/menuItemsAPI";
-import { MenuCategoriesAPI } from "../../../../api/menuCategoriesAPI";
 import "./itemCard.css";
 
 interface ItemCardListProps {
   branch_id: number;
-  category_id?: number; // اختياري لتصفية الأصناف حسب الفئة
+  category_id?: number;
   onAddToCart?: (itemId: number) => void;
-  searchQuery?: string; // ✅ مضاف
+  searchQuery?: string;
   openMealModal: (meal: any) => void;
 }
 
@@ -23,62 +22,80 @@ interface MenuItem {
 }
 
 export default function ItemCardList({
-  branch_id,
   category_id,
   onAddToCart,
   searchQuery = "",
   openMealModal
 }: ItemCardListProps) {
   const [items, setItems] = useState<MenuItem[]>([]);
+  const [visibleCount, setVisibleCount] = useState(10); // 🔥 نعرض 10 عناصر فقط بالبداية
   const [loading, setLoading] = useState(true);
 
+  const loaderRef = useRef<HTMLDivElement | null>(null);
+
+  // ========== تحميل الأصناف ==========
   useEffect(() => {
     async function fetchItems() {
+      if (!category_id) return;
+
+      setLoading(true);
+      setVisibleCount(10); // إعادة ضبط العرض عند تغيير التصنيف
+
       try {
-        setLoading(true);
+        const res = await MenuItemsAPI.getByCategoryId(category_id);
 
-        // 🔹 الخطوة 1: جلب الفئات الخاصة بالفرع
-        const categories = await MenuCategoriesAPI.getByBranchId(branch_id);
-        const branchCategories = categories.map((cat: any) => cat.category_id);
+        let filtered: MenuItem[] = res.data.filter((item: MenuItem) => item.is_active);
 
-        let allItems: MenuItem[] = [];
-
-        // 🔹 الخطوة 2: جلب الأصناف من كل فئة
-        for (const catId of branchCategories) {
-          const res = await MenuItemsAPI.getByCategoryId(catId);
-          if (res.data && Array.isArray(res.data)) {
-            allItems = [...allItems, ...res.data];
-          }
-        }
-
-        // 🔹 الخطوة 3: تصفية حسب الفئة المحددة
-        let filtered = allItems.filter((item) => item.is_active);
-        if (category_id) {
-          filtered = filtered.filter((item) => item.category_id === category_id);
-        }
-
-        // 🔹 الخطوة 4: تصفية حسب البحث
-        if (searchQuery.trim() !== "") {
-          const query = searchQuery.toLowerCase();
+        // 🔍 البحث
+        if (searchQuery.trim()) {
+          const q = searchQuery.toLowerCase();
           filtered = filtered.filter(
             (item) =>
-              item.item_name.toLowerCase().includes(query) ||
-              item.item_description.toLowerCase().includes(query)
+              item.item_name.toLowerCase().includes(q) ||
+              item.item_description.toLowerCase().includes(q)
           );
         }
 
         setItems(filtered);
-      } catch (error) {
-        console.error("❌ خطأ في تحميل الأصناف:", error);
-        setItems([]);
+      } catch (err) {
+        console.error("❌ خطأ تحميل العناصر:", err);
       } finally {
         setLoading(false);
       }
     }
 
-    if (branch_id) fetchItems();
-  }, [branch_id, category_id, searchQuery]);
+    fetchItems();
+  }, [category_id, searchQuery]);
 
+  // ========== INFINITE SCROLL ==========
+  const handleObserver = useCallback(
+    (entries: IntersectionObserverEntry[]) => {
+      const target = entries[0];
+
+      if (target.isIntersecting) {
+        setVisibleCount((prev) => prev + 10); // 🔥 حمل 10 إضافية
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    const option = {
+      root: null,
+      rootMargin: "20px",
+      threshold: 1.0
+    };
+
+    const observer = new IntersectionObserver(handleObserver, option);
+
+    if (loaderRef.current) observer.observe(loaderRef.current);
+
+    return () => {
+      if (loaderRef.current) observer.unobserve(loaderRef.current);
+    };
+  }, [handleObserver]);
+
+  // ========== الحالة عند التحميل ==========
   if (loading) {
     return <p className="loading">جاري تحميل الأصناف...</p>;
   }
@@ -88,19 +105,28 @@ export default function ItemCardList({
   }
 
   return (
-    <div className="itemCardList-container">
-      {items.map((item) => (
-        <ItemCard
-          key={item.item_id}
-          item_id={item.item_id}
-          item_name={item.item_name}
-          item_description={item.item_description}
-          item_price={item.item_price}
-          item_image={item.item_image}
-          onAddToCart={onAddToCart}
-          openMealModal={openMealModal}
-        />
-      ))}
-    </div>
+    <>
+      <div className="itemCardList-container">
+        {items.slice(0, visibleCount).map((item) => (
+          <ItemCard
+            key={item.item_id}
+            item_id={item.item_id}
+            item_name={item.item_name}
+            item_description={item.item_description}
+            item_price={item.item_price}
+            item_image={item.item_image}
+            onAddToCart={onAddToCart}
+            openMealModal={openMealModal}
+          />
+        ))}
+      </div>
+
+      {/* عنصر التحميل */}
+      <div ref={loaderRef} style={{ height: "40px" }}>
+        {visibleCount < items.length && (
+          <p className="loading">جاري تحميل المزيد...</p>
+        )}
+      </div>
+    </>
   );
 }
