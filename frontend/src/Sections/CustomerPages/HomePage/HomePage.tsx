@@ -167,12 +167,11 @@ export default function HomePage() {
             })
           )}
         </section>
-
+        </main>
         <section className="Fotter-container">
           <Footer />
         </section>
 
-      </main>
     </div>
   );
 }

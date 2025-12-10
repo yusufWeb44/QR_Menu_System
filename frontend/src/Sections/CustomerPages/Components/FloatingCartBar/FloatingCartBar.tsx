@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { useCartDrawer } from "../../../../contexts/CartDrawerContext";
 import { useCart } from "../../../../contexts/CartContext";
 import "./FloatingCartBar.css";
@@ -7,20 +8,43 @@ import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 export default function FloatingCartBar() {
   const { cart, getTotalPrice } = useCart();
   const { openCart } = useCartDrawer();
+  const [bottomOffset, setBottomOffset] = useState(16); // المسافة من الأسفل
 
   const totalCount = cart.reduce((sum, item) => sum + item.count, 0);
   const totalPrice = getTotalPrice();
 
+  useEffect(() => {
+    function handleScroll() {
+      const footer = document.querySelector(".Fotter-container");
+      if (!footer) return;
+
+      const footerRect = footer.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+
+      // إذا دخل الفوتر في الشاشة → نرفع البار لفوق
+      if (footerRect.top < windowHeight) {
+        const overlap = windowHeight - footerRect.top;
+        setBottomOffset(overlap + 16); // نرفعه بمقدار التداخل
+      } else {
+        setBottomOffset(16); // الوضع الطبيعي
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll);
+    handleScroll();
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   return (
-    <div className="floating-cart-bar" onClick={openCart}>
+    <div
+      className="floating-cart-bar"
+      onClick={openCart}
+      style={{ bottom: bottomOffset }}
+    >
       <FontAwesomeIcon icon={faBagShopping} className="cart-icon" />
-
-      <span className="cart-items-text">
-        {totalCount} عنصر
-      </span>
-
+      <span className="cart-items-text">{totalCount} عنصر</span>
       <span className="divider">|</span>
-
       <span className="cart-total">{totalPrice} ₺</span>
     </div>
   );
