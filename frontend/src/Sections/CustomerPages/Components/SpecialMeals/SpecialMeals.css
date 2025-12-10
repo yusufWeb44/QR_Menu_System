@@ -52,7 +52,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #fff8e1;
+  background: color-mix(in srgb, var(--primary-color) 5%, transparent);
 }
 
 @media (max-width: 480px) {
@@ -80,7 +80,6 @@
   font-size: 18px;
   font-weight: 700;
   text-align: right;
-  color: var(--text-color);
 }
 
 @media (max-width: 480px) {
