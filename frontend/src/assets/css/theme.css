@@ -18,7 +18,7 @@
 
   /* الخلفيات */
   --bg-light: color-mix(in srgb, var(--primary-color) 5%, white 95%);
-  --bg-hover: color-mix(in srgb, var(--primary-color) 10%, white 90%);
+  --bg-hover: color-mix(in srgb, var(--primary-color) 80%, white 20%);
 
   /* الأزرار */
   --button-bg: var(--primary-color);
