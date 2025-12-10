@@ -24,3 +24,41 @@ flex-direction: column;
 max-width: 1600px;
 margin: 0 auto;
 }
+.category-preview-wrapper {
+  margin-top: 15px;
+}
+
+.category-preview-block {
+  margin-bottom: 5px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 10px;
+}
+
+.category-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preview-title {
+  width: 100%;
+  text-align: right;
+  color: var(--primary-color);
+  padding:0 20px 0 0px;
+}
+
+.preview-more-btn {
+  width: 100%;
+  text-align: center;
+  display: block;
+  background-color: transparent;
+  color: var(--primary-color);
+  border: none;
+  padding: 5px 5px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.category-preview-items {
+  flex-direction: column;
+}

@@ -1,5 +1,4 @@
-
-/* ===== التصميم الأساسي ===== */
+/* ===== البطاقة الأساسية ===== */
 .itemCard-container {
   display: flex;
   align-items: center;
@@ -8,60 +7,35 @@
   background: white;
   border-radius: 24px;
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   direction: rtl;
   margin: 16px 20px;
   padding: 20px;
   border: 1px solid rgba(0, 0, 0, 0.04);
-  position: relative;
-  overflow: hidden;
-}
-
-/* تأثير خفيف عند التمرير */
-.itemCard-container::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(26, 138, 138, 0.05), transparent);
-  transition: left 0.5s ease;
-}
-
-.itemCard-container:hover::before {
-  left: 100%;
+  transition: 0.3s ease;
 }
 
 .itemCard-container:hover {
   box-shadow: 0 8px 24px rgba(26, 138, 138, 0.12);
   transform: translateY(-4px);
-  border-color: rgba(26, 138, 138, 0.1);
 }
 
-.itemCard-container:active {
-  transform: translateY(-2px);
-}
-
-/* ===== قسم الصورة والمعلومات ===== */
+/* ===== الصورة + النص ===== */
 .pic-discreption-price {
   display: flex;
   align-items: center;
   gap: 16px;
   flex: 1;
-  cursor: pointer;
 }
 
-.pic-discreption-price img {
+/* صورة الوجبة */
+.item-image-wrapper img {
   width: 100px;
   height: 100px;
   object-fit: contain;
   border-radius: 20px;
-  flex-shrink: 0;
-  background: linear-gradient(135deg, #fff5f5 0%, #fff8e1 100%);
+  background: #fafafa;
   padding: 8px;
-  transition: transform 0.3s ease;
 }
 
 /* ===== النصوص ===== */
@@ -70,7 +44,6 @@
   flex-direction: column;
   gap: 6px;
   flex: 1;
-  min-width: 0;
 }
 
 .meal-name {
@@ -79,272 +52,62 @@
   color: #1a1a1a;
   margin: 0;
   text-align: right;
-  line-height: 1.3;
+  white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .discreption-text {
   font-size: 13px;
-  font-weight: 600;
-  color: #e63946;
+  color: #555;
   margin: 0;
   text-align: right;
-  line-height: 1.5;
-  opacity: 0.9;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
+  line-height: 1.4;
+  max-height: 38px;
   overflow: hidden;
-  word-wrap: break-word;
-  max-width: 100%;
 }
 
 .price-text {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 800;
   color: var(--primary-color);
   margin: 0;
   text-align: right;
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.price-text::before {
-  content: none;
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  background: var(--primary-color);
-  border-radius: 50%;
-  margin-left: 4px;
 }
 
 /* ===== زر السلة ===== */
 .cartIcon-container {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--selected-bg);
   width: 50px;
   height: 50px;
+  background: var(--primary-color);
   border-radius: 16px;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  flex-shrink: 0;
-  box-shadow: 0 4px 14px rgba(26, 138, 138, 0.3);
-  position: relative;
-  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .cart-icon {
-  color: var(--button-text);
+  color: #fff;
   font-size: 20px;
-  transition: transform 0.3s ease;
-  position: relative;
-  z-index: 1;
 }
 
-.cartIcon-container:hover .cart-icon {
-  transform: scale(1.1);
-}
-
-.cartIcon-container.pressed .cart-icon {
-  transform: scale(0.85);
-}
-
-/* ===== Responsive Design ===== */
-
-/* الشاشات المتوسطة */
-@media (max-width: 768px) {
-  .itemCard-container {
-    padding: 18px;
-    margin: 14px 16px;
-    border-radius: 20px;
-    gap: 14px;
-  }
-
-  .pic-discreption-price {
-    gap: 14px;
-  }
-
-  .pic-discreption-price img {
-    width: 90px;
-    height: 90px;
-    border-radius: 18px;
-  }
-
-  .meal-name {
-    font-size: 15px;
-  }
-
-  .discreption-text {
-    font-size: 12px;
-  }
-
-  .price-text {
-    font-size: 18px;
-  }
-
-  .cartIcon-container {
-    width: 46px;
-    height: 46px;
-    border-radius: 14px;
-  }
-
-  .cart-icon {
-    font-size: 18px;
-  }
-}
-
-/* الشاشات الصغيرة */
+/* ===== Responsive ===== */
 @media (max-width: 430px) {
   .itemCard-container {
     padding: 16px;
     margin: 12px 14px;
-    border-radius: 18px;
-    gap: 12px;
   }
 
-  .pic-discreption-price {
-    gap: 12px;
-  }
-
-  .pic-discreption-price img {
+  .item-image-wrapper img {
     width: 80px;
     height: 80px;
-    border-radius: 16px;
-    padding: 6px;
   }
 
   .meal-name {
     font-size: 14px;
   }
 
-  .discreption-text {
-    font-size: 12px;
-  }
-
-  .price-text {
-    font-size: 17px;
-  }
-
-  .cartIcon-container {
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-  }
-
-  .cart-icon {
-    font-size: 17px;
-  }
-}
-
-/* الشاشات الصغيرة جداً */
-@media (max-width: 375px) {
-  .itemCard-container {
-    padding: 14px;
-    margin: 10px 12px;
-    gap: 10px;
-  }
-
-  .pic-discreption-price {
-    gap: 10px;
-  }
-
-  .pic-discreption-price img {
-    width: 70px;
-    height: 70px;
-    border-radius: 14px;
-  }
-
-  .disreption-price {
-    gap: 4px;
-  }
-
-  .meal-name {
-    font-size: 13px;
-  }
-
-  .discreption-text {
-    font-size: 11px;
-  }
-
   .price-text {
     font-size: 16px;
   }
-
-  .cartIcon-container {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-  }
-
-  .cart-icon {
-    font-size: 16px;
-  }
-}
-
-/* ===== حالات خاصة ===== */
-
-/* عند تعطيل البطاقة */
-.itemCard-container.disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  pointer-events: none;
-}
-
-/* عند عدم توفر الوجبة */
-.itemCard-container.out-of-stock {
-  position: relative;
-}
-
-.itemCard-container.out-of-stock::after {
-  content: 'غير متوفر';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(-15deg);
-  background: rgba(230, 57, 70, 0.95);
-  color: white;
-  padding: 8px 24px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 16px;
-  box-shadow: 0 4px 12px rgba(230, 57, 70, 0.4);
-  z-index: 10;
-}
-
-/* تأثير النبض للعروض الخاصة */
-@keyframes pulse {
-  0%, 100% {
-    box-shadow: 0 2px 12px rgba(26, 138, 138, 0.06);
-  }
-  50% {
-    box-shadow: 0 4px 20px rgba(26, 138, 138, 0.15);
-  }
-}
-
-.itemCard-container.special-offer {
-  animation: pulse 2s infinite;
-  border-color: rgba(26, 138, 138, 0.2);
-}
-
-/* شارة "جديد" */
-.itemCard-container.new-item::before {
-  content: 'جديد';
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  background: linear-gradient(135deg, #e63946 0%, #f77f00 100%);
-  color: white;
-  padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 11px;
-  font-weight: 700;
-  box-shadow: 0 2px 8px rgba(230, 57, 70, 0.3);
-  z-index: 5;
 }
