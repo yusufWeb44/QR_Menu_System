@@ -1,0 +1,31 @@
+.category-preview-section {
+  margin: 25px 0;
+  padding: 0 15px;
+}
+
+.category-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.category-preview-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.show-more-btn {
+  background: transparent;
+  border: none;
+  color: var(--primary-color);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.category-preview-items {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}

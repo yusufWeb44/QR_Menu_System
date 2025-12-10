@@ -48,7 +48,7 @@ export default function HeroSection({ restaurant_id }: HeroSectionProps) {
   // 🔹 الانتقال التلقائي كل 10 ثوانٍ
   useEffect(() => {
     if (banners.length === 0) return;
-    const interval = setInterval(() => handleNext(), 10000);
+    const interval = setInterval(() => handleNext(), 5000);
     return () => clearInterval(interval);
   }, [banners, currentIndex]);
 
