@@ -48,7 +48,7 @@
 
 .search-input:focus {
   box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
-  background: linear-gradient(135deg, #52b5c2 0%, #42a3ae 100%);
+  background: var(--bg-hover)
 }
 
 /* للمتصفحات المختلفة - إزالة أيقونة البحث الافتراضية */
