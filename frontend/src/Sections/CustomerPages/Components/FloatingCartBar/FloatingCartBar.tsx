@@ -8,10 +8,21 @@ import { faBagShopping } from "@fortawesome/free-solid-svg-icons";
 export default function FloatingCartBar() {
   const { cart, getTotalPrice } = useCart();
   const { openCart } = useCartDrawer();
-  const [bottomOffset, setBottomOffset] = useState(16); // المسافة من الأسفل
+  const [bottomOffset, setBottomOffset] = useState(16);
+  const [glow, setGlow] = useState(false);
 
   const totalCount = cart.reduce((sum, item) => sum + item.count, 0);
   const totalPrice = getTotalPrice();
+
+  // ⭐ تشغيل التوهج عند تغيير السلة
+  useEffect(() => {
+    if (cart.length === 0) return;
+
+    setGlow(true);
+    const timer = setTimeout(() => setGlow(false), 600);
+
+    return () => clearTimeout(timer);
+  }, [totalCount, totalPrice]);
 
   useEffect(() => {
     function handleScroll() {
@@ -21,12 +32,11 @@ export default function FloatingCartBar() {
       const footerRect = footer.getBoundingClientRect();
       const windowHeight = window.innerHeight;
 
-      // إذا دخل الفوتر في الشاشة → نرفع البار لفوق
       if (footerRect.top < windowHeight) {
         const overlap = windowHeight - footerRect.top;
-        setBottomOffset(overlap + 16); // نرفعه بمقدار التداخل
+        setBottomOffset(overlap + 16);
       } else {
-        setBottomOffset(16); // الوضع الطبيعي
+        setBottomOffset(16);
       }
     }
 
@@ -38,7 +48,7 @@ export default function FloatingCartBar() {
 
   return (
     <div
-      className="floating-cart-bar"
+      className={`floating-cart-bar ${glow ? "glow" : ""}`}
       onClick={openCart}
       style={{ bottom: bottomOffset }}
     >

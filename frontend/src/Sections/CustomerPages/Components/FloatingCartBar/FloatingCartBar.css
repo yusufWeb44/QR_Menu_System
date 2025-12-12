@@ -80,6 +80,29 @@
   color: var(--button-text);
 }
 
+/* ⭐ تأثير التوهج عند إضافة عنصر */
+.floating-cart-bar.glow {
+  animation: glowPulse 0.6s ease-out;
+}
+
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 0px var(--primary-color);
+    transform: translateX(-50%) scale(0.95);
+  }
+  50% {
+    box-shadow: 
+      0 0 16px var(--primary-color),
+      0 0 30px var(--primary-color);
+    transform: translateX(-50%) scale(1.06);
+  }
+  100% {
+    box-shadow: var(--primary-shadow);
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+
 /* ============================
       RESPONSIVE RULES
 ============================= */
